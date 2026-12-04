@@ -1,0 +1,281 @@
+{
+  "capability": [
+    8,
+    0
+  ],
+  "cuda": "12.6",
+  "kernels": {
+    "fla.modules.fused_norm_gate.layer_norm_gated_fwd_kernel": {
+      "configs": {
+        "(128, 5, True, False, False, True, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32')": {
+          "kwargs": {
+            "BT": 16
+          },
+          "num_stages": 2,
+          "num_warps": 8
+        },
+        "(128, 6, True, False, False, True, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32')": {
+          "kwargs": {
+            "BT": 32
+          },
+          "num_stages": 2,
+          "num_warps": 16
+        },
+        "(128, 7, True, False, False, True, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32')": {
+          "kwargs": {
+            "BT": 32
+          },
+          "num_stages": 2,
+          "num_warps": 16
+        }
+      },
+      "source_sha256": "beea77b18f7fd8e1002fa59dcb29170713236fd23b44db9d62d36bd7734595b7"
+    },
+    "fla.modules.l2norm.l2norm_fwd_kernel": {
+      "configs": {
+        "(128, 5, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32')": {
+          "kwargs": {
+            "BT": 8
+          },
+          "num_stages": 2,
+          "num_warps": 4
+        },
+        "(128, 6, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32')": {
+          "kwargs": {
+            "BT": 8
+          },
+          "num_stages": 2,
+          "num_warps": 4
+        },
+        "(128, 7, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32')": {
+          "kwargs": {
+            "BT": 32
+          },
+          "num_stages": 2,
+          "num_warps": 8
+        }
+      },
+      "source_sha256": "1e5426938323832bc36116a9f7378084d87ee3be2f7d59c33a044d1ef3cd4fbc"
+    },
+    "fla.ops.common.chunk_delta_h.chunk_gated_delta_rule_fwd_kernel_h_blockdim64": {
+      "configs": {
+        "(32, 128, 128, 64, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.float32')": {
+          "kwargs": {
+            "BV": 64
+          },
+          "num_stages": 3,
+          "num_warps": 4
+        }
+      },
+      "source_sha256": "316d2b0efff33224fcbd819f0ae19c7f42327950f2937a36296c7862d240b72b"
+    },
+    "fla.ops.common.chunk_o.chunk_fwd_kernel_o": {
+      "configs": {
+        "(32, 128, 128, 64, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16')": {
+          "kwargs": {
+            "BK": 64,
+            "BV": 64
+          },
+          "num_stages": 3,
+          "num_warps": 4
+        }
+      },
+      "source_sha256": "8592458afad7d566dbe54881c90a0a0e56b907429f68fdca664b3feb9acbf4bf"
+    },
+    "fla.ops.common.chunk_scaled_dot_kkt.chunk_scaled_dot_kkt_fwd_kernel": {
+      "configs": {
+        "(32, 128, 64, False, 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.float32')": {
+          "kwargs": {
+            "BK": 64
+          },
+          "num_stages": 2,
+          "num_warps": 2
+        }
+      },
+      "source_sha256": "55d44b8cb6766dd55fa85ba3e23057aadc7a251ebc83714ff1a3c38863aeba34"
+    },
+    "fla.ops.gated_delta_rule.wy_fast.recompute_w_u_fwd_kernel": {
+      "configs": {
+        "(32, 128, 128, 64, 64, 64, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32')": {
+          "kwargs": {},
+          "num_stages": 2,
+          "num_warps": 8
+        }
+      },
+      "source_sha256": "ad570ef7693dd68308ea448dd4e9047afe986df22df100f63e3056f9b2385a3b"
+    },
+    "fla.ops.utils.cumsum.chunk_local_cumsum_scalar_kernel": {
+      "configs": {
+        "(1, 32, 64, False, False, 'torch.float32', 'torch.float32')": {
+          "kwargs": {},
+          "num_stages": 2,
+          "num_warps": 1
+        }
+      },
+      "source_sha256": "baa2230722ab433450b8c51486ba561679992fc857e95dcbcfce04e378969e30"
+    },
+    "fla.ops.utils.solve_tril.merge_16x16_to_64x64_inverse_kernel": {
+      "configs": {
+        "(32, 64, False, 'torch.float32', 'torch.bfloat16')": {
+          "kwargs": {},
+          "num_stages": 2,
+          "num_warps": 4
+        }
+      },
+      "source_sha256": "f36c7cdb75cc5c59f530ca2964a18277ed8207f9ac28f18ba4a48cbd54921acb"
+    },
+    "kairos.pipelines.diffsynth._impl.fla_local.modules.convolution.causal_conv1d_fwd_kernel": {
+      "configs": {
+        "(10240, 4, 1, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16')": {
+          "kwargs": {
+            "BD": 128
+          },
+          "num_stages": 2,
+          "num_warps": 8
+        },
+        "(10240, 4, 2, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16')": {
+          "kwargs": {
+            "BD": 128
+          },
+          "num_stages": 2,
+          "num_warps": 4
+        },
+        "(5120, 4, 1, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16')": {
+          "kwargs": {
+            "BD": 128
+          },
+          "num_stages": 2,
+          "num_warps": 4
+        },
+        "(5120, 4, 2, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16')": {
+          "kwargs": {
+            "BD": 128
+          },
+          "num_stages": 2,
+          "num_warps": 4
+        }
+      },
+      "source_sha256": "9cd78aaa95b45e40b53db90c3bee1cc85fdc444316cbbbd619af55cfd3bd625c"
+    },
+    "kairos.pipelines.diffsynth._impl.fla_local.modules.fused_norm_gate.layer_norm_gated_fwd_kernel": {
+      "configs": {
+        "(512, 15, True, False, False, True, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32')": {
+          "kwargs": {
+            "BT": 16
+          },
+          "num_stages": 2,
+          "num_warps": 16
+        },
+        "(512, 5, True, False, False, True, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32')": {
+          "kwargs": {
+            "BT": 16
+          },
+          "num_stages": 2,
+          "num_warps": 8
+        },
+        "(512, 6, True, False, False, True, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32')": {
+          "kwargs": {
+            "BT": 16
+          },
+          "num_stages": 2,
+          "num_warps": 8
+        }
+      },
+      "source_sha256": "6c458e1ecf35772fd4579f2ea9ed41a63694a9303d2893fd7cfdd4735cea134f"
+    },
+    "kairos.pipelines.diffsynth._impl.fla_local.modules.l2norm.l2norm_fwd_kernel": {
+      "configs": {
+        "(256, 15, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32')": {
+          "kwargs": {
+            "BT": 16
+          },
+          "num_stages": 2,
+          "num_warps": 8
+        },
+        "(256, 5, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32')": {
+          "kwargs": {
+            "BT": 32
+          },
+          "num_stages": 2,
+          "num_warps": 8
+        },
+        "(256, 6, 'torch.bfloat16', 'torch.bfloat16', 'torch.float32')": {
+          "kwargs": {
+            "BT": 8
+          },
+          "num_stages": 2,
+          "num_warps": 4
+        }
+      },
+      "source_sha256": "21c1d6a462ce5c28845135223f33b92139cae269dfd01b2fc311fde00e019d29"
+    },
+    "kairos.pipelines.diffsynth._impl.fla_local.ops.common.chunk_delta_h.chunk_gated_delta_rule_fwd_kernel_h_blockdim64": {
+      "configs": {
+        "(20, 256, 512, 64, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16')": {
+          "kwargs": {
+            "BV": 32
+          },
+          "num_stages": 3,
+          "num_warps": 4
+        }
+      },
+      "source_sha256": "c615f431e87a1f6278927fb59f0f07763b888340ffbde233b67684215598528e"
+    },
+    "kairos.pipelines.diffsynth._impl.fla_local.ops.common.chunk_o.chunk_fwd_kernel_o": {
+      "configs": {
+        "(20, 256, 512, 64, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16')": {
+          "kwargs": {
+            "BK": 64,
+            "BV": 64
+          },
+          "num_stages": 3,
+          "num_warps": 4
+        }
+      },
+      "source_sha256": "ef0530b1a1d20b11e3d8eab14ac629d6032bdeecb471d886c9eb2905b1439d33"
+    },
+    "kairos.pipelines.diffsynth._impl.fla_local.ops.common.chunk_scaled_dot_kkt.chunk_scaled_dot_kkt_fwd_kernel": {
+      "configs": {
+        "(20, 256, 64, False, 'torch.bfloat16', 'torch.float32', 'torch.bfloat16', 'torch.float32')": {
+          "kwargs": {
+            "BK": 64
+          },
+          "num_stages": 2,
+          "num_warps": 4
+        }
+      },
+      "source_sha256": "76db0c9063efbe40f50d3eae8448b0687a12406be577c31efd5861202faaac7d"
+    },
+    "kairos.pipelines.diffsynth._impl.fla_local.ops.gated_delta_rule.wy_fast.recompute_w_u_fwd_kernel": {
+      "configs": {
+        "(20, 256, 512, 64, 64, 64, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32')": {
+          "kwargs": {},
+          "num_stages": 4,
+          "num_warps": 2
+        }
+      },
+      "source_sha256": "eca1a85e0a9714bf53cc3b11856cf0279ba1ca7966e2ba400210a419b01522eb"
+    },
+    "kairos.pipelines.diffsynth._impl.fla_local.ops.utils.cumsum.chunk_local_cumsum_scalar_kernel": {
+      "configs": {
+        "(1, 20, 64, False, False, 'torch.float32', 'torch.float32')": {
+          "kwargs": {},
+          "num_stages": 2,
+          "num_warps": 4
+        }
+      },
+      "source_sha256": "e371a914886517909f0574408f2c262889b7edd916503f731578f106bafdd5ce"
+    },
+    "kairos.pipelines.diffsynth._impl.fla_local.ops.utils.solve_tril.merge_16x16_to_64x64_inverse_kernel": {
+      "configs": {
+        "(20, 64, False, 'torch.float32', 'torch.bfloat16')": {
+          "kwargs": {},
+          "num_stages": 5,
+          "num_warps": 2
+        }
+      },
+      "source_sha256": "194d08f3d951b9798a17f6e971cbc65e0a15e4861ba21e8d6a47aee983bc172d"
+    }
+  },
+  "torch": "2.6.0+cu126"
+}

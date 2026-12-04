@@ -1,0 +1,771 @@
+{
+  "pipeline": {
+    "type": "DiffSynth_WanVideoPipeline",
+    "exec_mode": "train",
+    "model_paths": "[\"/KAIROS_vepfs-2/KAIROS_vepfs/share_models/git_models/Wan-AI/Wan2.2-TI2V-5B/Wan2.2_VAE.pth\"]",
+    "model_id_with_origin_paths": null,
+    "tokenizer_path": null,
+    "trainable_models": "dit",
+    "pretrained_dit": "",
+    "pipeline_type": "WanVideoPipelineACE_3_1_Pre_WAM",
+    "pipeline_args": {
+      "loss_video_alpha": 1.0,
+      "trainable_keys": "video_dit,action_dit",
+      "load_dit_fn": "strict_load",
+      "text_encoder_config": {
+        "type": "Qwen3_5_TextEncoder",
+        "model_path": "/KAIROS_vepfs-2/KAIROS_vepfs/share_models/git_models/Qwen/Qwen3.5-9B",
+        "prompt_template_encode_start_idx": 97,
+        "enable_thinking": false
+      },
+      "offload_text_encoder": false,
+      "use_offloaded_feature": false,
+      "fix_first_frame_bug": true,
+      "diff_smooth_loss_at_sample": false,
+      "diff_smooth_loss_at_gt": false,
+      "diff_smooth_loss_at_v3": false,
+      "diff_smooth_loss_topk": 5,
+      "diff_smooth_loss_alpha_dynamic": false,
+      "diff_smooth_loss_alpha": 0.05,
+      "cond_names": [
+        "ti2v",
+        "null2v"
+      ],
+      "cond_probs": [
+        1.0,
+        0.0
+      ],
+      "dit_config": {
+        "dit_type": "Simple_Multi_DIT_Wrapper",
+        "video_dit": {
+          "dit_type": "ACEWorldDiT_3_1_Pre",
+          "pretrained_path": "/KAIROS_vepfs-2/KAIROS_vepfs/lipu2/kairos_32/runs/v45_rw4_tw9xz_split_lr_prismv2_430k_32n_t-20261127003246-jvjgf/step-445000-ema0999.safetensors",
+          "has_image_input": false,
+          "patch_size": [
+            1,
+            2,
+            2
+          ],
+          "in_dim": 48,
+          "dim": 2560,
+          "ffn_dim": 10240,
+          "freq_dim": 256,
+          "text_dim": 4096,
+          "out_dim": 48,
+          "num_heads": 20,
+          "num_layers": 32,
+          "layers_settings": [
+            "SWA",
+            "SWA",
+            "DSWA",
+            "GATED",
+            "SWA",
+            "SWA",
+            "DSWA",
+            "GATED",
+            "SWA",
+            "SWA",
+            "DSWA",
+            "GATED",
+            "SWA",
+            "SWA",
+            "DSWA",
+            "GATED",
+            "SWA",
+            "SWA",
+            "DSWA",
+            "GATED",
+            "SWA",
+            "SWA",
+            "DSWA",
+            "GATED",
+            "SWA",
+            "SWA",
+            "DSWA",
+            "GATED",
+            "SWA",
+            "SWA",
+            "DSWA",
+            "GATED"
+          ],
+          "eps": 1e-06,
+          "seperated_timestep": true,
+          "require_clip_embedding": false,
+          "require_vae_embedding": false,
+          "fuse_vae_embedding_in_latents": true,
+          "attn_method": "flex",
+          "dilated_lengths": [
+            4
+          ],
+          "use_first_frame_cond": false,
+          "use_seq_parallel": false,
+          "use_tp_in_getaeddeltanet": false,
+          "use_tp_in_self_attn": false,
+          "attend_k0": false,
+          "pretrained_strict": true
+        },
+        "action_dit": {
+          "dit_type": "ACEWorldDiT_3_1_Pre",
+          "pretrained_path": "/KAIROS_vepfs-2/KAIROS_vepfs/lipu2/kairos_32/runs/v45_rw4_tw9xz_split_lr_prismv2_430k_32n_t-20261127003246-jvjgf/step-445000-ema0999.safetensors",
+          "has_image_input": false,
+          "patch_size": [
+            1,
+            2,
+            2
+          ],
+          "in_dim": 256,
+          "out_dim": 256,
+          "attn_hidden_dim": 2560,
+          "dim": 1024,
+          "ffn_dim": 4096,
+          "num_heads": 20,
+          "num_layers": 32,
+          "freq_dim": 256,
+          "text_dim": 4096,
+          "layers_settings": [
+            "FA",
+            "FA",
+            "FA",
+            "FA",
+            "FA",
+            "FA",
+            "FA",
+            "FA",
+            "FA",
+            "FA",
+            "FA",
+            "FA",
+            "FA",
+            "FA",
+            "FA",
+            "FA",
+            "FA",
+            "FA",
+            "FA",
+            "FA",
+            "FA",
+            "FA",
+            "FA",
+            "FA",
+            "FA",
+            "FA",
+            "FA",
+            "FA",
+            "FA",
+            "FA",
+            "FA",
+            "FA"
+          ],
+          "action_head_cfg": {
+            "action_state_dim": 256,
+            "action_dim": 256,
+            "latent_action_dim": 32,
+            "real_action_dim": 256
+          },
+          "eps": 1e-06,
+          "seperated_timestep": false,
+          "require_clip_embedding": false,
+          "require_vae_embedding": false,
+          "fuse_vae_embedding_in_latents": false,
+          "attn_method": "flex",
+          "dilated_lengths": [
+            4
+          ],
+          "use_first_frame_cond": false,
+          "use_seq_parallel": false,
+          "use_tp_in_getaeddeltanet": false,
+          "use_tp_in_self_attn": false,
+          "attend_k0": false,
+          "pretrained_adapter_policy": "action_only",
+          "pretrained_strict": true,
+          "ffn_mode": "dual",
+          "default_action_domain": "real"
+        }
+      },
+      "fps_rope_cfg": {
+        "enabled": true,
+        "fps_key": "vae_input_fps",
+        "base_fps": 16.0,
+        "require_for_video": true,
+        "action_enabled": true,
+        "action_fps_key": "action_input_fps",
+        "action_fallback_fps_key": "video_fps",
+        "require_for_action": true,
+        "action_rope_mode": "physical",
+        "temporal_compression_factor": 4.0,
+        "action_start_frame_offset": 1.0,
+        "log_first_steps": 5
+      },
+      "sync_condition_across_ranks": true,
+      "drop_visual_token_in_vlm_probs": 0.5,
+      "uas_input_mask_cfg": {
+        "enabled": true
+      },
+      "simple_wam_cfg": {
+        "enabled": true,
+        "pure_noise_prob": 0.5,
+        "pure_noise_video_loss_weight": 1.0
+      },
+      "co_denoise_cfg": {
+        "enabled": true,
+        "visibility": "mutual",
+        "latent_loss_weight": 1.0,
+        "paired_stage": {
+          "type": "LoadPairedLatentAction",
+          "pair_table": "/KAIROS_vepfs-2/KAIROS_vepfs/liwenhao/runs/20261028_rel1028_codenoise/data/pairs_rel1108.sqlite",
+          "video_path_key": "video_path",
+          "latent_path_key": "paired_latent_path",
+          "stats_path": "/kairos_vepfs_volc/action/zhangruixuan/data/wmp/Hand/Ego/Stat/d260822_cdlam_stage1_filtered_5000/egodex/latent_action_qstats.json",
+          "expected_dim": 32
+        }
+      }
+    },
+    "lora_base_model": null,
+    "lora_target_modules": "q,k,v,o,ffn.0,ffn.2,ffn_latent.0,ffn_latent.2,ffn_real.0,ffn_real.2",
+    "lora_rank": 32,
+    "lora_checkpoint": null,
+    "use_gradient_checkpointing": true,
+    "use_gradient_checkpointing_offload": false,
+    "extra_inputs": "input_image",
+    "min_timestep_boundary": 0.0,
+    "max_timestep_boundary": 1.0,
+    "fsdp_shard_size": 0
+  },
+  "integration_summary": {
+    "benchmark_action_heads": {
+      "version": "benchmark_head_real_v1",
+      "heads": [
+        "robocasa50",
+        "libero",
+        "libero_plus",
+        "robotwin",
+        "robodojo",
+        "simple"
+      ],
+      "sources": {
+        "robocasa50_original_success": "robocasa50",
+        "libero_published": "libero",
+        "libero_plus": "libero_plus",
+        "robotwin_fastwam_unified": "robotwin",
+        "robotwin_sim": "robotwin",
+        "robodojo": "robodojo"
+      },
+      "simple_source_prefix": "simple_",
+      "shared": [
+        "action_dit",
+        "head_latent",
+        "action_encoder_latent"
+      ],
+      "initialization": "restore existing eight heads from step-190000 EMA and each head Adam moments/clocks",
+      "inactive_optimizer": "skip entire head Adam step; parameters and moments unchanged",
+      "anchor": "legacy head_real weight/bias retained for optimizer layout only; never used for prediction",
+      "dataset_grouping": "raw/caption share heads; both RoboTwin sources share robotwin; SIMPLE sources share simple",
+      "implementation_sha256": {
+        "audit_current_pairs.py": "1d28758647c85a4d2593c07a8ac179ecc8771d42cd03d8c130e5e24f14998f17",
+        "audit_duration_limits.py": "1ff22e316cfa6359ddba8c15956e83bfae90607cb0de0fae88182667fc034445",
+        "audit_pair_supplement.py": "f4e1c7c857adf1c392893eed71e7722a3a5d5728ffc68647026e2a42029bda1c",
+        "audit_robotwin_candidates.py": "a2d6da07661e99aca6bb9822312068ee22514e3db916d7d8fc2a85ed0bf7e7e1",
+        "awomo_segment_pairs.py": "b109e0c1d9d8f38a176bf60dff917598afd1ae579e059b1b86b0e9063b93007c",
+        "awomo_zero12.py": "7229b8f152df86f82bffb3a85622f417003dc2dd15fdd449b5c7ef807f93001b",
+        "benchmark_heads.py": "432b03dc9573463c8190710e2a05b6ed96f2138582cf205f0178e73615f7dc35",
+        "build_awomo_segments.py": "32ddf9208a7e58a40cac7d87d506efaa9ac0a2e25dd2d2e2623b079ebe27c2cc",
+        "build_awomo_zero12.py": "75da351abe323bc897c7f814f98915dbbf75cfd327e767fbd93afbdc772ea987",
+        "build_benchmark_pair_supplement.py": "06cb3c9f644b53e3a2baf934110309f8ba55db72ef81cfef426d5b64b17320b4",
+        "build_mask_snapshot.py": "46a352dd06f5fd9430d81ecb5bd0274d125e2e5127ff206297392d00dc213702",
+        "build_native_pair_supplement.py": "6f70f1403254904c6f2b445b59f2b3a8d9ac4264ceccb631062f79afb7087a36",
+        "build_robotwin_pairs.py": "1e323bbd218e8a9b9cd8d82aa63900dbb103a62f2d0ef1d4bf09495af3e1e3f9",
+        "compute_all_new_stats.py": "0c831692219170a5dff40fafefe0cb7dbaa282db0eb7e08a7fdf14b24bd578ea",
+        "compute_robotwin_pair_stats.py": "ee3198485c5dcfed10193b068d2cbd6c64c1769232f4ad0a899c79f325e2d452",
+        "config_masked_heads.py": "cbf1c22a102d5e43364981761e605437599f0df59339c9c04e03aa7b1ad177b6",
+        "config_supplement_check.py": "8bd533bc09cb6ea62c9e9acbac2c9a42f40455eb348888510d977aad15beac63",
+        "dual_ema.py": "8728e1b8508891a5b6fcf28aa27d626df9a4b08fd7b4b984aa4a363ab493d8a8",
+        "finalize_awomo_pairs.py": "d8a1a4269e0217db330671833d3e3757fca8f8e1f0b0ec042ed92a4f07056666",
+        "finalize_pair_supplement.py": "98c68e4f3e930f32298066c477792352eb0284ebec2a8f705754b01f31fe482a",
+        "inference_heads.py": "067bd1e21ce0cafdf53219045038c27f4c1abbcb1d11f1433f5c146ccc2e4f88",
+        "inspect_added_native.py": "6ad86409ee215f5bbe34b01ab004d2f52063c75e6987b43e9903920355ce643e",
+        "inspect_awomo_runtime.py": "c1ffe222fe46de90b27bda135027405f8f4f397bb7bf3e4e0397186c653ed211",
+        "inspect_benchmark_pairs.py": "053d36d7845c9f34df4554fb030a408bd89eaaa1c0619550460e762eef9f40ea",
+        "inspect_more_pair_gaps.py": "d00ccb0d1d0da0b27b356872a524cea3d05e737d1ac3059b2182f7a1f893b009",
+        "inspect_other_pairs.py": "ef174fa921dd518151ce5c3c4e612d65e0b2e93562cef78f6a640248e06ada1b",
+        "inspect_rc50_reject.py": "e1c60ba33cd949a0924e3005211b8c4184af1277a1275ef0bdb8ce2e017f05d3",
+        "inspect_robotwin_release.py": "08c25105561b1474466e884bac15680d9fa1cdff4aa7326af3da3a81cbe14caa",
+        "list_benchmark_releases.py": "3b2fc357d4b895aeda1d8aabff829982bdbab8794b74696d92e18dc26a492a59",
+        "list_latent_releases.py": "29e6984956607ce24c7ce3e5fc300e14ca5cb2cd71ee7eaf3f2d55025cb2fd1e",
+        "list_remaining_releases.py": "54f5cfed16421859efa0153491f6ad084046305f15f2d588344c5d82ae67a726",
+        "mask_checkpoint.py": "cb958addb4b0131529a2fc796b21bc0ae792dc8088d6807b004e6bee47c2f5cb",
+        "prepare_heads.py": "08221dbc7a328bd3a356c07802ba0e557b2c81c8184e6385c7935a5bc2fa88e9",
+        "prepare_indices_heads.py": "b9af2e73a9adccee5e17854c89e26766809dc189cfd012b7ceec0c8d1a68c769",
+        "prepare_weights_only.py": "9162da642c6437d87938a43053bc0813708ccafdae2be2e7112aa294b0edf191",
+        "probe_fastwam_meta.py": "aeaa54febe5953ef3934a6e11b76e994e61cbb034c91ca6daf48e2a3fd3cb033",
+        "probe_fastwam_pair.py": "64f1498ab049cd8766da96bbaab71487d59934cb4da6feef434aceeb5005f509",
+        "probe_more_releases.py": "615155c6d963f2ea769357e82616fb929ba4afd4f876763b9f79a8b0962f247c",
+        "probe_pair_pixels.py": "446cd25f309c041f3f3284226ab0533b41f5ff7a059f7e2b7ad77a0a40667546",
+        "probe_range_h5.py": "281889ec15756a13fd7088119e35cbd8123f56a7bed04e847f91a62dfe689050",
+        "rc50_hash_progress.py": "006d787f0eaa4f6540bb0c1a4c7fd79f7aae0c2f9b459732da265698a37a7d0e",
+        "recover_rc50_demo_identity.py": "a8534f5f6b8f52e6f5bec6c27a479e05dcd8565be75b7e8f7969e4ba9ffb642c",
+        "remove_duration_max.py": "1d03e6e8af60b1e8681f1f6fa87396f422c17ed640261afc7f03ed62bd1e9c4a",
+        "robodojo_wall.py": "8353b77c410e64ccb36ff2b8aef160cee3307d7d5cbab12007270c946d56ed0d",
+        "sampling_heads.py": "b23ae0e47ee0a08db04c9239d2ad6067e3f5a593a67d0ceef50aa88592f40e0a",
+        "server_benchmark_heads.py": "5e12f55538ea4683f352a4ec236b5daf08a82c56483ce95a1b64663a557086ad",
+        "train_benchmark_heads.py": "71fea7469bee2acd1631d42fc0926a15aff2b3f51cba39e9b7b4e1a4768e9b99",
+        "verified_pair_supplement.py": "90f168e20277b91f6e65c6aff9e83f6fd2ce3e983cc94f5419e504219227ade5",
+        "verify_fastwam_fallback_media.py": "485cd4267f86de2b46f8a2da765ba1634a34c4e5bc005529ecfc42a96b2b1727",
+        "verify_fastwam_pairs.py": "19e56ae20bb586559763000f6f082ded65c5a2af5c20da5e98949a91b9bb543b",
+        "verify_rc50_pair_clock.py": "99888dc91539e10591c9a59aa6efff80e3e6ce8edfcc792c8f892d28f3d98910",
+        "verify_supplement_media_aliases.py": "5d4611fca97c5eaa48f4ceb252e23c10ebf3687f5ee4fae4780435a2692aee48",
+        "wam_checkpoint_meta.py": "1807da97b2b637d37692eed76938f4b4af7cd704fe53b8f9d202f2d85c7bcef5",
+        "zero_heads.py": "2630a09fde974ffb749741b194a6fd67d17a8fc3b675b9342aec787eeb46fb1b"
+      }
+    },
+    "ema_backend": {
+      "version": "gpu_sharded_single_v1",
+      "decays": [
+        0.999
+      ],
+      "update_step": 5,
+      "checkpoint_suffix": "ema0999",
+      "update_device": "cuda",
+      "partition": "flat_elements",
+      "save": "atomic_streamed_safetensors"
+    }
+  },
+  "dataset_lps": {
+    "datasets": [
+      {
+        "dataset_name": "robocasa50_original_success",
+        "camera_keys": [
+          "observation.images.robot0_agentview_left",
+          "observation.images.robot0_agentview_right",
+          "observation.images.robot0_eye_in_hand"
+        ],
+        "video_downsample_ratio": 3,
+        "bucket_cfg": {
+          "visual_672_224_20_20_37": {
+            "frame_cnt_min": 37,
+            "target_wh": [
+              672,
+              224
+            ]
+          }
+        },
+        "pipeline": [
+          {
+            "type": "CaptureSupplementMedia"
+          },
+          {
+            "type": "LoadRoboCasa50Video"
+          },
+          {
+            "type": "ConcatEmbodiedCameras"
+          },
+          {
+            "type": "DownsampleEmbodiedVideo"
+          },
+          {
+            "type": "LoadAndEncodeUAS"
+          },
+          {
+            "type": "MigrateV2ToWholebodyUAS"
+          },
+          {
+            "type": "NormalizeWholebodyUAS256"
+          },
+          {
+            "type": "GetInitialActionStateFromFullState",
+            "state_len": 1,
+            "squeeze_state": true
+          },
+          {
+            "type": "Video_THWC2TCHW"
+          },
+          {
+            "type": "GeomEmbodiedVideo"
+          },
+          {
+            "type": "Video_ToTensor"
+          },
+          {
+            "type": "TCHW_VideoFrames_To_PILList"
+          },
+          {
+            "type": "AssertIntegrationSource",
+            "source": "robocasa50_original_success"
+          },
+          {
+            "type": "LoadVerifiedSupplementPairedLatentAction",
+            "pair_table": "/KAIROS_vepfs-2/KAIROS_vepfs/liwenhao/runs/20261028_rel1028_codenoise/data/pairs_rel1108.sqlite",
+            "video_path_key": "_frame31_pair_video",
+            "latent_path_key": "paired_latent_path",
+            "stats_path": "/kairos_vepfs_volc/action/zhangruixuan/data/wmp/Hand/Ego/Stat/d260822_cdlam_stage1_filtered_5000/egodex/latent_action_qstats.json",
+            "video_aliases": "/KAIROS_vepfs-2/KAIROS_vepfs/lipu2/kairos_32/experiments/frame31/verified_video_aliases.json",
+            "expected_dim": 32,
+            "supplement_manifest": "/KAIROS_vepfs-2/KAIROS_vepfs/lipu2/kairos_32/experiments/benchmark_action_heads/pair_supplement/manifest.json",
+            "manifest_sha256": "a68acb3f5ac1d8f3180be72a4917082744f0cf7999ef4b855324e0940a8a78a0"
+          },
+          {
+            "type": "Collect",
+            "keys": [
+              "video",
+              "prompt",
+              "filename",
+              "robot_state",
+              "robot_action",
+              "robot_action_mask",
+              "robot_state_mask",
+              "integration_source",
+              "co_latent_action",
+              "co_latent_mask",
+              "co_latent_valid",
+              "co_latent_fps"
+            ],
+            "preserve_action_metadata": true
+          }
+        ],
+        "embodiment_prompt_cfg": {
+          "enable": true,
+          "mapping_file": "/KAIROS_vepfs-2/KAIROS_vepfs/lipu2/kairos_32/experiments/uas_aligned_robodojo/embodiment_prompt_mapping.py",
+          "single_view_mapping_name": "single_view_prompt_mapping",
+          "multi_view_mapping_name": "multi_view_prompt_mapping",
+          "single_view_template": "The video shows {robot_subject} operating with {arm_configuration}. The robot is observed from {camera_view}.",
+          "multi_view_template": "The video shows {robot_subject} operating with {arm_configuration}. The robot is observed in a composite view where {spatial_layout_description}.",
+          "separator": " ",
+          "drop_prob": 0.0,
+          "robot_subject_override": "PandaOmron robot",
+          "robot_arm_numbers_override": 1,
+          "multi_view_layout": "horizontal"
+        },
+        "prompt_contract": "official_task_v1"
+      },
+      {
+        "dataset_name": "libero_plus",
+        "camera_keys": [
+          "observation.images.front",
+          "observation.images.wrist"
+        ],
+        "video_downsample_ratio": 3,
+        "bucket_cfg": {
+          "visual_512_256_20_20_37": {
+            "frame_cnt_min": 37,
+            "target_wh": [
+              512,
+              256
+            ]
+          }
+        },
+        "pipeline": [
+          {
+            "type": "CaptureSupplementMedia"
+          },
+          {
+            "type": "ConcatEmbodiedCameras"
+          },
+          {
+            "type": "DownsampleEmbodiedVideo"
+          },
+          {
+            "type": "LoadAndEncodeUAS"
+          },
+          {
+            "type": "NormalizeWholebodyUAS256"
+          },
+          {
+            "type": "GetInitialActionStateFromFullState",
+            "state_len": 1,
+            "squeeze_state": true
+          },
+          {
+            "type": "Video_THWC2TCHW"
+          },
+          {
+            "type": "GeomEmbodiedVideo"
+          },
+          {
+            "type": "Video_ToTensor"
+          },
+          {
+            "type": "TCHW_VideoFrames_To_PILList"
+          },
+          {
+            "type": "AssertIntegrationSource",
+            "source": "libero_plus"
+          },
+          {
+            "type": "LoadVerifiedSupplementPairedLatentAction",
+            "pair_table": "/KAIROS_vepfs-2/KAIROS_vepfs/liwenhao/runs/20261028_rel1028_codenoise/data/pairs_rel1108.sqlite",
+            "video_path_key": "_frame31_pair_video",
+            "latent_path_key": "paired_latent_path",
+            "stats_path": "/kairos_vepfs_volc/action/zhangruixuan/data/wmp/Hand/Ego/Stat/d260822_cdlam_stage1_filtered_5000/egodex/latent_action_qstats.json",
+            "video_aliases": "/KAIROS_vepfs-2/KAIROS_vepfs/lipu2/kairos_32/experiments/frame31/verified_video_aliases.json",
+            "expected_dim": 32,
+            "supplement_manifest": "/KAIROS_vepfs-2/KAIROS_vepfs/lipu2/kairos_32/experiments/benchmark_action_heads/pair_supplement/manifest.json",
+            "manifest_sha256": "a68acb3f5ac1d8f3180be72a4917082744f0cf7999ef4b855324e0940a8a78a0"
+          },
+          {
+            "type": "LiberoPlusSensorV2",
+            "source": "libero_plus",
+            "probability": 0.5,
+            "severities": [
+              1,
+              2
+            ],
+            "implementation_sha256": "1f809468761c61248034dfee412cff2e29a4cb84ab0f037c8d1a7adff627bdea"
+          },
+          {
+            "type": "Collect",
+            "keys": [
+              "video",
+              "prompt",
+              "filename",
+              "robot_state",
+              "robot_action",
+              "robot_action_mask",
+              "robot_state_mask",
+              "integration_source",
+              "co_latent_action",
+              "co_latent_mask",
+              "co_latent_valid",
+              "co_latent_fps"
+            ],
+            "preserve_action_metadata": true
+          }
+        ],
+        "embodiment_prompt_cfg": {
+          "enable": true,
+          "mapping_file": "/KAIROS_vepfs-2/KAIROS_vepfs/lipu2/kairos_32/experiments/uas_aligned_robodojo/embodiment_prompt_mapping.py",
+          "single_view_mapping_name": "single_view_prompt_mapping",
+          "multi_view_mapping_name": "multi_view_prompt_mapping",
+          "single_view_template": "The video shows {robot_subject} operating with {arm_configuration}. The robot is observed from {camera_view}.",
+          "multi_view_template": "The video shows {robot_subject} operating with {arm_configuration}. The robot is observed in a composite view where {spatial_layout_description}.",
+          "separator": " ",
+          "drop_prob": 0.0,
+          "robot_subject_override": "Panda robot",
+          "robot_arm_numbers_override": 1,
+          "multi_view_layout": "horizontal"
+        },
+        "prompt_contract": "official_task_v1"
+      },
+      {
+        "dataset_name": "libero_published",
+        "camera_keys": [
+          "observation.images.image",
+          "observation.images.wrist_image"
+        ],
+        "video_downsample_ratio": 3,
+        "bucket_cfg": {
+          "visual_512_256_20_20_37": {
+            "frame_cnt_min": 37,
+            "target_wh": [
+              512,
+              256
+            ]
+          }
+        },
+        "pipeline": [
+          {
+            "type": "CaptureFrame31Media"
+          },
+          {
+            "type": "LoadLiberoPublishedVideo"
+          },
+          {
+            "type": "ConcatEmbodiedCameras"
+          },
+          {
+            "type": "DownsampleEmbodiedVideo"
+          },
+          {
+            "type": "LoadAndEncodeUAS"
+          },
+          {
+            "type": "NormalizeWholebodyUAS256"
+          },
+          {
+            "type": "GetInitialActionStateFromFullState",
+            "state_len": 1,
+            "squeeze_state": true
+          },
+          {
+            "type": "Video_THWC2TCHW"
+          },
+          {
+            "type": "GeomEmbodiedVideo"
+          },
+          {
+            "type": "Video_ToTensor"
+          },
+          {
+            "type": "TCHW_VideoFrames_To_PILList"
+          },
+          {
+            "type": "AssertIntegrationSource",
+            "source": "libero_published"
+          },
+          {
+            "type": "LoadFrame31PairedLatentAction",
+            "pair_table": "/KAIROS_vepfs-2/KAIROS_vepfs/liwenhao/runs/20261028_rel1028_codenoise/data/pairs_rel1108.sqlite",
+            "video_path_key": "_frame31_pair_video",
+            "latent_path_key": "paired_latent_path",
+            "stats_path": "/kairos_vepfs_volc/action/zhangruixuan/data/wmp/Hand/Ego/Stat/d260822_cdlam_stage1_filtered_5000/egodex/latent_action_qstats.json",
+            "video_aliases": "/KAIROS_vepfs-2/KAIROS_vepfs/lipu2/kairos_32/experiments/frame31/verified_video_aliases.json",
+            "expected_dim": 32
+          },
+          {
+            "type": "Collect",
+            "keys": [
+              "video",
+              "prompt",
+              "filename",
+              "robot_state",
+              "robot_action",
+              "robot_action_mask",
+              "robot_state_mask",
+              "integration_source",
+              "co_latent_action",
+              "co_latent_mask",
+              "co_latent_valid",
+              "co_latent_fps"
+            ],
+            "preserve_action_metadata": true
+          }
+        ],
+        "embodiment_prompt_cfg": {
+          "enable": true,
+          "mapping_file": "/KAIROS_vepfs-2/KAIROS_vepfs/lipu2/kairos_32/experiments/uas_aligned_robodojo/embodiment_prompt_mapping.py",
+          "single_view_mapping_name": "single_view_prompt_mapping",
+          "multi_view_mapping_name": "multi_view_prompt_mapping",
+          "single_view_template": "The video shows {robot_subject} operating with {arm_configuration}. The robot is observed from {camera_view}.",
+          "multi_view_template": "The video shows {robot_subject} operating with {arm_configuration}. The robot is observed in a composite view where {spatial_layout_description}.",
+          "separator": " ",
+          "drop_prob": 0.0,
+          "robot_subject_override": "Panda robot",
+          "robot_arm_numbers_override": 1,
+          "multi_view_layout": "horizontal"
+        },
+        "prompt_contract": "official_task_v1"
+      },
+      {
+        "dataset_name": "robotwin_sim",
+        "camera_keys": [
+          "observation_images_head",
+          "observation_images_left",
+          "observation_images_right"
+        ],
+        "video_downsample_ratio": 4,
+        "pipeline": [
+          {
+            "type": "CaptureFrame31Media"
+          },
+          {
+            "type": "LoadRobotwinSimHDF5Video"
+          },
+          {
+            "type": "DownsampleEmbodiedVideo"
+          },
+          {
+            "type": "ConcatEmbodiedCameras"
+          },
+          {
+            "type": "LoadAndEncodeUAS"
+          },
+          {
+            "type": "NormalizeWholebodyUAS256"
+          },
+          {
+            "type": "GetInitialActionStateFromFullState",
+            "state_len": 1,
+            "squeeze_state": true
+          },
+          {
+            "type": "Video_THWC2TCHW"
+          },
+          {
+            "type": "GeomEmbodiedVideo"
+          },
+          {
+            "type": "Video_ToTensor"
+          },
+          {
+            "type": "TCHW_VideoFrames_To_PILList"
+          },
+          {
+            "type": "AssertIntegrationSource",
+            "source": "robotwin_sim"
+          },
+          {
+            "type": "LoadFrame31PairedLatentAction",
+            "pair_table": "/KAIROS_vepfs-2/KAIROS_vepfs/liwenhao/runs/20261028_rel1028_codenoise/data/pairs_rel1108.sqlite",
+            "video_path_key": "_frame31_pair_video",
+            "latent_path_key": "paired_latent_path",
+            "stats_path": "/kairos_vepfs_volc/action/zhangruixuan/data/wmp/Hand/Ego/Stat/d260822_cdlam_stage1_filtered_5000/egodex/latent_action_qstats.json",
+            "video_aliases": "/KAIROS_vepfs-2/KAIROS_vepfs/lipu2/kairos_32/experiments/frame31/verified_video_aliases.json",
+            "expected_dim": 32
+          },
+          {
+            "type": "CleanOnlyPhotometry",
+            "source": "robotwin_sim",
+            "probability": 0.5,
+            "exposure_ev": 0.28,
+            "gamma": 0.1,
+            "temperature": 0.045,
+            "implementation_sha256": "287a7e0be8dd5546b07c678a902eb140edc00b62c0007644d06dc8b164ae15da",
+            "random_manifest": "/KAIROS_vepfs-2/KAIROS_vepfs/lipu2/kairos_32/experiments/allinone_445k_three_replays_real2e5_next/integrated_data/robotwin_random_exclusions_571f3b359ba9316e8258d07f219630d58ea620f8d33913f07b2a259e7e30f08b.json",
+            "manifest_sha256": "571f3b359ba9316e8258d07f219630d58ea620f8d33913f07b2a259e7e30f08b"
+          },
+          {
+            "type": "CleanOnlyColorJitter",
+            "probability": 0.5,
+            "brightness": 0.12,
+            "contrast": 0.12,
+            "saturation": 0.12,
+            "hue": 0.03,
+            "random_manifest": "/KAIROS_vepfs-2/KAIROS_vepfs/lipu2/kairos_32/experiments/allinone_445k_three_replays_real2e5_next/integrated_data/robotwin_random_exclusions_571f3b359ba9316e8258d07f219630d58ea620f8d33913f07b2a259e7e30f08b.json",
+            "manifest_sha256": "571f3b359ba9316e8258d07f219630d58ea620f8d33913f07b2a259e7e30f08b"
+          },
+          {
+            "type": "Collect",
+            "keys": [
+              "video",
+              "prompt",
+              "filename",
+              "robot_state",
+              "robot_action",
+              "robot_action_mask",
+              "robot_state_mask",
+              "integration_source",
+              "co_latent_action",
+              "co_latent_mask",
+              "co_latent_valid",
+              "co_latent_fps"
+            ],
+            "preserve_action_metadata": true
+          }
+        ],
+        "bucket_cfg": {
+          "visual_640_480_30_30_65": {
+            "frame_cnt_min": 65,
+            "action_chunk": 64,
+            "video_downsample_ratio": 4,
+            "target_wh": [
+              640,
+              480
+            ]
+          }
+        },
+        "embodiment_prompt_cfg": {
+          "enable": true,
+          "mapping_file": "/KAIROS_vepfs-2/KAIROS_vepfs/lipu2/kairos_32/experiments/uas_aligned_robodojo/embodiment_prompt_mapping.py",
+          "single_view_mapping_name": "single_view_prompt_mapping",
+          "multi_view_mapping_name": "multi_view_prompt_mapping",
+          "single_view_template": "The video shows {robot_subject} operating with {arm_configuration}. The robot is observed from {camera_view}.",
+          "multi_view_template": "The video shows {robot_subject} operating with {arm_configuration}. The robot is observed in a composite view where {spatial_layout_description}.",
+          "separator": " ",
+          "drop_prob": 0.0,
+          "robot_subject_override": "Aloha robot",
+          "robot_arm_numbers_override": 2,
+          "multi_view_layout": "robotwin-style"
+        },
+        "prompt_contract": "official_task_v1"
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+--- a/rldx/eval/rollout_policy.py
++++ b/rldx/eval/rollout_policy.py
+@@ -197,6 +197,11 @@
+     )
+
+     env = get_gym_env(env_name, env_idx, total_n_envs, seed=env_seed, robocasa_split=robocasa_split)
++
++    if os.environ.get("TRAJECTORY_DIR"):
++        from trajectory_recorder import TrajectoryRecorder
++        env = TrajectoryRecorder(env, os.environ["TRAJECTORY_DIR"], env_name,
++                                 wrapper_configs.multistep.max_episode_steps, env_seed)
+
+     # --- GR-1 tabletop reset protocol ---
+     # Inert unless GR1_PROTOCOL_SEED is set. Must wrap the raw env.

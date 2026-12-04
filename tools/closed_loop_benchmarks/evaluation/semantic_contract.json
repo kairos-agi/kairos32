@@ -1,0 +1,237 @@
+{
+  "version": "v32_uas_aligned_robodojo_v2",
+  "robocasa": {
+    "quaternion_order": "xyzw",
+    "shared_stats": false
+  },
+  "libero": {
+    "mapper": "LiberoPublishedUASAlignedMapper + LiberoPlusUASAlignedMapper",
+    "slots": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      32
+    ],
+    "delta": "normalized OSC_POSE input clipped to [-1,1], xyz scale 0.05 m and axis-angle scale 0.5 rad; compose on s[t]",
+    "action_anchor": "window first state",
+    "gripper": "openness 0 closed / 1 open for LIBERO and LIBERO Plus; signed Plus command converted by (1-command)/2",
+    "rot6d": "column major"
+  },
+  "embodiment_prompt": {
+    "version": "uas_embodiment_prompt_cmd_g32_v2",
+    "mapping_file": "REDACTED_PRIVATE_LOCATION_ff7d4ceda0aa",
+    "drop_prob": 0.0,
+    "robotwin": "shared RoboTwin dual-arm wording for FastWAM and Robotwin_sim"
+  },
+  "robodojo": {
+    "episodes": 5454,
+    "segments": 30818,
+    "fps": 25,
+    "action_chunk": 48,
+    "fixed_training_resolution": [
+      640,
+      480
+    ],
+    "bucket_count": 1,
+    "cameras": [
+      "head",
+      "left_wrist",
+      "right_wrist"
+    ],
+    "sources": [
+      "robodojo_official_v3_25hz",
+      "suxiu_shao_run_vla_ro_25hz"
+    ],
+    "sampling": {
+      "total_percent": 10,
+      "raw_percent": 5,
+      "caption_percent": 5
+    },
+    "raw_manifest": "REDACTED_PRIVATE_LOCATION_e60b2974c118"
+  },
+  "simple": {
+    "episodes": 1567,
+    "fps": 50,
+    "resolution_wh": [
+      448,
+      256
+    ],
+    "action_chunk": 96,
+    "video_frames": 13,
+    "seconds": 1.92,
+    "sampling_percent": 1.5,
+    "eligible_modes": {
+      "psi0": [
+        "joint"
+      ],
+      "sonic": [
+        "joint",
+        "eef"
+      ]
+    },
+    "stats": "reference full-train q1/q99, short and long windows"
+  },
+  "robodojo_sampling": {
+    "total_percent": 9.5,
+    "raw_percent": 4.75,
+    "caption_percent": 4.75
+  },
+  "frame31": {
+    "version": "every_legal_episode_start_caption31_pairs1104_v3_episode_identity",
+    "config_module": "config_frame31.py",
+    "index_root": "REDACTED_PRIVATE_LOCATION_af60bb441f83"
+  },
+  "simple_wholebody": {
+    "config": "REDACTED_PRIVATE_LOCATION_991c8e220096",
+    "release_validation": "REDACTED_PRIVATE_LOCATION_0dcfd224c713",
+    "release_sha256": "5557a73a92d3558956a3e79153bab55316cf17c224bbe27ee842237b57a45ad6",
+    "shared_stats": "REDACTED_PRIVATE_LOCATION_3baac9881c02",
+    "shared_stats_sha256": "890bc229e164dc669120ab9fa5920644b27af4b45d009b13dceb1a3b27bf882d",
+    "family_percent": 1.5,
+    "source_audit": {
+      "wbt2": {
+        "requested_index": "REDACTED_PRIVATE_LOCATION_e65575a605d6",
+        "records": 11552,
+        "failures": [],
+        "exclusions": [],
+        "camera_policy": "single primary ego/head camera; wrist fallback for HIW"
+      },
+      "hiw": {
+        "requested_index": "REDACTED_PRIVATE_LOCATION_972b6beb2383",
+        "records": 43072,
+        "failures": [],
+        "exclusions": [
+          {
+            "part": "REDACTED_PRIVATE_LOCATION_8345b79f44c6",
+            "row": 79,
+            "reason": "HIW publisher/pretraining excluded episode 23677"
+          },
+          {
+            "part": "REDACTED_PRIVATE_LOCATION_8345b79f44c6",
+            "row": 82,
+            "reason": "HIW publisher/pretraining excluded episode 23680"
+          },
+          {
+            "part": "REDACTED_PRIVATE_LOCATION_8345b79f44c6",
+            "row": 84,
+            "reason": "HIW publisher/pretraining excluded episode 23682"
+          },
+          {
+            "part": "REDACTED_PRIVATE_LOCATION_8345b79f44c6",
+            "row": 86,
+            "reason": "HIW publisher/pretraining excluded episode 23684"
+          }
+        ],
+        "camera_policy": "single primary ego/head camera; wrist fallback for HIW"
+      },
+      "omega": {
+        "requested_index": "REDACTED_PRIVATE_LOCATION_ddf304145ed8",
+        "records": 6458,
+        "failures": [],
+        "exclusions": [],
+        "camera_policy": "single primary ego/head camera; wrist fallback for HIW"
+      },
+      "unibot": {
+        "requested_index": "REDACTED_PRIVATE_LOCATION_8f2a4e827c20",
+        "records": 32841,
+        "failures": [],
+        "exclusions": [],
+        "camera_policy": "single primary ego/head camera; wrist fallback for HIW"
+      },
+      "wbt": {
+        "requested_index": "REDACTED_PRIVATE_LOCATION_3b815d2da0f7",
+        "records": 2108,
+        "failures": [],
+        "exclusions": [],
+        "camera_policy": "single primary ego/head camera; wrist fallback for HIW"
+      },
+      "wbt3": {
+        "requested_index": "REDACTED_PRIVATE_LOCATION_1190073e92c6",
+        "records": 4951,
+        "failures": [],
+        "exclusions": [],
+        "camera_policy": "single primary ego/head camera; wrist fallback for HIW"
+      },
+      "kexing": {
+        "requested_index": "REDACTED_PRIVATE_LOCATION_257b58dbf388",
+        "records": 1057,
+        "failures": [],
+        "exclusions": [],
+        "camera_policy": "single primary ego/head camera; wrist fallback for HIW"
+      },
+      "zicai": {
+        "requested_index": "REDACTED_PRIVATE_LOCATION_08e67a039c13",
+        "records": 533,
+        "failures": [],
+        "exclusions": [],
+        "camera_policy": "single primary ego/head camera; wrist fallback for HIW"
+      },
+      "sim": {
+        "requested_index": "REDACTED_PRIVATE_LOCATION_90941e4b348f",
+        "records": 8355,
+        "failures": [],
+        "exclusions": [],
+        "camera_policy": "single primary ego/head camera; wrist fallback for HIW"
+      }
+    }
+  },
+  "sampling_adjustment_bs2": {
+    "percentages": {
+      "robodojo_mixed_caption25hz_v1": 4.75,
+      "robotwin": 17.1,
+      "robocasa50_original_success": 4.6,
+      "libero_plus": 2.7,
+      "libero_published": 0.95,
+      "robodojo_mixed_official_vlaro_25hz_v1": 4.75,
+      "simple_lerobot_v2_unified": 1.5,
+      "robodojo_total": 9.5
+    },
+    "changes_percentage_points": {
+      "robodojo_total": 2.0,
+      "robocasa50_original_success": 1.5,
+      "libero_plus": -0.7,
+      "libero_published": -0.2
+    }
+  },
+  "rc50_action_contract": {
+    "version": "rc50_native_osc_goal_chunk_anchor_v1",
+    "files": {
+      "action_targets.py": "5d0f7e132d97cb76bb7af34cb17d8a507405e6aef6bfbd87a34cd8e8f9fb3c9c",
+      "runtime_rc50.py": "b3be0287560ebe9b056ae94d6f56df2bdb91ee6788ba40d883c7893bcad9bed2",
+      "kinematics.json": "2dc5492dc56df8d7566cde575c0cdcce2d1512829488189bd557e4ff2129a982",
+      "targets_manifest.json": "d3005579bd18318e11f0186d97ef85ddc6d1742c9cf81021a50c2e77f274b639",
+      "normalization_calibration.json": "468fb251a41f6868a332beaf96693e86b8b81cf36beff3e3ca388c737034b9c9",
+      "train_rc50.py": "a2e2b0819a9e7b181e1cf19c7b600fd87e6d8480704d1092fcb7a6bc0731b9ad",
+      "gpu_sharded_ema.py": "97b45e840489daafe86ea860c1ae87a132a5b1ccf6e3aaf911a73c3a5c7b0157",
+      "rc50_sampler.py": "d1478471aa2a320a8090f9e3fe0b8e75c7c6d4dbccbcd3fe23e006b05aa26c76"
+    },
+    "native_action_rows": "t..t+35",
+    "transition_target_clock": "t+1..t+36 at 20 Hz",
+    "anchor": "observed EEF position and body rotation at t; fixed over whole chunk",
+    "target": "original OSC action applied to achieved EEF at each command row; target expressed relative to anchor",
+    "gripper": "(1-original_command)/2; passthrough; decoder 1-2*x",
+    "controller": "absolute world OSC fixed impedance; no trajectory velocity feedforward",
+    "state_normalization": "unchanged",
+    "action_normalization": "full retained-index recalibration",
+    "tail": "include original final command; repeat last controller goal and gripper command; no invented successor state",
+    "frame_recovery": "fixed cardinal fixture heading verified from same-row observed Panda FK; saved mobile yaw retained; non-cardinal/inconsistent records fail",
+    "targets_dir": "REDACTED_PRIVATE_LOCATION_6015666fffe5",
+    "sources": [
+      "robocasa50_original_success",
+      "robocasa50_original_success_caption_tree"
+    ],
+    "cutover_step": 200000,
+    "source_training_run": "REDACTED_PRIVATE_LOCATION_4ba9fa1d0368",
+    "implementation_path": "REDACTED_PRIVATE_LOCATION_686868ef58a6",
+    "integration_path": "REDACTED_PRIVATE_LOCATION_18ed5353b8de",
+    "integration_sha256": "eebd21c43c1842e20882d9127e365bc2e39845191370401daa46e70cb6f72229",
+    "normalization_sha256": "c740549c98101a2ba9e883a2f1957ad3aa091ee5a1d61db6ef89dadbd7df7c2a",
+    "caption_policy": "same original controller goals; clip-relative sampling unchanged"
+  }
+}

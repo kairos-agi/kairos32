@@ -1,0 +1,81 @@
+{
+  "encoding": {
+    "codec": "H.264",
+    "pixel_format": "yuv420p",
+    "originals": "Resolution, frame count, frame rate and duration retained; no crop or trim.",
+    "individuals": "See each source record for remuxing or re-encoding details."
+  },
+  "comparison": {
+    "left": "Kairos 3.2 (4B)",
+    "right": "PF-Cosmos (16B)",
+    "playback": "Original speed; shorter clip holds its last frame until the longer clip ends.",
+    "mp4": {
+      "width": 1280,
+      "height": 360,
+      "fps": 48,
+      "crf": 20
+    },
+    "gif": {
+      "width": 800,
+      "fps": 10
+    }
+  },
+  "sources": [
+    {
+      "filename": "robot_019_kairos.mp4",
+      "source_sha256": "2415aeb63a7b60015b559205500cd2069c120bd210a896c2e591f4fdcabf0d97",
+      "source_bytes": 4475778,
+      "web_bytes": 4475777,
+      "encoding": "Original H.264 video stream remuxed without re-encoding; fast-start metadata.",
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 720,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "16/1",
+      "duration": "5.062500",
+      "nb_frames": "81"
+    },
+    {
+      "filename": "robot_019_pf_cosmos.mp4",
+      "source_sha256": "8aea7d9ac90e51e17612d381e6297b38ffec99c24f28e2d67122896a7651d2e2",
+      "source_bytes": 34057606,
+      "web_bytes": 34057605,
+      "encoding": "Original H.264 video stream remuxed without re-encoding; fast-start metadata.",
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 720,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "24/1",
+      "duration": "5.041667",
+      "nb_frames": "121"
+    },
+    {
+      "filename": "robot_096_kairos.mp4",
+      "source_sha256": "cd02e5695bacb69a984087c35f6a011c47a83f53888fcf80fecdd7a8eec6c6d2",
+      "source_bytes": 6265336,
+      "web_bytes": 6265335,
+      "encoding": "Original H.264 video stream remuxed without re-encoding; fast-start metadata.",
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 720,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "16/1",
+      "duration": "5.062500",
+      "nb_frames": "81"
+    },
+    {
+      "filename": "robot_096_pf_cosmos.mp4",
+      "source_sha256": "5d2202934f3ee82064bfe11443b31ee0d862294d217e9ce17987f005e80911ed",
+      "source_bytes": 1725472,
+      "web_bytes": 1725471,
+      "encoding": "Original H.264 video stream remuxed without re-encoding; fast-start metadata.",
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 720,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "24/1",
+      "duration": "5.041667",
+      "nb_frames": "121"
+    }
+  ]
+}

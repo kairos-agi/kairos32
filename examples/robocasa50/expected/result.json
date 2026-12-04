@@ -1,0 +1,20 @@
+{
+  "quick-8": {
+    "groups": {
+      "all": {
+        "jobs": 8,
+        "episodes": 8,
+        "successes": 5,
+        "success_rate": 62.5
+      }
+    },
+    "evaluator_summary": {
+      "episodes": 8,
+      "success_rate": 0.625,
+      "successes": 5
+    },
+    "hardware": "1 node x 8 A800 80GB",
+    "finished": "2026-11-28 19:16:22"
+  },
+  "full": null
+}

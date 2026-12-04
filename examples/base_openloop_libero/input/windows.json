@@ -1,0 +1,162 @@
+[
+ {
+  "episode_index": 0,
+  "frame": 0,
+  "task": "put the white mug on the left plate and put the yellow and white mug on the right plate"
+ },
+ {
+  "episode_index": 0,
+  "frame": 40,
+  "task": "put the white mug on the left plate and put the yellow and white mug on the right plate"
+ },
+ {
+  "episode_index": 0,
+  "frame": 80,
+  "task": "put the white mug on the left plate and put the yellow and white mug on the right plate"
+ },
+ {
+  "episode_index": 0,
+  "frame": 120,
+  "task": "put the white mug on the left plate and put the yellow and white mug on the right plate"
+ },
+ {
+  "episode_index": 1,
+  "frame": 0,
+  "task": "put the white mug on the plate and put the chocolate pudding to the right of the plate"
+ },
+ {
+  "episode_index": 1,
+  "frame": 40,
+  "task": "put the white mug on the plate and put the chocolate pudding to the right of the plate"
+ },
+ {
+  "episode_index": 1,
+  "frame": 80,
+  "task": "put the white mug on the plate and put the chocolate pudding to the right of the plate"
+ },
+ {
+  "episode_index": 1,
+  "frame": 120,
+  "task": "put the white mug on the plate and put the chocolate pudding to the right of the plate"
+ },
+ {
+  "episode_index": 2,
+  "frame": 0,
+  "task": "put the yellow and white mug in the microwave and close it"
+ },
+ {
+  "episode_index": 2,
+  "frame": 40,
+  "task": "put the yellow and white mug in the microwave and close it"
+ },
+ {
+  "episode_index": 2,
+  "frame": 80,
+  "task": "put the yellow and white mug in the microwave and close it"
+ },
+ {
+  "episode_index": 2,
+  "frame": 120,
+  "task": "put the yellow and white mug in the microwave and close it"
+ },
+ {
+  "episode_index": 6,
+  "frame": 0,
+  "task": "turn on the stove and put the moka pot on it"
+ },
+ {
+  "episode_index": 6,
+  "frame": 40,
+  "task": "turn on the stove and put the moka pot on it"
+ },
+ {
+  "episode_index": 6,
+  "frame": 80,
+  "task": "turn on the stove and put the moka pot on it"
+ },
+ {
+  "episode_index": 6,
+  "frame": 120,
+  "task": "turn on the stove and put the moka pot on it"
+ },
+ {
+  "episode_index": 7,
+  "frame": 0,
+  "task": "put both the alphabet soup and the cream cheese box in the basket"
+ },
+ {
+  "episode_index": 7,
+  "frame": 40,
+  "task": "put both the alphabet soup and the cream cheese box in the basket"
+ },
+ {
+  "episode_index": 7,
+  "frame": 80,
+  "task": "put both the alphabet soup and the cream cheese box in the basket"
+ },
+ {
+  "episode_index": 7,
+  "frame": 120,
+  "task": "put both the alphabet soup and the cream cheese box in the basket"
+ },
+ {
+  "episode_index": 8,
+  "frame": 0,
+  "task": "put both the alphabet soup and the tomato sauce in the basket"
+ },
+ {
+  "episode_index": 8,
+  "frame": 40,
+  "task": "put both the alphabet soup and the tomato sauce in the basket"
+ },
+ {
+  "episode_index": 8,
+  "frame": 80,
+  "task": "put both the alphabet soup and the tomato sauce in the basket"
+ },
+ {
+  "episode_index": 8,
+  "frame": 120,
+  "task": "put both the alphabet soup and the tomato sauce in the basket"
+ },
+ {
+  "episode_index": 10,
+  "frame": 0,
+  "task": "put both moka pots on the stove"
+ },
+ {
+  "episode_index": 10,
+  "frame": 40,
+  "task": "put both moka pots on the stove"
+ },
+ {
+  "episode_index": 10,
+  "frame": 80,
+  "task": "put both moka pots on the stove"
+ },
+ {
+  "episode_index": 10,
+  "frame": 120,
+  "task": "put both moka pots on the stove"
+ },
+ {
+  "episode_index": 12,
+  "frame": 0,
+  "task": "put both the cream cheese box and the butter in the basket"
+ },
+ {
+  "episode_index": 12,
+  "frame": 40,
+  "task": "put both the cream cheese box and the butter in the basket"
+ },
+ {
+  "episode_index": 12,
+  "frame": 80,
+  "task": "put both the cream cheese box and the butter in the basket"
+ },
+ {
+  "episode_index": 12,
+  "frame": 120,
+  "task": "put both the cream cheese box and the butter in the basket"
+ }
+]

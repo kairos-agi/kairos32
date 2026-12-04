@@ -1,0 +1,60 @@
+{
+  "dataset": "In-house data",
+  "sample_id": "episode_000000",
+  "encoding": {
+    "individuals": "Kairos normalized from 1248 x 720 to 1280 x 720 by horizontal resampling (H.264, CRF 18); PF-Cosmos retains its original H.264 stream. Fast-start metadata."
+  },
+  "comparison": {
+    "left": "Kairos 3.2 (4B)",
+    "right": "PF-Cosmos (16B)",
+    "playback": "Original speed; PF-Cosmos holds its last frame for 1/48 s until Kairos ends.",
+    "layout": "Both normalized 1280 x 720 clips scaled to 640 x 360 and concatenated side by side, without padding.",
+    "mp4": {
+      "filename": "comparison/episode_000000.mp4",
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 360,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "48/1",
+      "duration": "5.062500",
+      "nb_frames": "243"
+    },
+    "gif": {
+      "filename": "comparison/episode_000000.gif",
+      "width": 800,
+      "height": 226,
+      "fps": 10
+    }
+  },
+  "sources": [
+    {
+      "filename": "kairos/episode_000000.mp4",
+      "source_sha256": "ff573ec801ec45accfd3f7d4ef1bb91b60dd8c9221060445dd86cf4c20cc832a",
+      "source_bytes": 4797823,
+      "web_bytes": 1822391,
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 720,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "16/1",
+      "duration": "5.062500",
+      "nb_frames": "81",
+      "source_width": 1248,
+      "source_height": 720,
+      "encoding": "Horizontal resampling from 1248 x 720 to 1280 x 720; no crop or padding; H.264 / YUV420p, CRF 18."
+    },
+    {
+      "filename": "pf_cosmos/episode_000000.mp4",
+      "source_sha256": "2d7e78c4351658b0e401c8782dbb42e729cf2f4986f1acbc69c8e31b8d316869",
+      "source_bytes": 1956455,
+      "web_bytes": 1956454,
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 720,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "24/1",
+      "duration": "5.041667",
+      "nb_frames": "121"
+    }
+  ]
+}

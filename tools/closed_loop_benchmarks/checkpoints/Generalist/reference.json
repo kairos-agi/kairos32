@@ -1,0 +1,21 @@
+{
+  "checkpoint": "model.safetensors",
+  "checkpoint_bytes": 21614060680,
+  "header_sha256": "89ba99c5103929ade62a3a84cd09681c6fb80a5cd3c0cfea7edde7be9ad3917d",
+  "sha256": "7341302b80cbcee18c6e4018ac1b5d4a0341e3321a148820026bb8361a26e5e3",
+  "hub": {
+    "checkpoint_bytes": 21614051064,
+    "sha256": "652396a8493abbfeef1eb78972d67ec3d744f7c92839bbaeebca9e6f0aa501d8"
+  },
+  "portable": {
+    "checkpoint_bytes": 21614052408,
+    "header_sha256": "87bc2a7dd4a51e9ec553ee8f9b2785a0f1348b14209d493de172e3f25b0cc1b0",
+    "sha256": "a2d48f7f6e323f596ac33f7d6cea3430c78fdb73d6343030944a59f81bf5a2ab"
+  },
+  "metadata": {
+    "format": "pt",
+    "qworld_wam_switches": "{\"benchmark_input_encoders\": {\"enabled\": true, \"fields\": [\"action_encoder_real\", \"proprio_encoder\"], \"heads\": [\"robocasa50\", \"libero\", \"libero_plus\", \"robotwin\", \"robodojo\", \"simple\"], \"version\": \"benchmark_inputs_v1\"}, \"co_denoise_cfg\": {\"enabled\": true, \"infer_latent_fps\": null, \"infer_latent_horizon\": null, \"latent_loss_weight\": 1.0, \"paired_stage\": null, \"visibility\": \"mutual\"}, \"simple_wam_cfg\": {\"enabled\": true, \"pure_noise_prob\": 0.5, \"pure_noise_video_loss_weight\": 1.0}, \"uas_input_mask_cfg\": {\"enabled\": true}}",
+    "qworld_uas_normalization": "{\"files\": [{\"benchmark\": \"robocasa50\", \"sha256\": \"c740549c98101a2ba9e883a2f1957ad3aa091ee5a1d61db6ef89dadbd7df7c2a\"}, {\"benchmark\": \"libero_plus\", \"sha256\": \"bd00f406ce887f08c185d567a26a3f90a45977d57fe911b722afe00266c741b2\"}, {\"benchmark\": \"libero\", \"sha256\": \"701b8071de9986dac980999aa246d7ff0ee0f8691dee443c327cfce81c1383b6\"}, {\"benchmark\": \"robotwin\", \"sha256\": \"24df1ba994b3d182c8102aa4b7f6aadd91d08528135f8a1b344c8a39dbafecbd\"}, {\"benchmark\": \"gr1\", \"sha256\": \"defcb0941e30f983293cd159ebc65238bc4707bbe50b020f3f5a5a7ea55cd255\"}]}",
+    "qworld_rc50_action_target_contract": "{\"normalization_sha256\": \"c740549c98101a2ba9e883a2f1957ad3aa091ee5a1d61db6ef89dadbd7df7c2a\"}"
+  }
+}

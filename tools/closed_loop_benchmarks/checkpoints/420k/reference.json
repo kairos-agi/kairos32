@@ -1,0 +1,34 @@
+{
+  "checkpoint": "step-420000-ema0999.safetensors",
+  "checkpoint_bytes": 21760932040,
+  "complete_marker": "420000",
+  "normalization": [
+    {
+      "benchmark": "robocasa50",
+      "bundled_path": "normalization/robocasa50.json",
+      "sha256": "2f49de2ec71d9edfa8b5e3fa2a0249b6b2d54f9200bb8b4f8a70c9661dfc63e4",
+      "checkpoint_sha256": "c740549c98101a2ba9e883a2f1957ad3aa091ee5a1d61db6ef89dadbd7df7c2a"
+    },
+    {
+      "benchmark": "libero_plus",
+      "bundled_path": "normalization/libero_plus.json",
+      "sha256": "70a203b3e8465456c42b5ff860ad6d009cc50fd15fc9c1ca0216f7f2bfb92933",
+      "checkpoint_sha256": "bd00f406ce887f08c185d567a26a3f90a45977d57fe911b722afe00266c741b2"
+    },
+    {
+      "benchmark": "libero",
+      "bundled_path": "normalization/libero.json",
+      "sha256": "4d498fceb046b16d1175d52c6772e86973bda8c58ace87d09723e190771a8a2b",
+      "checkpoint_sha256": "701b8071de9986dac980999aa246d7ff0ee0f8691dee443c327cfce81c1383b6"
+    },
+    {
+      "benchmark": "robotwin",
+      "bundled_path": "normalization/robotwin.json",
+      "sha256": "8af6cbd680a45efcb98924e43efe853f034ff1bb0835346459f7e6d295615a20",
+      "checkpoint_sha256": "24df1ba994b3d182c8102aa4b7f6aadd91d08528135f8a1b344c8a39dbafecbd"
+    }
+  ],
+  "header_sha256": "cf0bcc24eda4f776a0c29fd86853a71fe44f040d8bacddeb14f0a4b1612f505f",
+  "source_header_sha256": "03cf859c1e1543d594a3c8b09fa53f8cf9d290fcfa52195f2a5ccf8a98a7d4a3",
+  "payload_sha256": "84ec3353e8f898d8fbf1704a31f45d068dbc8558b8abb36c067f4b5f38f98f4c"
+}
