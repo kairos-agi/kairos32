@@ -6,8 +6,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=thor_deps / /
-COPY --from=krt_release / /
-COPY policy.py run.py /opt/generalist_thor/
+COPY --from=krt_release /usr/ /usr/
+COPY --from=krt_release /root/.triton/cache/ /root/.triton/cache/
+COPY _startup.py policy.py run.py replay.py close_microwave.npz /opt/generalist_thor/
+
+LABEL org.opencontainers.image.source="https://github.com/kairos-agi/kairos32" \
+      org.opencontainers.image.version="rc50-cu130-rc7"
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     TOKENIZERS_PARALLELISM=false \

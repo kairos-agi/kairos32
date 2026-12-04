@@ -1,6 +1,6 @@
 # Generalist inference on NVIDIA Jetson Thor
 
-Replay a RoboCasa50 kitchen task with the Generalist BF16 checkpoint. RC6 was tested on a Jetson AGX Thor Developer Kit running **JetPack 7.2** (`7.2-b187`), **Jetson Linux 39.2.0** and Ubuntu 24.04.4 LTS. The RC6 container supplies KRT, PyTorch 2.9.1, CUDA 13.0 and cuDNN 9.23.2. Run the commands below on the Thor from the repository root.
+Replay a RoboCasa50 kitchen task with the Generalist BF16 checkpoint. RC7 was tested on a Jetson AGX Thor Developer Kit running **JetPack 7.2** (`7.2-b187`), **Jetson Linux 39.2.0** and Ubuntu 24.04.4 LTS. The RC7 container supplies KRT 0.3.21 (build `12cu130rc7`), PyTorch 2.9.1, CUDA 13.0 and cuDNN 9.23.2. Run the commands below on the Thor from the repository root.
 
 ## 1. Install Docker and pull the runtime image
 
@@ -55,14 +55,14 @@ sudo docker info --format '{{json .Runtimes}}'
 
 </details>
 
-**Pull the public RC6 image on the Thor.** Anyone can pull it without signing in to GitHub. Use an account with Docker access, or prefix Docker commands with `sudo`.
+**Pull the RC7 image on the Thor.** Use an account with Docker access, or prefix Docker commands with `sudo`.
 
 ```bash
-image=ghcr.io/castor9559/kairos-model/kairos-generalist-thor:rc50-cu130-rc6
+image=ghcr.io/kairos-agi/kairos32/kairos-generalist-thor:rc50-cu130-rc7
 docker pull "$image"
 ```
 
-The release digest printed by Docker is `sha256:83cb7c09c7a3631b6e5249f38ef8b99ab5970e3dadbaafbd4497edaeddf5e3bd`.
+The release also uses the `:RC7` tag.
 
 ## 2. Download and locate the models
 
@@ -94,31 +94,30 @@ The host directory `model_dir` is mounted at `/models`. For example, if your che
 
 ## 3. Run one task
 
-Replay the recorded **close the microwave door** task. From the repository root, create the container once with two read-only directories. `/models` provides the weights and normalization file from step 2. `/example` provides the replay script and recorded observations. [Original RoboCasa release](https://github.com/robocasa/robocasa/releases/tag/v0.2)
+Replay the recorded **close the microwave door** task. Mount the model directory from step 2 read-only. The image includes the replay script and observations in `/opt/generalist_thor`. [Original RoboCasa release](https://github.com/robocasa/robocasa/releases/tag/v0.2)
 
 ```bash
-docker run -d --name generalist-thor --runtime nvidia --network none \
+docker run -d --name generalist-thor-rc7 --runtime nvidia --network none \
   --mount "type=bind,src=$model_dir,dst=/models,readonly" \
-  --mount "type=bind,src=$PWD/examples/generalist_thor,dst=/example,readonly" \
   --entrypoint sleep "$image" infinity
 ```
 
-The commands below use the example policy mounted at `/example/policy.py` and the KRT backend installed in RC6. On later runs, start the same container with `docker start generalist-thor` if it is stopped.
+On later runs, start the same container with `docker start generalist-thor-rc7` if it is stopped.
 
 **Allow several minutes for the first prediction with empty caches.** The example prints progress to stderr when it starts loading the model, runs the first prediction and finishes that prediction. KRT builds the VAE TensorRT engine, selects GEMM kernels and compiles public Triton kernels as needed. Each new process also loads the weights and captures CUDA Graphs. The reported inference latency is measured after warm-up.
 
 ```bash
-docker exec generalist-thor python3 /example/replay.py \
+docker exec generalist-thor-rc7 python3 /opt/generalist_thor/replay.py \
   --checkpoint "/models/$checkpoint" \
   --text-encoder /models/Qwen3.5-9B --vae /models/Wan2.2-TI2V-5B/Wan2.2_VAE.pth \
   --output /tmp/generalist.npz
 ```
 
-The result contains 11 action chunks of shape `(36, 256)`, one for each observation before the task ends. To save the result on the host, run `docker cp generalist-thor:/tmp/generalist.npz .`.
+The result contains 11 action chunks of shape `(36, 256)`, one for each observation before the task ends. To save the result on the host, run `docker cp generalist-thor-rc7:/tmp/generalist.npz .`.
 
 ### Image and prompt limits
 
-For each observation, the vision encoder takes **one 672 × 224 RGB image**. Place the three 224 × 224 camera views side by side in left, right, wrist order. The image contributes **147 visual tokens** (7 × 21 after spatial merging).
+The vision encoder takes **one 672 × 224 RGB image**. Place the three 224 × 224 camera views side by side in left, right, wrist order. The image contributes **147 visual tokens** (7 × 21 after spatial merging).
 
 After the cached system prefix, the model has **256 context slots**. The image uses 147 slots, the fixed embodiment description and chat formatting use 61, and the robot state uses one. This leaves **47 tokens for the task instruction** with the supplied template and tokenizer. Count the tokens the instruction adds to the formatted prompt. For example, `close the microwave door` adds four tokens and leaves 43 available.
 
@@ -130,16 +129,16 @@ KRT pads valid inputs for execution. An input that needs 257 slots raises `Value
 This command prints the GPU name and the container’s CUDA and cuDNN versions.
 
 ```bash
-docker exec generalist-thor python3 -c \
+docker exec generalist-thor-rc7 python3 -c \
   'import torch; print(torch.cuda.get_device_name(), torch.version.cuda, torch.backends.cudnn.version())'
 ```
 
 For a single observation, prepare an RGB PNG **672 pixels wide × 224 high**, with the left, right and wrist views side by side. In `request.json`, set `prompt` to the task instruction, `state_uas` to an array of 256 finite numbers in physical units, and optionally `seed` to an integer. The command prints a JSON object with the predicted `action_uas`.
 
 ```bash
-docker cp observation.png generalist-thor:/tmp/observation.png
-docker cp request.json generalist-thor:/tmp/request.json
-docker exec generalist-thor python3 /example/run.py \
+docker cp observation.png generalist-thor-rc7:/tmp/observation.png
+docker cp request.json generalist-thor-rc7:/tmp/request.json
+docker exec generalist-thor-rc7 python3 /opt/generalist_thor/run.py \
   --checkpoint "/models/$checkpoint" --stats "$(dirname "/models/$checkpoint")/rc50_actiongoal.json" \
   --text-encoder /models/Qwen3.5-9B --vae /models/Wan2.2-TI2V-5B/Wan2.2_VAE.pth \
   --image /tmp/observation.png --request /tmp/request.json
@@ -151,7 +150,7 @@ For a live caller with an already loaded `ThorPolicy`, call `model.predict(rgb, 
 
 ### Reproduce the KRT measurements
 
-The reported **159.04 ms** is the mean for the Generalist on the test Thor with MAXN, clocks locked and PCI runtime suspend disabled for the GPU. The run reused a built VAE engine, saved GEMM selections and the public Triton cache. A fresh container builds its own caches on first use.
+The command below reproduces the RC7 measurements in the repository benchmark table using the default settings.
 
 <details>
 <summary>Match the benchmark host settings (optional for replay)</summary>
@@ -178,13 +177,13 @@ fi
 
 </details>
 
-Run the replay once to populate the caches, then use the same container for this benchmark. It uses frame 0 of the bundled episode and seed 195, loads the model once and warms it up with five calls. It measures the following 10 calls, from the decoded observation to actions on the CPU. System RAM includes other processes on the Thor. Run with other GPU workloads idle.
+Run the replay once to populate the caches, then use the same container for this benchmark. It uses frame 0 of the bundled episode and seed 195. After five warm-up calls, it measures three batches of ten predictions, from the decoded observation to actions on the CPU. Latency and memory use all three batches, and GPU utilization uses the final batch. System RAM includes other processes on the Thor. Run with other GPU workloads idle.
 
 <details>
 <summary>Show the benchmark command</summary>
 
 ```bash
-docker exec -i --workdir /example generalist-thor python3 - "/models/$checkpoint" <<'PY'
+docker exec -i --workdir /opt/generalist_thor generalist-thor-rc7 python3 - "/models/$checkpoint" <<'PY'
 import ctypes as C
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -197,7 +196,7 @@ import torch
 from policy import ThorPolicy, format_prompt
 
 torch.set_num_threads(4)
-with np.load("/example/close_microwave.npz") as episode:
+with np.load("/opt/generalist_thor/close_microwave.npz") as episode:
     rgb, state = episode["rgb"][0], episode["state_uas"][0]
     prompt = format_prompt(str(episode["prompt"]))
 checkpoint = Path(sys.argv[1])
@@ -234,17 +233,18 @@ def sample():
                         (ram["MemTotal"] - ram["MemAvailable"]) / 2**20))
         done.wait(0.1)
 
-times = []
-print("Warm-up complete. Timing 10 predictions.", file=sys.stderr, flush=True)
+times, intervals = [], []
+print("Warm-up complete. Timing three batches of ten predictions.", file=sys.stderr, flush=True)
 with ThreadPoolExecutor(max_workers=1) as pool:
     monitor = pool.submit(sample)
     try:
-        begin = perf_counter()
-        for _ in range(10):
-            start = perf_counter()
-            predict()
-            times.append((perf_counter() - start) * 1000)
-        end = perf_counter()
+        for batch in range(3):
+            begin = perf_counter()
+            for _ in range(10):
+                start = perf_counter()
+                predict()
+                times.append((perf_counter() - start) * 1000)
+            intervals.append((begin, perf_counter()))
     finally:
         done.set()
         try:
@@ -252,12 +252,16 @@ with ThreadPoolExecutor(max_workers=1) as pool:
         finally:
             nvml.nvmlShutdown()
 
-measured = [row[1:] for row in samples if begin <= row[0] <= end]
+measured = [row[1:] for row in samples if any(begin <= row[0] <= end for begin, end in intervals)]
 if not measured:
     raise RuntimeError("No GPU or memory samples during the timed calls")
-gpu, alloc, ram = np.array(measured).T
+_, alloc, ram = np.array(measured).T
+begin, end = intervals[-1]
+gpu = [row[1] for row in samples if begin <= row[0] <= end]
+if not gpu:
+    raise RuntimeError("No GPU samples during the final batch")
 print(f"Latency mean / P90: {np.mean(times):.2f} / {np.percentile(times, 90):.2f} ms")
-print(f"GPU utilization: {gpu.mean():.1f}%, median GPU allocation: {np.median(alloc):.2f} GiB")
+print(f"GPU utilization: {np.mean(gpu):.1f}%, median GPU allocation: {np.median(alloc):.2f} GiB")
 print(f"Median system RAM: {np.median(ram):.2f} GiB")
 PY
 ```
@@ -271,7 +275,7 @@ Keep each ablation checkpoint and its `rc50_actiongoal.json` together under the 
 ```bash
 setting=exp2_no_onevideo
 checkpoint="20261129_deploy_bf16_ablation/$setting/abl_${setting}_rc50post_step40000_ema_bf16.safetensors"
-docker exec generalist-thor python3 /example/replay.py \
+docker exec generalist-thor-rc7 python3 /opt/generalist_thor/replay.py \
   --checkpoint "/models/$checkpoint" \
   --text-encoder /models/Qwen3.5-9B --vae /models/Wan2.2-TI2V-5B/Wan2.2_VAE.pth \
   --output "/tmp/$setting.npz"
@@ -281,4 +285,4 @@ The supported settings are `exp1_full`, `exp2_no_onevideo`, `exp3_no_co`, `exp5_
 
 The six checkpoints share the Qwen and VAE assets. KRT stores encoder bundles and text GEMM selections in `/cache`. Public Flash Linear Attention kernels use the Triton cache in `/root/.triton`. Both caches persist when you stop and restart this container. Keep the encoder paths stable when switching DiT checkpoints. If you replace encoder files, update their modification times or use a versioned path so KRT rebuilds the bundle.
 
-After inference finishes, use `docker stop generalist-thor` to stop the container.
+After inference finishes, use `docker stop generalist-thor-rc7` to stop the container.

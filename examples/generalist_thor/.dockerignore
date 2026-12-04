@@ -1,4 +1,7 @@
 *
 !Dockerfile
+!_startup.py
 !policy.py
 !run.py
+!replay.py
+!close_microwave.npz
