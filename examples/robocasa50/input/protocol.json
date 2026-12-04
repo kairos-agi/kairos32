@@ -1,0 +1,30 @@
+{
+ "benchmark": "robocasa50",
+ "checkpoint": "model.safetensors",
+ "denoising_steps": 5,
+ "predict_execute": "36 / 24",
+ "episodes": 1200,
+ "episode_table": "tools/closed_loop_benchmarks/generalist/rc50/experiment.json",
+ "lanes_per_task": 5,
+ "episodes_per_lane": 10,
+ "seed": 42,
+ "normalization": "actionnorm_0p85pct.json",
+ "quick_mode": {
+  "protocol": "rldx_reference_case",
+  "selection": [
+   {
+    "key": "PnPCounterToSink-036",
+    "episodes": 1
+   }
+  ],
+  "seed": 231,
+  "max_steps": 720,
+  "full_score_eligible": false,
+  "constructor_seed": 42,
+  "scene": [
+   2,
+   2
+  ],
+  "init_sha256": "cde97012391b074a769fc28eaa050005b15c2591facc004e651a2391eb57bad5"
+ }
+}

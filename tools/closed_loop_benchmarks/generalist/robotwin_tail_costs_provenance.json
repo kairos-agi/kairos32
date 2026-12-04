@@ -1,0 +1,913 @@
+{
+  "chunk_cost_estimator": "median_parent_seconds * chunk_episodes / 100 + 60 seconds process-start allowance",
+  "cost_file_sha256": "9ab1a5ed8d417f09d68fe354bce77c4eb752c07f73b84a2b90c6eb13aa69993a",
+  "estimator": "median successful full-task wall-clock seconds from all available throughput events; each parent job contains 100 episodes",
+  "manifest_sha256": "0d558cef6a356efa0eff75bddcc96f275c987ab3c61292483cba65cdd359cdc8",
+  "measurement_count": 250,
+  "per_task": {
+    "demo_clean-adjust_bottle": {
+      "median_seconds": 5478.843,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_clean-beat_block_hammer": {
+      "median_seconds": 3797.337,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_clean-blocks_ranking_rgb": {
+      "median_seconds": 8911.636,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_clean-blocks_ranking_size": {
+      "median_seconds": 11540.754,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_clean-click_alarmclock": {
+      "median_seconds": 2996.332,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_clean-click_bell": {
+      "median_seconds": 2720.721,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_clean-dump_bin_bigbin": {
+      "median_seconds": 7070.911,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_clean-grab_roller": {
+      "median_seconds": 3670.328,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_clean-handover_block": {
+      "median_seconds": 11334.245,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_clean-handover_mic": {
+      "median_seconds": 7434.602,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_clean-hanging_mug": {
+      "median_seconds": 10662.252,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_clean-lift_pot": {
+      "median_seconds": 5593.83,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_clean-move_can_pot": {
+      "median_seconds": 7241.428,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_clean-move_pillbottle_pad": {
+      "median_seconds": 6919.66,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_clean-move_playingcard_away": {
+      "median_seconds": 3377.898,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_clean-move_stapler_pad": {
+      "median_seconds": 4970.946,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_clean-open_laptop": {
+      "median_seconds": 5566.482,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_clean-open_microwave": {
+      "median_seconds": 21004.848,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_clean-pick_diverse_bottles": {
+      "median_seconds": 7264.617,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_clean-pick_dual_bottles": {
+      "median_seconds": 6654.332,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_clean-place_a2b_left": {
+      "median_seconds": 4493.545,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_clean-place_a2b_right": {
+      "median_seconds": 4837.385,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_clean-place_bread_basket": {
+      "median_seconds": 7228.922,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_clean-place_bread_skillet": {
+      "median_seconds": 6527.262,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_clean-place_burger_fries": {
+      "median_seconds": 7175.887,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_clean-place_can_basket": {
+      "median_seconds": 12936.806,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_clean-place_cans_plasticbox": {
+      "median_seconds": 9460.042,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_clean-place_container_plate": {
+      "median_seconds": 4065.87,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_clean-place_dual_shoes": {
+      "median_seconds": 9077.137,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_clean-place_empty_cup": {
+      "median_seconds": 4447.101,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_clean-place_fan": {
+      "median_seconds": 4817.59,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_clean-place_mouse_pad": {
+      "median_seconds": 5747.351,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_clean-place_object_basket": {
+      "median_seconds": 9511.182,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_clean-place_object_scale": {
+      "median_seconds": 4798.376,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_clean-place_object_stand": {
+      "median_seconds": 4521.592,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_clean-place_phone_stand": {
+      "median_seconds": 4279.396,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_clean-place_shoe": {
+      "median_seconds": 4829.765,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_clean-press_stapler": {
+      "median_seconds": 3229.085,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_clean-put_bottles_dustbin": {
+      "median_seconds": 21024.594,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_clean-put_object_cabinet": {
+      "median_seconds": 17869.994,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_clean-rotate_qrcode": {
+      "median_seconds": 4567.198,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_clean-scan_object": {
+      "median_seconds": 11902.601,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_clean-shake_bottle": {
+      "median_seconds": 4312.152,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_clean-shake_bottle_horizontally": {
+      "median_seconds": 4575.03,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_clean-stack_blocks_three": {
+      "median_seconds": 10133.628,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_clean-stack_blocks_two": {
+      "median_seconds": 7396.328,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_clean-stack_bowls_three": {
+      "median_seconds": 12510.613,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_clean-stack_bowls_two": {
+      "median_seconds": 8184.433,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_clean-stamp_seal": {
+      "median_seconds": 4880.188,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_clean-turn_switch": {
+      "median_seconds": 6274.643,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_randomized-adjust_bottle": {
+      "median_seconds": 6298.748,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_randomized-beat_block_hammer": {
+      "median_seconds": 4780.729,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_randomized-blocks_ranking_rgb": {
+      "median_seconds": 9951.282,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_randomized-blocks_ranking_size": {
+      "median_seconds": 11331.221,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_randomized-click_alarmclock": {
+      "median_seconds": 5512.184,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_randomized-click_bell": {
+      "median_seconds": 5066.521,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_randomized-dump_bin_bigbin": {
+      "median_seconds": 7248.586,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_randomized-grab_roller": {
+      "median_seconds": 4423.001,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_randomized-handover_block": {
+      "median_seconds": 12698.282,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_randomized-handover_mic": {
+      "median_seconds": 9109.916,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_randomized-hanging_mug": {
+      "median_seconds": 15363.705,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_randomized-lift_pot": {
+      "median_seconds": 6559.575,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_randomized-move_can_pot": {
+      "median_seconds": 8246.074,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_randomized-move_pillbottle_pad": {
+      "median_seconds": 7077.961,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_randomized-move_playingcard_away": {
+      "median_seconds": 3889.398,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_randomized-move_stapler_pad": {
+      "median_seconds": 6280.225,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_randomized-open_laptop": {
+      "median_seconds": 5598.377,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_randomized-open_microwave": {
+      "median_seconds": 19911.269,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_randomized-pick_diverse_bottles": {
+      "median_seconds": 9101.247,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_randomized-pick_dual_bottles": {
+      "median_seconds": 8624.631,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_randomized-place_a2b_left": {
+      "median_seconds": 4919.854,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_randomized-place_a2b_right": {
+      "median_seconds": 5364.626,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_randomized-place_bread_basket": {
+      "median_seconds": 7676.68,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_randomized-place_bread_skillet": {
+      "median_seconds": 7460.336,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_randomized-place_burger_fries": {
+      "median_seconds": 7564.286,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_randomized-place_can_basket": {
+      "median_seconds": 15651.897,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_randomized-place_cans_plasticbox": {
+      "median_seconds": 10164.469,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_randomized-place_container_plate": {
+      "median_seconds": 4177.916,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_randomized-place_dual_shoes": {
+      "median_seconds": 9438.227,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_randomized-place_empty_cup": {
+      "median_seconds": 4850.668,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_randomized-place_fan": {
+      "median_seconds": 5104.089,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_randomized-place_mouse_pad": {
+      "median_seconds": 6792.617,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_randomized-place_object_basket": {
+      "median_seconds": 10784.676,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_randomized-place_object_scale": {
+      "median_seconds": 5118.804,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_randomized-place_object_stand": {
+      "median_seconds": 4951.788,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_randomized-place_phone_stand": {
+      "median_seconds": 5312.361,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_randomized-place_shoe": {
+      "median_seconds": 4665.671,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_randomized-press_stapler": {
+      "median_seconds": 3740.798,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_randomized-put_bottles_dustbin": {
+      "median_seconds": 24888.831,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_randomized-put_object_cabinet": {
+      "median_seconds": 24361.871,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_randomized-rotate_qrcode": {
+      "median_seconds": 5466.062,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_randomized-scan_object": {
+      "median_seconds": 11838.801,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_randomized-shake_bottle": {
+      "median_seconds": 5352.011,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_randomized-shake_bottle_horizontally": {
+      "median_seconds": 4999.322,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_randomized-stack_blocks_three": {
+      "median_seconds": 10408.765,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_randomized-stack_blocks_two": {
+      "median_seconds": 7498.934,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_randomized-stack_bowls_three": {
+      "median_seconds": 14551.768,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_randomized-stack_bowls_two": {
+      "median_seconds": 7960.344,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    },
+    "demo_randomized-stamp_seal": {
+      "median_seconds": 5143.176,
+      "observations": 3,
+      "sources": [
+        "370k",
+        "385k",
+        "440k"
+      ]
+    },
+    "demo_randomized-turn_switch": {
+      "median_seconds": 8186.024,
+      "observations": 2,
+      "sources": [
+        "370k",
+        "385k"
+      ]
+    }
+  },
+  "schema_version": "robotwin_task_cost_profile_v2",
+  "source_event_audit": {
+    "370k": {
+      "coverage": "complete",
+      "successful_events": 100,
+      "unique_task_configs": 100
+    },
+    "385k": {
+      "coverage": "complete",
+      "successful_events": 100,
+      "unique_task_configs": 100
+    },
+    "440k": {
+      "coverage": "partial",
+      "successful_events": 50,
+      "unique_task_configs": 50
+    }
+  },
+  "sources": [
+    {
+      "checkpoint": "step-385000-ema0999.safetensors",
+      "evaluation": "uas-g32-v4-short-d5; goaldiv385k; exec 40",
+      "failed_or_retried_events_excluded": 4,
+      "id": "385k",
+      "nodes": 4,
+      "result_root": "/KAIROS_vepfs-2/KAIROS_vepfs/lipu2/env/kairos_benchmark_goaldiv_385k_best4n/env/results/auto/step-385000-ema0999-33c341f4ea99",
+      "result_tag_prefix": "uas-g32-v4-short-d5-goaldiv385k-exec16-16-24-36-40-4node-goaldiv375k-exec16-16-24-36-40-robotwin-sim-chunk64-shard*of4",
+      "successful_events": 100,
+      "task_config_coverage": 100
+    },
+    {
+      "checkpoint": "step-370000-ema0999.safetensors",
+      "evaluation": "uas-g32-v4-short-d5; goaldiv370k; exec 40",
+      "failed_or_retried_events_excluded": 0,
+      "id": "370k",
+      "nodes": 6,
+      "result_root": "/KAIROS_vepfs-2/KAIROS_vepfs/lipu2/env/kairos_benchmark_goaldiv_370k_best8n/env/results/auto/step-370000-ema0999-acc1d75b0d18",
+      "result_tag_prefix": "uas-g32-v4-short-d5-goaldiv370k-exec16-16-24-32-40-6node-goaldiv370k-exec16-16-24-32-40-robotwin-sim-chunk64-shard*of6",
+      "successful_events": 100,
+      "task_config_coverage": 100
+    },
+    {
+      "checkpoint": "step-440000-ema0999.safetensors",
+      "coverage": "partial; only completed shards counted",
+      "evaluation": "uas-g32-v4-short-d5; goaldiv440k; exec 40",
+      "id": "440k",
+      "nodes": 6,
+      "result_root": "/KAIROS_vepfs-2/KAIROS_vepfs/lipu2/env/kairos_benchmark_jvjgf_440k_6n/env/results/auto/step-440000-ema0999-bc8cde8d3e67",
+      "result_tag_prefix": "uas-g32-v4-short-d5-goaldiv440k-exec16-16-24-36-40-6node-goaldiv375k-exec16-16-24-36-40-robotwin-sim-chunk64-shard*of6",
+      "successful_events": 50,
+      "task_config_coverage": 50
+    }
+  ],
+  "task_config_count": 100
+}

@@ -1,0 +1,8 @@
+{
+  "effective_sha256": "d65fc13fba63b53fcf1a5770ba41decbd38ae8216b304ff471f1090fafda11e9",
+  "run_files": {
+    "normalization_manifest.json": "e0bcdec46c8a48e33c8778b4961134cc24629c91470d71296e7b21b42bf76f33",
+    "inference_config.json": "d65fc13fba63b53fcf1a5770ba41decbd38ae8216b304ff471f1090fafda11e9"
+  },
+  "semantic_sha256": "959924bf03bcf627cb7e1965fc652700779c4b403ce96d60a772f613d0c55d13"
+}

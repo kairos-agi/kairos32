@@ -1,0 +1,22 @@
+{
+  "reference": "benchmark-420k-reference",
+  "source_files": 23561,
+  "source_rebuild": "passed",
+  "packages": {
+    "libero": {
+      "python_files_verified": 159,
+      "wheel_rebuild": "passed"
+    },
+    "robocasa50": {
+      "python_files_verified": 198,
+      "wheel_rebuild": "passed"
+    },
+    "robotwin": {
+      "python_files_verified": 77,
+      "wheel_rebuild": "passed"
+    }
+  },
+  "fresh_dependency_install": false,
+  "fresh_gpu_rollout": false,
+  "reference_runtime_readonly_audit": "passed: all six source trees, four package-version lists and patched Python files"
+}

@@ -1,0 +1,38 @@
+# Versions this release was verified with (Python 3.10, CUDA 12.6, NVIDIA A800-80GB).
+# Install torch / torchvision / triton for your CUDA first, then the rest with
+#   pip install --no-build-isolation -r requirements.txt
+# (flash-attn and causal-conv1d compile against the installed torch).
+torch==2.6.0
+torchvision==0.21.0
+triton==3.2.0
+deepspeed==0.17.6
+accelerate==1.8.1
+transformers==5.2.0
+mmengine==0.10.7
+megatron-core==0.10.0
+flash-attn==2.6.3
+flash-linear-attention==0.4.0
+causal-conv1d==1.5.3.post1
+modelscope==1.33.0
+peft==0.18.0
+einops==0.8.1
+safetensors==0.7.0
+numpy==2.2.5
+pillow==11.3.0
+pyarrow==22.0.0
+decord==0.6.0
+av==16.0.1
+imageio==2.37.0
+tensorboard==2.20.0
+sentencepiece
+ftfy
+tqdm
+pyyaml
+scipy==1.15.3
+pandas==2.3.3
+psutil==7.0.0
+regex==2024.11.6
+huggingface_hub==1.8.0
+# Optional: diffusers, only for the non-default UniPC / DPM++ samplers (KAIROS_SOLVER_METHOD=unipc|dpmpp).
+# NVIDIA apex (fused RMSNorm) is also required. Use the pinned Torch 2.6 compatibility installer:
+#   bash scripts/install_apex.sh python

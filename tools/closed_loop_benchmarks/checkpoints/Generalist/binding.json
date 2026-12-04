@@ -1,0 +1,9 @@
+{
+  "run_files": {
+    "reference.json": "f2949e53b3c1d7d06ad58ac03129ee8d140c68f41714574650366c76f4c1e181",
+    "normalization_manifest.json": "46f2381e32e62f855beba0fef2e68f0278195ce4c8c3e56a5c41b2173e3224ca",
+    "inference_config.json": "9ec7b592a738e64bf7830aa6a8b4092c1573275ce3118284a1546ae5d24fe1e0"
+  },
+  "effective_sha256": "9ec7b592a738e64bf7830aa6a8b4092c1573275ce3118284a1546ae5d24fe1e0",
+  "semantic_sha256": "959924bf03bcf627cb7e1965fc652700779c4b403ce96d60a772f613d0c55d13"
+}

@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+/work/
+/checkpoints/
+
+/tools/closed_loop_benchmarks/env/
+/tools/closed_loop_benchmarks/checkpoints/**/*.safetensors
+/examples/*/output/

@@ -1,0 +1,20 @@
+{
+  "files": [
+    {
+      "benchmark": "libero",
+      "sha256": "701b8071de9986dac980999aa246d7ff0ee0f8691dee443c327cfce81c1383b6"
+    },
+    {
+      "benchmark": "libero_plus",
+      "sha256": "bd00f406ce887f08c185d567a26a3f90a45977d57fe911b722afe00266c741b2"
+    },
+    {
+      "benchmark": "robocasa50",
+      "sha256": "c740549c98101a2ba9e883a2f1957ad3aa091ee5a1d61db6ef89dadbd7df7c2a"
+    },
+    {
+      "benchmark": "robotwin",
+      "sha256": "24df1ba994b3d182c8102aa4b7f6aadd91d08528135f8a1b344c8a39dbafecbd"
+    }
+  ]
+}

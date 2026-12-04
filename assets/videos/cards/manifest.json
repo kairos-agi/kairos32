@@ -1,0 +1,53 @@
+{
+  "width": 1280,
+  "height": 360,
+  "fps": 16,
+  "loop": 0,
+  "quality": 82,
+  "video_region": {
+    "x": 0,
+    "y": 0,
+    "width": 1280,
+    "height": 360
+  },
+  "labels": {
+    "style": "Translucent overlay",
+    "background_opacity": 0.58,
+    "top_row": {
+      "y": 10,
+      "height": 30
+    },
+    "failure_note": {
+      "y": 324,
+      "height": 26,
+      "alignment": "right"
+    }
+  },
+  "playback": "Original speed. Preview frames sampled at 16 fps; paired MP4 links preserve 48 fps.",
+  "cards": [
+    {
+      "file": "robot_019.webp",
+      "source": "../paibench/robot_019_comparison.mp4",
+      "instruction": "Put the pot in the sink.",
+      "note": "Instruction mismatch (pot not in sink).",
+      "source_sha256": "2f2bc6380dd2c3636463bd2af238b3e5c3764a1d2726b4cacc9bf31daa18568f",
+      "bytes": 4557932
+    },
+    {
+      "file": "robot_096.webp",
+      "source": "../paibench/robot_096_comparison.mp4",
+      "instruction": "Turn right with the tray.",
+      "note": "Physics violation (floating object).",
+      "source_sha256": "8aaf0b6496fcee7eff3ed9de5d5251450fe73ea9eb4e9f6957df8e9aea7bbcf8",
+      "bytes": 3230798
+    },
+    {
+      "file": "episode_000000.webp",
+      "source": "../inhouse/comparison/episode_000000.mp4",
+      "instruction": "Close the microwave door.",
+      "note": "Geometry error (door too long).",
+      "source_sha256": "4de5555e09776fbb67754fda2a8383479d1414bff9c0a7f78a5c4b7994d770d4",
+      "bytes": 3347626
+    }
+  ]
+}

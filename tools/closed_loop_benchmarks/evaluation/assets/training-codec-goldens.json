@@ -1,0 +1,7 @@
+{
+  "description": "Frozen training-encoder outputs; no training source required when testing",
+  "sources": {
+    "libero_plus_adapter.py": "3af66daf5664da0087df19c5cf3e3dad1801eb5fb83b9c55fde0facaf4ed8cec",
+    "robotwin_fastwam_adapter.py": "0b0194b4d3b5cf0c02f045623134e8ca5fda3f05d51e4987119bc20f403e3485"
+  }
+}
