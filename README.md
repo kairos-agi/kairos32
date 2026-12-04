@@ -1,4 +1,4 @@
-# Kairos 3.2 · kairos-model
+# Kairos 3.2 · kairos32
 
 <p align="center">
     <img src="assets/logo_kairos.png" width="500"/>
@@ -6,7 +6,7 @@
 
 <p align="center">
     💜 Kairos Platform (coming soon) &nbsp;&nbsp;|&nbsp;&nbsp;
-    <picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/github-mark-white.svg"><img src="assets/icons/github-mark.svg" height="16" alt="GitHub"/></picture> <a href="https://github.com/shanyou92/kairos-model">GitHub</a> &nbsp;&nbsp;|&nbsp;&nbsp;
+    <picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/github-mark-white.svg"><img src="assets/icons/github-mark.svg" height="16" alt="GitHub"/></picture> <a href="https://github.com/kairos-agi/kairos32">GitHub</a> &nbsp;&nbsp;|&nbsp;&nbsp;
     <img src="assets/icons/huggingface.svg" height="16" alt="Hugging Face"/> <a href="https://huggingface.co/collections/ACERobotics/kairos32-6b0aa4eaf7764becbf7ab2f4">Hugging Face</a> &nbsp;&nbsp;|&nbsp;&nbsp;
     <img src="assets/icons/modelscope.png" height="16" alt="ModelScope"/> <a href="https://modelscope.cn/collections/kairos-team/Kairos32">ModelScope</a> &nbsp;&nbsp;|&nbsp;&nbsp;
     📑 <a href="https://arxiv.org/abs/2612.00978">Technical Report</a>
@@ -26,7 +26,7 @@ unseen zero-shot tasks, and one-shot human demonstrations.
     <img src="assets/kairos32_teaser.png" width="100%"/>
 </p>
 
-This is [**kairos-model**](https://github.com/shanyou92/kairos-model): the inference code of Kairos 3.2 with ready-to-run examples, an open-loop check of
+This is [**kairos32**](https://github.com/kairos-agi/kairos32): the inference code of Kairos 3.2 with ready-to-run examples, an open-loop check of
 the pretrained base model and one-click scripts that deploy each simulator and reproduce the simulation
 benchmarks of the generalist checkpoint. Post-training on your own robot, the agent interface and the full
 model documentation are in [**kairos-pt**](https://github.com/shanyou92/kairos-pt).
@@ -211,7 +211,7 @@ simulators, and the CUDA 12.6 toolkit. System packages (Ubuntu): `build-essentia
 libglib2.0-0 libvulkan1 libmagickwand-dev`.
 
 ```bash
-git clone https://github.com/shanyou92/kairos-model.git && cd kairos-model
+git clone https://github.com/kairos-agi/kairos32.git && cd kairos32
 export CUDA_HOME=/usr/local/cuda-12.6
 bash scripts/setup_env.sh
 ```
