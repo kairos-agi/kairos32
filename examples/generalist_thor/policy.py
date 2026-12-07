@@ -83,12 +83,8 @@ class ThorPolicy:
     """One checkpoint and one reusable CUDA Graph for batch-one RC50."""
 
     @torch.inference_mode()
-    def __init__(self, checkpoint, stats, text_encoder, vae, cache, *, text_precision="int8_mlp_last25_attention_last24_gdn_grouped",
-                 world_precision="mxfp8_ffn_down_first20", action_precision="int8", evaluations=3, overlap=True):
-        if evaluations != 3:
-            raise ValueError("RoboCasa50 deployment uses exactly three Action DiT evaluations")
-        from kairos_runtime.simple_wam_forward import SimpleWamLayers
-        from kairos_runtime.wam_encoders import WamEncoders
+    def __init__(self, checkpoint, stats, text_encoder, vae, cache):
+        from kairos_runtime.deployment import load_wam_components
 
         checkpoint = Path(checkpoint).resolve(strict=True)
         self.frames, self.visibility, head, expected = _checkpoint_contract(checkpoint)
@@ -97,11 +93,9 @@ class ThorPolicy:
             raise ValueError("RC50 normalization does not match the checkpoint binding")
         bounds = json.loads(stats)
         self.state_stats, self.action_stats = (_Quantiles(bounds[name]) for name in ("state", "action"))
-        self.encoders = WamEncoders(text_encoder, vae, system_prompt=SYSTEM_PROMPT, cache=cache,
-                                    height=HEIGHT, width=WIDTH, text_precision=text_precision, enable_thinking=False)
-        self.layers = SimpleWamLayers(
-            None, None, checkpoint=checkpoint, benchmark_head=head, action_visibility=self.visibility,
-            world_dit_precision=world_precision, action_ffn_precision=action_precision, action_ffn_parallel=True,
+        self.encoders, self.layers = load_wam_components(
+            checkpoint, text_encoder, vae, cache, system_prompt=SYSTEM_PROMPT,
+            height=HEIGHT, width=WIDTH, benchmark_head=head, action_visibility=self.visibility,
         )
         inactive = torch.ones(ACTION_DIM, dtype=torch.bool)
         inactive[list(ACTIVE_SLOTS)] = False
@@ -120,14 +114,13 @@ class ThorPolicy:
         self._lock = Lock()
         self._graph = None
         self._seed = None
-        self._world_stream = torch.cuda.Stream() if overlap else None
+        self._world_stream = torch.cuda.Stream()
         self._publish, self._require = {}, {}
-        if overlap:
-            layers = self.layers.video_kv_layers
-            for begin in range(0, len(layers), 4):
-                ready = torch.cuda.Event()
-                self._publish[layers[min(begin + 3, len(layers) - 1)]] = ready
-                self._require[layers[begin]] = ready
+        layers = self.layers.video_kv_layers
+        for begin in range(0, len(layers), 4):
+            ready = torch.cuda.Event()
+            self._publish[layers[min(begin + 3, len(layers) - 1)]] = ready
+            self._require[layers[begin]] = ready
 
     def _fill_noise(self, latent, seed):
         if self._seed != seed:
@@ -151,13 +144,10 @@ class ThorPolicy:
 
     def _execute(self):
         world_stream = self._world_stream
-        if world_stream is None:
-            kv = self.layers.world_kv(self.video, self.context, self.mask)
-        else:
-            caller = torch.cuda.current_stream()
-            world_stream.wait_stream(caller)
-            with torch.cuda.stream(world_stream):
-                kv = self.layers.world_kv(self.video, self.context, self.mask, kv_ready=self._publish)
+        caller = torch.cuda.current_stream()
+        world_stream.wait_stream(caller)
+        with torch.cuda.stream(world_stream):
+            kv = self.layers.world_kv(self.video, self.context, self.mask, kv_ready=self._publish)
         cross = self.layers.action_context(kv, self.context, self.mask, HORIZON)
         real = self.real.masked_fill(self.inactive, 0)
         co = self.co
@@ -177,8 +167,7 @@ class ThorPolicy:
                 if index == 0 and self.correction is not None:
                     previous = velocity, co_velocity
             real.masked_fill_(self.inactive, 0)
-        if world_stream is not None:
-            caller.wait_stream(world_stream)
+        caller.wait_stream(world_stream)
         return real
 
     def _corrected_step(self, value, velocity, first, interval):

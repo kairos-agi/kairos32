@@ -187,22 +187,22 @@ episode on average**, with Kairos completing **76.4% of episodes alone**.
 
 ## ⚡ NVIDIA Jetson Thor Inference
 
-The Kairos 3.2 Generalist BF16 checkpoint runs on a Jetson AGX Thor Developer Kit with 128 GB of unified memory in MAXN mode. The KRT image is `kairos-generalist-thor:rc50-cu130-rc6` (PyTorch 2.9.1, CUDA 13.0, cuDNN 9.23.2).
+The Kairos 3.2 Generalist BF16 checkpoint runs on a Jetson AGX Thor Developer Kit with 128 GB of unified memory in MAXN mode. The KRT RC7 image uses PyTorch 2.9.1, CUDA 13.0 and cuDNN 9.23.2.
 
-Both runs use the first observation from the RoboCasa50 microwave task. Each call takes a 224 × 672 three-camera RGB image, robot state and instruction, and returns 36 actions. The PyTorch BF16 baseline uses five denoising steps. KRT uses three steps, CUDA Graphs, INT8 for selected text and action layers, and MXFP8 for selected Video DiT projections.
+Both runs use the first observation from the RoboCasa50 microwave task. Each call takes a 224 × 672 three-camera RGB image, robot state and instruction, and returns 36 actions. The PyTorch BF16 baseline uses five denoising steps. KRT RC7 uses three steps, CUDA Graphs and mixed precision.
 
 | Configuration | Latency (ms/call, mean / P90) | GPU utilization (mean, %) | Median GPU allocation (GiB) | Median system RAM (GiB) |
 |:---:|:---:|:---:|:---:|:---:|
 | Baseline (PyTorch BF16) | 746.08 / 748.41 | 93.9 | 25.96 | 44.94 |
-| Optimized (KRT RC6) | 159.04 / 159.66 | 97.8 | 22.68 | 41.60 |
+| Optimized (KRT RC7, default) | **98.28 / 98.57** | **97.4%** | 21.21 | 42.46 |
 
-After five warm-up calls, we timed ten batch-one calls from decoded inputs to actions returned on the CPU. Memory and GPU utilization were sampled during those ten calls. GPU allocation is part of the Thor’s unified memory.
+After five warm-up calls, we measured ten batch-one predictions for PyTorch and three batches of ten for KRT. Timing runs from decoded inputs to actions returned on the CPU. Latency and memory use all timed batches. GPU utilization uses the final ten predictions in each run. GPU allocation is part of the Thor’s unified memory.
 
-KRT reduced mean latency from 746.08 to 159.04 ms per action chunk, a **4.69× speedup**.
+KRT RC7 reduced mean latency from 746.08 to 98.28 ms per action chunk, a **7.59× speedup**.
 
 ### Reproduce
 
-[Run the Generalist example on Jetson Thor](examples/generalist_thor/README.md)
+[Pull the RC7 image and run the Generalist example on Jetson Thor](examples/generalist_thor/README.md)
 
 ## 🔧 Install
 
