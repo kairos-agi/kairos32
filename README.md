@@ -1,11 +1,13 @@
-# Kairos 3.2 · kairos32
+English | [简体中文](README_zh.md)
+
+# Kairos 3.2
 
 <p align="center">
     <img src="assets/logo_kairos.png" width="500"/>
 </p>
 
 <p align="center">
-    💜 Kairos Platform (coming soon) &nbsp;&nbsp;|&nbsp;&nbsp;
+    💜 <a href="https://kairos-agi.github.io/kairos32_website/">Project Page</a> &nbsp;&nbsp;|&nbsp;&nbsp;
     <picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/github-mark-white.svg"><img src="assets/icons/github-mark.svg" height="16" alt="GitHub"/></picture> <a href="https://github.com/kairos-agi/kairos32">GitHub</a> &nbsp;&nbsp;|&nbsp;&nbsp;
     <img src="assets/icons/huggingface.svg" height="16" alt="Hugging Face"/> <a href="https://huggingface.co/collections/ACERobotics/kairos32-6b0aa4eaf7764becbf7ab2f4">Hugging Face</a> &nbsp;&nbsp;|&nbsp;&nbsp;
     <img src="assets/icons/modelscope.png" height="16" alt="ModelScope"/> <a href="https://modelscope.cn/collections/kairos-team/Kairos32">ModelScope</a> &nbsp;&nbsp;|&nbsp;&nbsp;
@@ -26,16 +28,16 @@ unseen zero-shot tasks, and one-shot human demonstrations.
     <img src="assets/kairos32_teaser.png" width="100%"/>
 </p>
 
-This is [**kairos32**](https://github.com/kairos-agi/kairos32): the inference code of Kairos 3.2 with ready-to-run examples, an open-loop check of
-the pretrained base model and one-click scripts that deploy each simulator and reproduce the simulation
-benchmarks of the generalist checkpoint. Post-training on your own robot, the agent interface and the full
-model documentation are in [**kairos-pt**](https://github.com/shanyou92/kairos-pt).
+This repository holds the Kairos 3.2 model code with the **Kairos3.2-WAM-14B-Base** and
+**Kairos3.2-WAM-14B-Generalist** weights: one-click reproduction of the simulation benchmarks, post-training on
+your own robot from any LeRobot dataset, deployment, and an agent interface.
 
 ## 🔥 Latest News
 
+- **Dec 7, 2026**: 📦 Open-sourced [**Kairos-Data**](dataset/), with **26K+ hours** of egocentric and robot videos and multi-granularity Instruction Tree annotations.
 - **Nov 30, 2026**: 📑 The Kairos 3.2 [technical report](https://arxiv.org/abs/2612.00978) is released.
-- **Nov 27, 2026**: 🚀 Released inference examples for **Kairos3.2-WAM-14B-Base** and
-  **Kairos3.2-WAM-14B-Generalist**, with post-training code in [**kairos-pt**](https://github.com/shanyou92/kairos-pt).
+- **Nov 27, 2026**: 🚀 Released **Kairos3.2-WAM-14B-Base** and **Kairos3.2-WAM-14B-Generalist** with inference,
+  one-click benchmark reproduction and post-training code for any LeRobot dataset.
 
 ## ✨ Highlights
 
@@ -95,10 +97,10 @@ Rather than pairing an entire episode with one coarse task label, each egocentri
 decomposed into nested behavioral intervals paired with instructions spanning atomic instructions ("lift the left
 hand"), subtasks, tasks, and long-horizon goals (**286M nodes / 2.29B instructions**). Pretraining therefore aligns the
 executor with whatever granularity an online planner issues. We open-source instruction-tree annotations for
-**26K+ hours** of video in [**kairos-data**](https://github.com/shanyou92/kairos-data).
+**26K+ hours** of video in [**Kairos-Data**](dataset/).
 
 <p align="center">
-    <img src="assets/ego_robot_tree_exm.png" width="100%"/>
+    <img src="dataset/assets/pouch-tree.webp" width="100%" alt="Pouch scanning and packing video with synchronized Instruction Tree highlights and instructions."/>
 </p>
 
 ### 🔀 Dual action supervision &amp; OmniUAS for cross-embodiment execution
@@ -157,6 +159,8 @@ See [model downloads](docs/MODEL_DOWNLOADS.md) for local-file reuse, version pin
 
 Already have the weights and simulator environments on a shared disk? Use the [external environment template](scripts/eval-Generalist.env.example) and [RC50 instructions](examples/robocasa50/README.md). This mode skips downloads and installations.
 
+Files, checksums and input/output contracts of the released models: [`docs/MODEL_ZOO.md`](docs/MODEL_ZOO.md).
+
 ## 📈 Evaluation
 
 ### 🏆 Simulation benchmarks
@@ -169,6 +173,10 @@ episode on average**, with Kairos completing **76.4% of episodes alone**.
 |---|:---:|:---:|:---:|:---:|
 | **Kairos3.2-WAM-14B-Generalist** | 98.3 | 92.9 | 82.8 | 83.1 |
 | **Kairos 3.2 + JiL agent** | — | 96.5 | 90.6 | 84.2 |
+| **Kairos 3.2 + JiL agent + AC world-model feedback** | — | — | 91.3 | — |
+
+The last row adds world-model feedback on RoboTwin 2.0: the post-trained action-conditioned (AC) world model predicts
+the outcome of candidate actions, and the executor picks the best candidate before acting (C2C 92.8 / C2R 89.9).
 
 
 ### 🎬 Embodied video generation &amp; action-conditioned world modeling
@@ -222,7 +230,7 @@ flash-attn, causal-conv1d and NVIDIA apex built from source), the pinned simulat
 local patches checked by SHA-256) and the four simulator environments (LIBERO / LIBERO-Plus, RoboCasa50,
 RoboTwin with cuRobo). It takes about an hour, mostly compiling.
 
-For the base-model example only, the model environment is enough. Either use
+For the base-model example and for post-training, the model environment is enough. Either use
 `tools/closed_loop_benchmarks/env/prefixes/kairos/bin/python`, or install it directly:
 
 ```bash
@@ -253,6 +261,138 @@ Full RC50 requires the RLDX kitchen runtime. It defaults to eight GPUs; pass `--
 GPUs. The evaluation protocol (checkpoint, normalization, prompts, image transforms, action chunking, seeds)
 is pinned and verified before every run; see [`docs/EVALUATION.md`](docs/EVALUATION.md).
 
+## 🛠️ Post-training
+
+### Models for post-training
+
+```bash
+# Kairos3.2-WAM-14B-Base
+hf download ACERobotics/Kairos3.2-WAM-14B-Base --local-dir checkpoints/Kairos3.2-WAM-14B-Base
+# frozen text encoder and video VAE, from their authors
+hf download Qwen/Qwen3.5-9B --local-dir checkpoints/Qwen3.5-9B
+hf download Wan-AI/Wan2.2-TI2V-5B Wan2.2_VAE.pth --local-dir checkpoints/Wan2.2-TI2V-5B
+# CD-LAM, only needed to extract latent actions for co-denoising
+hf download yufanwei/CD-LAM models/lam/model.pt \
+    --revision 2a02c07f4f5d1b731e0cf4e4fa1b9767ed592c1f --local-dir checkpoints/CD-LAM
+
+export KAIROS_PRETRAINED=checkpoints/Kairos3.2-WAM-14B-Base/model.safetensors
+export KAIROS_TEXT_ENCODER=checkpoints/Qwen3.5-9B
+export KAIROS_VAE=checkpoints/Wan2.2-TI2V-5B/Wan2.2_VAE.pth
+```
+
+### Post-train on your robot
+
+Kairos reads any **LeRobot v2.x** dataset. Describe which columns go into which UAS slots — start from the closest
+example in [`configs/posttrain/examples/`](configs/posttrain/examples) (single-arm 6-DoF, single-arm 7-DoF
+end-effector, ALOHA-style dual-arm, dual 7-DoF arms with head and waist, Unitree G1 humanoid, LIBERO).
+
+```bash
+export KAIROS_DATA=/path/to/my_dataset
+export KAIROS_STATS=$KAIROS_DATA/kairos_uas_stats.json
+cp configs/posttrain/examples/single_arm_6dof_gripper.py configs/posttrain/my_robot.py   # edit the EDIT block
+
+# 1. normalization statistics
+python tools/compute_uas_stats.py --config configs/posttrain/my_robot.py --output $KAIROS_STATS
+
+# 2. latent actions for co-denoising (recommended, see docs/LATENTS.md; skipped only in the quick action-only mode)
+python tools/extract_latents.py --root $KAIROS_DATA --camera observation.images.front \
+    --cdlam-ckpt checkpoints/CD-LAM/models/lam/model.pt --out $KAIROS_DATA/kairos_latents
+python tools/compute_latent_stats.py --latents $KAIROS_DATA/kairos_latents \
+    --output $KAIROS_DATA/kairos_latents/latent_action_qstats.json
+export KAIROS_LATENT_STATS=$KAIROS_DATA/kairos_latents/latent_action_qstats.json
+
+# 3. train (per node; 2 nodes x 8 GPUs shown)
+accelerate launch --config_file configs/accelerate/zero1.yaml \
+    --num_processes 16 --num_machines 2 --machine_rank $NODE_RANK \
+    --main_process_ip $MASTER_ADDR --main_process_port 29500 \
+    tools/train.py --config configs/posttrain/my_robot.py --work_dir work/my_robot
+```
+
+**Recommended vs. quick start.** We recommend extracting the latent actions (step 2) and post-training with
+co-denoising, as in pre-training; this gives the best results. For a quick start, you can skip step 2 and set
+`CO_LATENT = None` in the config (action-only post-training): co-denoising is then switched off, and both
+training and inference use only the UAS actions. This works, but the results are not optimal.
+
+To keep episodes for evaluation, list the training episodes in the config (`episodes=[...]` in `data.train`)
+and leave the rest out.
+
+### Example: LIBERO
+
+One model post-trained on the four LIBERO suites together and evaluated closed-loop in the simulator; the steps
+below reproduce a **97.6% average success rate** (step 15000). The run is not fully converged: it verifies that
+the post-training pipeline is configured correctly. Reference table, evaluation protocol
+and details: [`docs/EXAMPLES.md`](docs/EXAMPLES.md#libero).
+
+```bash
+SUITES="libero_spatial libero_object libero_goal libero_10"
+for s in $SUITES; do   # LeRobot v2.1, 20 Hz; the converter rebuilds absolute targets and skips the one broken video
+  hf download IPEC-COMMUNITY/${s}_no_noops_1.0.0_lerobot --repo-type dataset --local-dir data/$s
+  python tools/convert_libero.py --src data/$s --dst data/${s}_kairos
+done
+export KAIROS_DATA=data/libero_spatial_kairos,data/libero_object_kairos,data/libero_goal_kairos,data/libero_10_kairos
+export KAIROS_STATS=data/libero_uas_stats.json KAIROS_LATENT_STATS=data/libero_latent_stats.json
+python tools/compute_uas_stats.py --config configs/posttrain/examples/libero.py --output $KAIROS_STATS
+for s in $SUITES; do
+  python tools/extract_latents.py --root data/${s}_kairos --camera observation.images.image \
+      --cdlam-ckpt checkpoints/CD-LAM/models/lam/model.pt --out data/${s}_kairos/kairos_latents
+done
+python tools/compute_latent_stats.py --output $KAIROS_LATENT_STATS --latents data/libero_*_kairos/kairos_latents
+# 4 nodes x 8 GPUs, global batch 64, 15000 steps (about 11 h on A800); run on every node
+accelerate launch --config_file configs/accelerate/zero1.yaml --num_processes 32 --num_machines 4 \
+    --machine_rank $NODE_RANK --main_process_ip $MASTER_ADDR --main_process_port 29500 \
+    tools/train.py --config configs/posttrain/examples/libero.py --work_dir work/libero
+# closed loop in the LIBERO simulator, 4 suites x 500 episodes, one node with 8 GPUs
+LIBERO_PYTHON=/path/to/libero-env/bin/python \
+  bash tools/eval_libero.sh work/libero/step-15000.safetensors eval/step-15000
+```
+
+| step 15000 | spatial | object | goal | 10 | average |
+|---|---|---|---|---|---|
+| raw | 99.8 | 98.6 | 97.0 | 95.0 | **97.6** |
+| EMA | 98.8 | 100.0 | 96.2 | 93.6 | 97.2 |
+
+Raw = `step-15000.safetensors`, EMA = `step-15000-ema.safetensors`; success rate (%) over 500 episodes per suite.
+
+### Evaluate and deploy
+
+```bash
+# open-loop error on held-out episodes, per field and in your robot's own units
+python tools/eval_openloop.py --config configs/posttrain/my_robot.py \
+    --checkpoint work/my_robot/step-15000-ema.safetensors --episodes 180-199 --output eval.json
+```
+
+```python
+from kairos.inference.policy import KairosPolicy
+
+policy = KairosPolicy('configs/posttrain/my_robot.py', 'work/my_robot/step-15000-ema.safetensors')
+out = policy.predict(images={'observation.images.front': rgb, 'observation.images.wrist': wrist_rgb},
+                     state={'observation.state': state}, prompt='put the cup on the plate')
+actions = out['columns']['action']     # [32, action_dim] in your dataset's units and layout
+```
+
+### Agent interface
+
+Kairos ships a standard interface for agents: a model service and four tools -- `get_wam_status`,
+`observe_robot`, `propose_wam_actions` and `execute_chunk` -- that a planner or an LLM with function calling
+uses to steer the robot with instructions of any granularity and to decide how much of each action chunk to
+run (details in [`docs/AGENT_API.md`](docs/AGENT_API.md)).
+
+```bash
+python -m kairos.agent.server --config configs/posttrain/my_robot.py \
+    --checkpoint work/my_robot/step-15000-ema.safetensors --port 8000
+```
+
+```python
+from kairos.agent.client import KairosClient
+from kairos.agent.tools import KairosAgentTools
+
+tools = KairosAgentTools(KairosClient('http://localhost:8000'), my_robot)   # my_robot: observe() / execute(chunk)
+obs = tools.observe_robot()
+goal = tools.propose_wam_actions(obs['observation_id'], 'grasp the cup handle')   # task, subtask or atomic motion
+res = tools.execute_chunk(obs['observation_id'], goal['goal_id'], steps=8)     # run 8 rows, then observe again
+tools.schemas()                                   # JSON tool schemas for LLM function calling
+```
+
 ## ⚙️ Script options
 
 | Variable | Used by | Meaning |
@@ -264,16 +404,46 @@ is pinned and verified before every run; see [`docs/EVALUATION.md`](docs/EVALUAT
 | `KAIROS_ASSET_SOURCE` | `setup_assets.sh` | copy missing assets from an existing `env/sources` instead of downloading |
 | `KAIROS_GENERALIST`, `KAIROS_TEXT_ENCODER`, `KAIROS_VAE` | `get_models.sh` | local weights instead of downloads |
 
+## 📖 Documentation
+
+| Document | Contents |
+|---|---|
+| [`docs/DATA.md`](docs/DATA.md) | dataset requirements and the UAS-256 layout |
+| [`docs/EXAMPLES.md`](docs/EXAMPLES.md) | worked mappings for single-arm, dual-arm, end-effector and humanoid robots |
+| [`docs/LATENTS.md`](docs/LATENTS.md) | CD-LAM latent actions for co-denoising |
+| [`docs/TRAINING.md`](docs/TRAINING.md) | configuration, the reference recipe, outputs and resuming |
+| [`docs/INFERENCE.md`](docs/INFERENCE.md) | the policy API, executing action chunks, open-loop evaluation |
+| [`docs/AGENT_API.md`](docs/AGENT_API.md) | agent tools and the HTTP model service |
+| [`docs/MODEL_ZOO.md`](docs/MODEL_ZOO.md) | released models, files and checksums |
+| [`docs/EVALUATION.md`](docs/EVALUATION.md) | the pinned simulation-benchmark evaluator and its protocol |
+| [`docs/MODEL_DOWNLOADS.md`](docs/MODEL_DOWNLOADS.md) | download profiles, local weights and version pins |
+| [`docs/RELEASE_READINESS.md`](docs/RELEASE_READINESS.md) | installation and release status |
+
 ## 🗂️ Repository layout
 
 ```
-examples/                        one folder per use case: README.md, run.py / run.sh, input/, expected/
-scripts/setup_env.sh             Python runtime, model environment, simulator sources and environments
-scripts/setup_assets.sh          benchmark assets, checked against the reference inventory
-scripts/get_models.sh            weights, placed where the evaluator expects them
-scripts/run_benchmark.sh         single-node evaluation of one benchmark and its success rate
-tools/closed_loop_benchmarks/    pinned evaluator (checksummed; see docs/EVALUATION.md)
-kairos/                          model code: DiT pipeline, UAS-256 action space, KairosPolicy
+kairos/agent/                          agent tools, HTTP model service and client (docs/AGENT_API.md)
+kairos/config_helpers.py               applies the checkpoint's model switches to a config
+kairos/datasets/                       LeRobot loader, UAS-256 schema and normalization
+kairos/inference/policy.py             KairosPolicy
+kairos/latent/                         CD-LAM latent extraction and window pairing
+kairos/pipelines/                      model and diffusion pipeline
+configs/accelerate/zero1.yaml          DeepSpeed ZeRO-1 launcher config
+configs/posttrain/example_lerobot.py   post-training config (edit the EDIT block)
+configs/posttrain/examples/            the same config for 6 robot setups (docs/EXAMPLES.md)
+tools/closed_loop_benchmarks/          pinned evaluator (checksummed; see docs/EVALUATION.md)
+tools/compute_latent_stats.py          latent normalization statistics
+tools/compute_uas_stats.py             normalization statistics
+tools/convert_libero.py                LIBERO OSC commands -> absolute end-effector targets
+tools/eval_libero.py, eval_libero.sh   closed-loop LIBERO evaluation in the simulator
+tools/eval_openloop.py                 open-loop evaluation
+tools/extract_latents.py               CD-LAM latent actions per episode
+tools/train.py                         trainer
+scripts/get_models.sh                  weights, placed where the evaluator expects them
+scripts/run_benchmark.sh               single-node evaluation of one benchmark and its success rate
+scripts/setup_assets.sh                benchmark assets, checked against the reference inventory
+scripts/setup_env.sh                   Python runtime, model environment, simulator sources and environments
+examples/                              one folder per use case: README.md, run.py / run.sh, input/, expected/
 ```
 
 ## 👥 About Us

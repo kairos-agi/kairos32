@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brief caption and instruction variants · Kairos-Data</title>
+<style>
+:root { font:15px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; color:#182c3e; --muted:#526878; --accent:#205e58; --line:#d6e1e4 }
+* { box-sizing:border-box }
+body,h4,p { margin:0 }
+body { background:white }
+main { max-width:1020px; margin:auto; padding:16px }
+h4 { font-size:.86rem; font-weight:600; color:var(--muted) }
+#range { margin-bottom:7px; color:var(--muted); font-size:.86rem; font-variant-numeric:tabular-nums }
+table { width:100%; table-layout:fixed; border-collapse:collapse; text-align:center }
+col:first-child { width:4.2em }
+th { font-weight:600 }
+th[scope=colgroup] { border-bottom:1px solid var(--line) }
+th[scope=col] { color:var(--muted); font-weight:500; font-size:.86rem }
+th[scope=row] { text-align:left }
+td { padding:3px }
+button { font:inherit; cursor:pointer; padding:.32em .65em; border:1px solid var(--line); border-radius:6px; background:white; color:inherit }
+td button { width:100% }
+button[aria-pressed=true],#play { background:var(--accent); color:white; border-color:var(--accent) }
+button:focus-visible,input:focus-visible,summary:focus-visible { outline:3px solid #497bb1; outline-offset:2px }
+.reading { margin:12px 0 8px }
+.reading p { font-size:1.04rem; margin-top:3px }
+mark { color:inherit; background:#cce6df; border-radius:2px }
+details { margin-top:9px; border-top:1px solid var(--line) }
+summary { padding:7px 0; color:var(--accent); cursor:pointer; font-weight:600 }
+details p { padding-bottom:6px }
+.transport { display:flex; align-items:center; gap:10px; padding-top:8px }
+input { flex:1; min-width:0; accent-color:var(--accent) }
+@media(max-width:420px) { main { padding:10px } th[scope=col] {font-size:.78rem} col:first-child {width:3.55em} td {padding:2px} }
+</style></head>
+<body><main>
+  <p id="range"><span id="interval"></span><span id="transition"></span></p>
+  <table aria-label="Brief caption and instruction variants">
+    <colgroup><col></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup>
+    <thead><tr><td></td><th scope="colgroup" colspan="2">Physical</th><th scope="colgroup" colspan="2">Activity</th></tr>
+      <tr><td></td><th scope="col">Specific</th><th scope="col">Category</th><th scope="col">Specific</th><th scope="col">Category</th></tr></thead>
+    <tbody><tr><th scope="row">Fine</th></tr><tr><th scope="row">Coarse</th></tr></tbody>
+  </table>
+  <div class="reading"><h4>Instruction</h4><p id="instruct" aria-live="polite">Loading the example…</p></div>
+  <details><summary>Brief caption</summary><p id="brief"></p></details>
+  <div class="transport"><button id="play" type="button" disabled>Play</button><input id="seek" type="range" min="0" value="0" step="0.05" disabled aria-label="Variant animation position"></div>
+</main>
+<script>
+const order=[7,6,4,0,2,3,1,5]; // Successive variants change one language dimension.
+const secondsPerVariant=2.6;
+const duration=order.length*secondsPerVariant;
+const play=document.querySelector("#play");
+const seek=document.querySelector("#seek");
+const buttons=[];
+let language, selected, time=0, frame=0, started=0;
+seek.max=String(duration);
+function dimensions(i) {
+  return [i<4 ? "Fine" : "Coarse", i%4<2 ? "Physical" : "Activity", i%2 ? "Category" : "Specific"];
+}
+const axisNames=["Action detail","Semantic abstraction","Object reference"];
+// Action phrases in node_14, paired as [instruction, brief caption].
+// Each row applies to both object wordings in the corresponding pair of variants.
+const actionPhrases=[
+  {detail:[["narrow edge","opposite face"],["narrow edge","opposite face"]],
+   abstraction:[["Turn","narrow edge"],["turn","narrow edge"]]},
+  {detail:[["show its other side"],["show its other side"]],
+   abstraction:[["show its other side"],["show its other side"]]},
+  {detail:[["Rotate"],["rotate"]], abstraction:[["Rotate"],["rotate"]]},
+  {detail:[["Flip"],["flips"]], abstraction:[["Flip"],["flips"]]}
+];
+function phrasesFor(variant,axis) {
+  if (axis===2) {
+    const object=variant%2 ? "package" : "spouted pouch";
+    return [[object],[object]];
+  }
+  const actions=actionPhrases[Math.floor(variant/2)];
+  return axis===0 ? actions.detail : actions.abstraction;
+}
+function readout(target,sentence,phrases) {
+  target.replaceChildren();
+  let start=0;
+  for (const phrase of phrases) {
+    const at=sentence.indexOf(phrase,start);
+    if (at<0) continue;
+    const mark=document.createElement("mark");
+    mark.textContent=phrase;
+    target.append(sentence.slice(start,at),mark);
+    start=at+phrase.length;
+  }
+  target.append(sentence.slice(start));
+}
+function render({compareTo,force=false}={}) {
+  const step=Math.min(order.length-1,Math.floor(time/secondsPerVariant+1e-9));
+  const next=order[step];
+  if (next!==selected || force) {
+    const current=dimensions(next);
+    const previous=compareTo ?? order[step-1];
+    const before=previous===undefined ? [] : dimensions(previous);
+    const changes=axisNames.map((_,i)=>i).filter(i=>before[i]!==current[i]);
+    const axis=changes.length===1 ? changes[0] : undefined;
+    const [instruction,brief]=axis===undefined ? [[],[]] : phrasesFor(next,axis);
+    document.querySelector("#transition").textContent=axis===undefined ? "" :
+      " · "+axisNames[axis]+" · "+before[axis]+" → "+current[axis];
+    readout(document.querySelector("#instruct"),language.instruct[next],instruction);
+    readout(document.querySelector("#brief"),language.brief_caption[next],brief);
+    buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===next)));
+    selected=next;
+  }
+  seek.value=String(time);
+  play.textContent=frame?"Pause":time>=duration?"Replay":"Play";
+}
+function pause() { cancelAnimationFrame(frame);frame=0; }
+function tick(now) {
+  time=Math.max(0,Math.min(duration,(now-started)/1000));
+  if(time>=duration) pause(); else frame=requestAnimationFrame(tick);
+  render();
+}
+play.addEventListener("click",()=>{
+  if(frame) pause();
+  else {
+    if(time>=duration) time=0;
+    started=performance.now()-time*1000;
+    frame=requestAnimationFrame(tick);
+  }
+  render();
+});
+seek.addEventListener("input",()=>{pause();time=Number(seek.value);render({force:true});});
+document.addEventListener("visibilitychange",()=>{if(document.hidden && frame){pause();render();}});
+new ResizeObserver(()=>{
+  if(window.frameElement) window.frameElement.style.height=Math.ceil(document.querySelector("main").getBoundingClientRect().height)+2+"px";
+}).observe(document.querySelector("main"));
+async function init() {
+  const response=await fetch("../examples/pouch/caption.json");
+  if (!response.ok) throw Error("Caption sample unavailable");
+  const record=await response.json();
+  function findNode(n) {
+    if(n.node_id==="node_14") return n;
+    for(const child of n.sub_nodes) { const match=findNode(child); if(match) return match; }
+  }
+  const node=findNode(record.caption_tree);
+  language=node;
+  document.querySelector("#interval").textContent=node.node_id+" · "+node.start_frame/record.fps+"–"+node.end_frame/record.fps+" s";
+  const rows=document.querySelectorAll("tbody tr");
+  language.instruct.forEach((_,i)=>{
+    const button=document.createElement("button");
+    button.type="button";button.textContent=String(i+1);
+    button.setAttribute("aria-label",["Variant "+(i+1),...dimensions(i)].join(" · "));
+    button.addEventListener("click",()=>{pause();time=order.indexOf(i)*secondsPerVariant;render({compareTo:selected});});
+    rows[Math.floor(i/4)].insertCell().append(button);
+    buttons.push(button);
+  });
+  play.disabled=false;seek.disabled=false;render();
+}
+init().catch(()=>{document.querySelector("#instruct").textContent="The example annotations could not be loaded.";});
+</script></body></html>

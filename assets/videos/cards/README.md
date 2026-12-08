@@ -1,3 +1,5 @@
+English | [简体中文](README_zh.md)
+
 # Video generation comparison cards
 
 The main README displays these looping WebP cards alongside the real-robot demo

@@ -1,0 +1,238 @@
+{
+  "video_path": "clip.mp4",
+  "fps": 30.0,
+  "sample_fps": 2.0,
+  "total_frames": 435,
+  "caption_tree": {
+    "node_id": "node_26",
+    "is_leaf": false,
+    "leaf_start_idx": 0,
+    "leaf_end_idx": 13,
+    "leaf_count": 14,
+    "start_frame": 0,
+    "end_frame": 435,
+    "start_time": "00:00:00",
+    "end_time": "00:00:14",
+    "ward": 79.98959326546056,
+    "sub_nodes": [
+      {
+        "node_id": "node_18",
+        "is_leaf": false,
+        "leaf_start_idx": 0,
+        "leaf_end_idx": 4,
+        "leaf_count": 5,
+        "start_frame": 0,
+        "end_frame": 150,
+        "start_time": "00:00:00",
+        "end_time": "00:00:05",
+        "ward": 25.263068327824293,
+        "sub_nodes": [
+          {
+            "node_id": "node_15",
+            "is_leaf": true,
+            "leaf_start_idx": 0,
+            "leaf_end_idx": 1,
+            "leaf_count": 2,
+            "start_frame": 0,
+            "end_frame": 60,
+            "start_time": "00:00:00",
+            "end_time": "00:00:02",
+            "ward": 24.91850376218464,
+            "sub_nodes": []
+          },
+          {
+            "node_id": "node_16",
+            "is_leaf": false,
+            "leaf_start_idx": 2,
+            "leaf_end_idx": 4,
+            "leaf_count": 3,
+            "start_frame": 60,
+            "end_frame": 150,
+            "start_time": "00:00:02",
+            "end_time": "00:00:05",
+            "ward": 25.218093891750552,
+            "sub_nodes": [
+              {
+                "node_id": "node_14",
+                "is_leaf": true,
+                "leaf_start_idx": 2,
+                "leaf_end_idx": 3,
+                "leaf_count": 2,
+                "start_frame": 60,
+                "end_frame": 120,
+                "start_time": "00:00:02",
+                "end_time": "00:00:04",
+                "ward": 13.803719100349888,
+                "sub_nodes": []
+              },
+              {
+                "node_id": "node_4",
+                "is_leaf": true,
+                "leaf_start_idx": 4,
+                "leaf_end_idx": 4,
+                "leaf_count": 1,
+                "start_frame": 120,
+                "end_frame": 150,
+                "start_time": "00:00:04",
+                "end_time": "00:00:05",
+                "ward": 0.0,
+                "sub_nodes": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "node_id": "node_25",
+        "is_leaf": false,
+        "leaf_start_idx": 5,
+        "leaf_end_idx": 13,
+        "leaf_count": 9,
+        "start_frame": 150,
+        "end_frame": 435,
+        "start_time": "00:00:05",
+        "end_time": "00:00:14",
+        "ward": 32.883294773279495,
+        "sub_nodes": [
+          {
+            "node_id": "node_24",
+            "is_leaf": false,
+            "leaf_start_idx": 5,
+            "leaf_end_idx": 9,
+            "leaf_count": 5,
+            "start_frame": 150,
+            "end_frame": 300,
+            "start_time": "00:00:05",
+            "end_time": "00:00:10",
+            "ward": 38.710510972233735,
+            "sub_nodes": [
+              {
+                "node_id": "node_23",
+                "is_leaf": false,
+                "leaf_start_idx": 5,
+                "leaf_end_idx": 8,
+                "leaf_count": 4,
+                "start_frame": 150,
+                "end_frame": 270,
+                "start_time": "00:00:05",
+                "end_time": "00:00:09",
+                "ward": 34.42854944482185,
+                "sub_nodes": [
+                  {
+                    "node_id": "node_20",
+                    "is_leaf": false,
+                    "leaf_start_idx": 5,
+                    "leaf_end_idx": 7,
+                    "leaf_count": 3,
+                    "start_frame": 150,
+                    "end_frame": 240,
+                    "start_time": "00:00:05",
+                    "end_time": "00:00:08",
+                    "ward": 27.872648620180286,
+                    "sub_nodes": [
+                      {
+                        "node_id": "node_19",
+                        "is_leaf": true,
+                        "leaf_start_idx": 5,
+                        "leaf_end_idx": 6,
+                        "leaf_count": 2,
+                        "start_frame": 150,
+                        "end_frame": 210,
+                        "start_time": "00:00:05",
+                        "end_time": "00:00:07",
+                        "ward": 24.762418630594713,
+                        "sub_nodes": []
+                      },
+                      {
+                        "node_id": "node_7",
+                        "is_leaf": true,
+                        "leaf_start_idx": 7,
+                        "leaf_end_idx": 7,
+                        "leaf_count": 1,
+                        "start_frame": 210,
+                        "end_frame": 240,
+                        "start_time": "00:00:07",
+                        "end_time": "00:00:08",
+                        "ward": 0.0,
+                        "sub_nodes": []
+                      }
+                    ]
+                  },
+                  {
+                    "node_id": "node_8",
+                    "is_leaf": true,
+                    "leaf_start_idx": 8,
+                    "leaf_end_idx": 8,
+                    "leaf_count": 1,
+                    "start_frame": 240,
+                    "end_frame": 270,
+                    "start_time": "00:00:08",
+                    "end_time": "00:00:09",
+                    "ward": 0.0,
+                    "sub_nodes": []
+                  }
+                ]
+              },
+              {
+                "node_id": "node_9",
+                "is_leaf": true,
+                "leaf_start_idx": 9,
+                "leaf_end_idx": 9,
+                "leaf_count": 1,
+                "start_frame": 270,
+                "end_frame": 300,
+                "start_time": "00:00:09",
+                "end_time": "00:00:10",
+                "ward": 0.0,
+                "sub_nodes": []
+              }
+            ]
+          },
+          {
+            "node_id": "node_22",
+            "is_leaf": false,
+            "leaf_start_idx": 10,
+            "leaf_end_idx": 13,
+            "leaf_count": 4,
+            "start_frame": 300,
+            "end_frame": 435,
+            "start_time": "00:00:10",
+            "end_time": "00:00:14",
+            "ward": 34.116901093636265,
+            "sub_nodes": [
+              {
+                "node_id": "node_21",
+                "is_leaf": true,
+                "leaf_start_idx": 10,
+                "leaf_end_idx": 11,
+                "leaf_count": 2,
+                "start_frame": 300,
+                "end_frame": 360,
+                "start_time": "00:00:10",
+                "end_time": "00:00:12",
+                "ward": 24.949555340603954,
+                "sub_nodes": []
+              },
+              {
+                "node_id": "node_17",
+                "is_leaf": true,
+                "leaf_start_idx": 12,
+                "leaf_end_idx": 13,
+                "leaf_count": 2,
+                "start_frame": 360,
+                "end_frame": 435,
+                "start_time": "00:00:12",
+                "end_time": "00:00:14",
+                "ward": 24.391379698614013,
+                "sub_nodes": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "width": 960,
+  "height": 600,
+  "duration": 14.5
+}

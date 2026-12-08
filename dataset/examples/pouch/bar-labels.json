@@ -1,0 +1,19 @@
+{
+  "node_26": "Inspect, scan and pack the pouch",
+  "node_18": "Inspect pouch",
+  "node_15": "Check front",
+  "node_16": "Check back",
+  "node_14": "Flip pouch",
+  "node_4": "Check",
+  "node_25": "Scan pouch, place in carton",
+  "node_24": "Use and return scanner",
+  "node_23": "Scan pouch",
+  "node_20": "Fetch scanner",
+  "node_19": "Reach & lift",
+  "node_7": "Aim",
+  "node_8": "Press",
+  "node_9": "Return",
+  "node_22": "Pack pouch",
+  "node_21": "Turn pouch",
+  "node_17": "Place in carton"
+}

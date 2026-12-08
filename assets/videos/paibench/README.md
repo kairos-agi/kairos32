@@ -1,3 +1,5 @@
+English | [简体中文](README_zh.md)
+
 # PAI-Bench-G video comparisons
 
 Two selected robot-subset examples: `robot_019` and `robot_096`.

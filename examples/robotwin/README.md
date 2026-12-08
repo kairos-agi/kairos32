@@ -1,3 +1,5 @@
+English | [简体中文](README_zh.md)
+
 # RoboTwin 2.0
 
 ## 1. Purpose and input

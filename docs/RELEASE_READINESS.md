@@ -1,3 +1,5 @@
+English | [简体中文](RELEASE_READINESS_zh.md)
+
 # Installation and release readiness
 
 ## Supported model environment

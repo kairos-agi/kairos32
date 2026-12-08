@@ -1,3 +1,5 @@
+English | [简体中文](README_zh.md)
+
 # Generalist inference on NVIDIA Jetson Thor
 
 Replay a RoboCasa50 kitchen task with the Generalist BF16 checkpoint. RC7 was tested on a Jetson AGX Thor Developer Kit running **JetPack 7.2** (`7.2-b187`), **Jetson Linux 39.2.0** and Ubuntu 24.04.4 LTS. The RC7 container supplies KRT 0.3.21 (build `12cu130rc7`), PyTorch 2.9.1, CUDA 13.0 and cuDNN 9.23.2. Run the commands below on the Thor from the repository root.

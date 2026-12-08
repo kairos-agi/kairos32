@@ -1,3 +1,5 @@
+English | [简体中文](README_zh.md)
+
 # RoboCasa50 (RLDX kitchen)
 
 From the repository root, copy [`scripts/eval-Generalist.env.example`](../../scripts/eval-Generalist.env.example) outside Git, edit the absolute paths, then run:

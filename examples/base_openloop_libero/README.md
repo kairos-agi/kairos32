@@ -1,3 +1,5 @@
+English | [简体中文](README_zh.md)
+
 # Base model: open-loop action error on LIBERO
 
 ## 1. Purpose and input

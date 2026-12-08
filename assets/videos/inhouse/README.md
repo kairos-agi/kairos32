@@ -1,3 +1,5 @@
+English | [简体中文](README_zh.md)
+
 # In-house video comparison
 
 `episode_000000` is an additional example from in-house data.

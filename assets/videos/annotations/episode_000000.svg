@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="190" role="img" aria-labelledby="title desc">
+  <title id="title">Close the microwave door.</title>
+  <desc id="desc">PF-Cosmos: Geometry error (door too long).</desc>
+  <text x="0" y="50%" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#28272d">Close the microwave door.</text>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="13" font-style="italic" fill="#626168">
+    <text x="0" y="100%" dy="-4">PF-Cosmos: Geometry error (door too long).</text>
+  </g>
+</svg>

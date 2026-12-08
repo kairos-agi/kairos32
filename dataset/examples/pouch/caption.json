@@ -1,0 +1,525 @@
+{
+  "clip_id": "example",
+  "source_type": "ego",
+  "source_dataset": "Kairos Ego",
+  "fps": 30,
+  "num_frames": 435,
+  "caption_tree": {
+    "node_id": "node_26",
+    "is_leaf": false,
+    "start_frame": 0,
+    "end_frame": 435,
+    "caption": "Both hands hold the spouted pouch above the white basket, first with the front in view, then with the back in view after a turn. The left hand holds the pouch while the right picks up the black scanner, aims it at the pouch and presses the button. The scanner goes back beside the box. Both hands turn the pouch, lift it into the open box and let go.",
+    "brief_caption": [
+      "The front and back of the spouted pouch come into view in turn. The right hand aims the black scanner, presses its button and puts it back. The spouted pouch ends up in the open box.",
+      "The front and back of the package come into view in turn. The right hand aims the handheld device, presses its button and puts it back. The package ends up in the open box.",
+      "After checking both sides of the spouted pouch, the person scans it, puts the black scanner back and packs the spouted pouch beside the others.",
+      "After checking both sides of the package, the person scans it, puts the handheld device back and packs the package beside the others.",
+      "Both hands turn the spouted pouch from front to back. A button press on the black scanner follows, then the spouted pouch is placed in the box.",
+      "Both hands turn the package from front to back. A button press on the handheld device follows, then the package is placed in the box.",
+      "Both sides of the spouted pouch come into view before it is scanned and placed in the box.",
+      "Both sides of the package come into view before it is scanned and placed in the box."
+    ],
+    "instruct": [
+      "Hold up the spouted pouch and turn it to check both sides. Aim the black scanner, press its button, return it to the shelf and place the spouted pouch in the box.",
+      "Hold up the package and turn it to check both sides. Aim the handheld device, press its button, return it to the shelf and place the package in the box.",
+      "Inspect both sides of the spouted pouch, scan it, put the black scanner away and pack the spouted pouch in the box.",
+      "Inspect both sides of the package, scan it, put the handheld device away and pack the package in the box.",
+      "Turn the spouted pouch to view both sides, press the button on the black scanner while it faces the spouted pouch, then place the spouted pouch in the box.",
+      "Turn the package to view both sides, press the button on the handheld device while it faces the package, then place the package in the box.",
+      "Inspect both sides of the spouted pouch, scan it and pack it in the open box.",
+      "Inspect both sides of the package, scan it and pack it in the open box."
+    ],
+    "sub_nodes": [
+      {
+        "node_id": "node_18",
+        "is_leaf": false,
+        "start_frame": 0,
+        "end_frame": 150,
+        "caption": "The pale spouted pouch starts between the hands above the white basket. Its front points toward the camera. The hands steady it, turn it briefly edge-on and bring the back into view. It stays upright, with the spout now on the other side.",
+        "brief_caption": [
+          "Both hands hold the spouted pouch front-facing above the basket. Its narrow edge passes through view as the hands turn it, and the back faces the camera.",
+          "Both hands hold the package front-facing above the basket. Its narrow edge passes through view as the hands turn it, and the back faces the camera.",
+          "The person pauses with the front of the spouted pouch in view, then turns it and pauses again to check the back.",
+          "The person pauses with the front of the package in view, then turns it and pauses again to check the back.",
+          "The spouted pouch stays above the basket as both hands turn it from front to back.",
+          "The package stays above the basket as both hands turn it from front to back.",
+          "Both sides of the spouted pouch come into view during inspection, first the front and then the back.",
+          "Both sides of the package come into view during inspection, first the front and then the back."
+        ],
+        "instruct": [
+          "Hold the spouted pouch upright to view the front, then turn it until the back faces you.",
+          "Hold the package upright to view the front, then turn it until the back faces you.",
+          "Check the front of the spouted pouch, turn it around and inspect the back.",
+          "Check the front of the package, turn it around and inspect the back.",
+          "Turn the spouted pouch in both hands to show the front and back.",
+          "Turn the package in both hands to show the front and back.",
+          "Inspect the front and back of the spouted pouch.",
+          "Inspect the front and back of the package."
+        ],
+        "sub_nodes": [
+          {
+            "node_id": "node_15",
+            "is_leaf": true,
+            "start_frame": 0,
+            "end_frame": 60,
+            "caption": "The hands already touch the two sides of the pale pouch. They raise it slightly above the basket and settle into a two-handed grip, keeping its front toward the camera and the white spout at the upper left.",
+            "brief_caption": [
+              "Both hands lift the spouted pouch slightly above the basket and steady it with the front facing the camera and the spout at the upper left.",
+              "Both hands lift the package slightly above the basket and steady it with the front facing the camera and the spout at the upper left.",
+              "The person raises the spouted pouch above the basket and holds the front in view for inspection.",
+              "The person raises the package above the basket and holds the front in view for inspection.",
+              "The spouted pouch is upright between both hands, with the front visible above the basket.",
+              "The package is upright between both hands, with the front visible above the basket.",
+              "The front of the spouted pouch stays in view throughout the check.",
+              "The front of the package stays in view throughout the check."
+            ],
+            "instruct": [
+              "Lift the spouted pouch slightly and steady its edges so you can see the front.",
+              "Lift the package slightly and steady its edges so you can see the front.",
+              "Raise the spouted pouch and pause to check the front.",
+              "Raise the package and pause to check the front.",
+              "Hold the spouted pouch upright with its front facing you.",
+              "Hold the package upright with its front facing you.",
+              "Inspect the front of the spouted pouch.",
+              "Inspect the front of the package."
+            ],
+            "sub_nodes": [],
+            "ward": 24.91850376218464,
+            "clip_type": "manipulation"
+          },
+          {
+            "node_id": "node_16",
+            "is_leaf": false,
+            "start_frame": 60,
+            "end_frame": 150,
+            "caption": "The pouch starts broadside between the hands above the white basket. The hands turn it edge-on and continue until its back is visible, with the spout at the upper right. Both hands steady it in this new orientation.",
+            "brief_caption": [
+              "The spouted pouch turns edge-on between both hands. Its back then faces the camera, with the spout at the upper right.",
+              "The package turns edge-on between both hands. Its back then faces the camera, with the spout at the upper right.",
+              "After the turn, the person pauses with the back of the spouted pouch in view.",
+              "After the turn, the person pauses with the back of the package in view.",
+              "Both hands turn the spouted pouch to show its back above the basket.",
+              "Both hands turn the package to show its back above the basket.",
+              "As the spouted pouch turns, its front passes out of view and its back comes into view.",
+              "As the package turns, its front passes out of view and its back comes into view."
+            ],
+            "instruct": [
+              "Turn the spouted pouch until its back faces you, then steady it above the basket.",
+              "Turn the package until its back faces you, then steady it above the basket.",
+              "Turn the spouted pouch around and pause to inspect the back.",
+              "Turn the package around and pause to inspect the back.",
+              "Turn the spouted pouch so its back faces you.",
+              "Turn the package so its back faces you.",
+              "Turn the spouted pouch over to inspect the back.",
+              "Turn the package over to inspect the back."
+            ],
+            "sub_nodes": [
+              {
+                "node_id": "node_14",
+                "is_leaf": true,
+                "start_frame": 60,
+                "end_frame": 120,
+                "caption": "The hands hold the pouch over the left white basket with the white spout at the upper left. They turn the pouch around its upright axis. Its narrow edge passes through view and the opposite broad face becomes visible, with the spout at the upper right.",
+                "brief_caption": [
+                  "Both hands turn the spouted pouch above the basket, bringing its narrow edge and then its opposite face into view.",
+                  "Both hands turn the package above the basket, bringing its narrow edge and then its opposite face into view.",
+                  "The front of the spouted pouch swings out of view as the person turns it to show its other side.",
+                  "The front of the package swings out of view as the person turns it to show its other side.",
+                  "Both hands rotate the spouted pouch above the basket.",
+                  "Both hands rotate the package above the basket.",
+                  "The back of the spouted pouch comes into view as the person flips it.",
+                  "The back of the package comes into view as the person flips it."
+                ],
+                "instruct": [
+                  "Turn the spouted pouch above the basket until its narrow edge passes and the opposite face comes into view.",
+                  "Turn the package above the basket until its narrow edge passes and the opposite face comes into view.",
+                  "Turn the spouted pouch over the basket to show its other side.",
+                  "Turn the package over the basket to show its other side.",
+                  "Rotate the spouted pouch above the basket.",
+                  "Rotate the package above the basket.",
+                  "Flip the spouted pouch to show its back.",
+                  "Flip the package to show its back."
+                ],
+                "sub_nodes": [],
+                "ward": 13.803719100349888,
+                "clip_type": "manipulation"
+              },
+              {
+                "node_id": "node_4",
+                "is_leaf": true,
+                "start_frame": 120,
+                "end_frame": 150,
+                "caption": "After the turn, the back of the pale pouch faces the camera, with the spout at the upper right. Both hands hold its edges. The right fingertips make a small adjustment while the same face remains visible.",
+                "brief_caption": [
+                  "The left hand supports the spouted pouch above the basket. The right fingertips adjust their grip along the edge while the back stays visible.",
+                  "The left hand supports the package above the basket. The right fingertips adjust their grip along the edge while the back stays visible.",
+                  "With the back of the spouted pouch already facing the camera, the person steadies it by the edges for a closer look.",
+                  "With the back of the package already facing the camera, the person steadies it by the edges for a closer look.",
+                  "Both hands hold the spouted pouch by its edges with the back facing the camera.",
+                  "Both hands hold the package by its edges with the back facing the camera.",
+                  "The person pauses to check the back of the spouted pouch after the turn.",
+                  "The person pauses to check the back of the package after the turn."
+                ],
+                "instruct": [
+                  "Support the spouted pouch with your left hand and adjust your grip on the edge so the back stays in view.",
+                  "Support the package with your left hand and adjust your grip on the edge so the back stays in view.",
+                  "Pause after the turn and inspect the back of the spouted pouch.",
+                  "Pause after the turn and inspect the back of the package.",
+                  "Keep the back of the spouted pouch facing you.",
+                  "Keep the back of the package facing you.",
+                  "Check the back of the spouted pouch.",
+                  "Check the back of the package."
+                ],
+                "sub_nodes": [],
+                "ward": 0.0,
+                "clip_type": "manipulation"
+              }
+            ],
+            "ward": 25.218093891750552,
+            "clip_type": "manipulation"
+          }
+        ],
+        "ward": 25.263068327824293,
+        "clip_type": "manipulation"
+      },
+      {
+        "node_id": "node_25",
+        "is_leaf": false,
+        "start_frame": 150,
+        "end_frame": 435,
+        "caption": "The left hand holds the pouch above the basket while the right takes the scanner from beside the box, points it at the pouch and presses its button. The right hand returns the scanner to the shelf and takes hold of the pouch again. Both hands turn the pouch, lift it into the box and release it beside the others.",
+        "brief_caption": [
+          "The right hand aims the black scanner at the spouted pouch, presses its button and sets it back beside the box. Both hands then lower the spouted pouch into the box.",
+          "The right hand aims the handheld device at the package, presses its button and sets it back beside the box. Both hands then lower the package into the box.",
+          "After scanning the spouted pouch, the person sets the black scanner beside the box and packs the spouted pouch with the others.",
+          "After scanning the package, the person sets the handheld device beside the box and packs the package with the others.",
+          "The black scanner faces the spouted pouch as its button is pressed. Both hands then put the spouted pouch into the box.",
+          "The handheld device faces the package as its button is pressed. Both hands then put the package into the box.",
+          "The spouted pouch is scanned above the basket and then placed in the open box.",
+          "The package is scanned above the basket and then placed in the open box."
+        ],
+        "instruct": [
+          "Aim the black scanner at the spouted pouch, press its button and return it to the shelf. Place the spouted pouch in the box.",
+          "Aim the handheld device at the package, press its button and return it to the shelf. Place the package in the box.",
+          "Use the black scanner on the spouted pouch, put the scanner away and pack the pouch beside the others.",
+          "Use the handheld device on the package, put the device away and pack the package beside the others.",
+          "Press the button on the black scanner while it points at the spouted pouch, then put the spouted pouch in the box.",
+          "Press the button on the handheld device while it points at the package, then put the package in the box.",
+          "Scan the spouted pouch and pack it in the box on the shelf.",
+          "Scan the package and pack it in the box on the shelf."
+        ],
+        "sub_nodes": [
+          {
+            "node_id": "node_24",
+            "is_leaf": false,
+            "start_frame": 150,
+            "end_frame": 300,
+            "caption": "The left hand holds the pouch over the basket. The right hand lifts the scanner from the shelf, aims it at the pouch and presses the button. It carries the scanner back up to the shelf beside the open box while the pouch stays in the left hand.",
+            "brief_caption": [
+              "The left hand holds the spouted pouch still. The right lifts the black scanner, points it at the spouted pouch, presses the button and carries it back to the shelf.",
+              "The left hand holds the package still. The right lifts the handheld device, points it at the package, presses the button and carries it back to the shelf.",
+              "The spouted pouch stays above the basket while the person scans it and takes the black scanner back to its place beside the box.",
+              "The package stays above the basket while the person scans it and takes the handheld device back to its place beside the box.",
+              "The right hand presses the button with the black scanner facing the spouted pouch, then raises it back to the shelf.",
+              "The right hand presses the button with the handheld device facing the package, then raises it back to the shelf.",
+              "After the scan, the black scanner goes back to the shelf while the spouted pouch stays in the left hand.",
+              "After the scan, the handheld device goes back to the shelf while the package stays in the left hand."
+            ],
+            "instruct": [
+              "Hold the spouted pouch in your left hand. Pick up the black scanner, aim it at the spouted pouch, press the button and return the black scanner to the shelf.",
+              "Hold the package in your left hand. Pick up the handheld device, aim it at the package, press the button and return the handheld device to the shelf.",
+              "Scan the spouted pouch, then return the black scanner to its place beside the box.",
+              "Scan the package, then return the handheld device to its place beside the box.",
+              "Point the black scanner at the spouted pouch, press the button and return the black scanner to the shelf.",
+              "Point the handheld device at the package, press the button and return the handheld device to the shelf.",
+              "Scan the spouted pouch and return the black scanner to the shelf.",
+              "Scan the package and return the handheld device to the shelf."
+            ],
+            "sub_nodes": [
+              {
+                "node_id": "node_23",
+                "is_leaf": false,
+                "start_frame": 150,
+                "end_frame": 270,
+                "caption": "The right hand leaves the upright pouch, picks up the black scanner from beside the box and brings it down toward the pouch in the left hand. With the scanner pointed at the pouch, the right hand presses the button. The scanner starts to move away.",
+                "brief_caption": [
+                  "The right hand lifts the black scanner off the shelf and brings it down to the spouted pouch in the left hand. The button is pressed while the two face each other.",
+                  "The right hand lifts the handheld device off the shelf and brings it down to the package in the left hand. The button is pressed while the two face each other.",
+                  "With the spouted pouch held steady above the basket, the person picks up the black scanner and scans the exposed side.",
+                  "With the package held steady above the basket, the person picks up the handheld device and scans the exposed side.",
+                  "The left hand holds the spouted pouch steady as the right aims the black scanner and presses its button.",
+                  "The left hand holds the package steady as the right aims the handheld device and presses its button.",
+                  "The spouted pouch stays upright over the basket as the person scans it.",
+                  "The package stays upright over the basket as the person scans it."
+                ],
+                "instruct": [
+                  "Lift the black scanner off the shelf, aim it at the spouted pouch in your left hand and press the button.",
+                  "Lift the handheld device off the shelf, aim it at the package in your left hand and press the button.",
+                  "Keep the spouted pouch steady, pick up the black scanner and scan the side facing you.",
+                  "Keep the package steady, pick up the handheld device and scan the side facing you.",
+                  "Aim the black scanner at the spouted pouch and press the button.",
+                  "Aim the handheld device at the package and press the button.",
+                  "Scan the spouted pouch while holding it above the basket.",
+                  "Scan the package while holding it above the basket."
+                ],
+                "sub_nodes": [
+                  {
+                    "node_id": "node_20",
+                    "is_leaf": false,
+                    "start_frame": 150,
+                    "end_frame": 240,
+                    "caption": "The pouch is held upright above the white basket. The right hand lets go of its edge, reaches up beside the open box and grasps the black scanner. It brings the scanner down toward the pouch, which the left hand continues to hold.",
+                    "brief_caption": [
+                      "The left hand holds the spouted pouch while the right lifts the black scanner from beside the box and brings it down toward the spouted pouch.",
+                      "The left hand holds the package while the right lifts the handheld device from beside the box and brings it down toward the package.",
+                      "The black scanner starts on the shelf beside the box and ends in the right hand, facing the spouted pouch.",
+                      "The handheld device starts on the shelf beside the box and ends in the right hand, facing the package.",
+                      "The right hand picks the black scanner up off the shelf and brings it over the basket.",
+                      "The right hand picks the handheld device up off the shelf and brings it over the basket.",
+                      "The person retrieves the black scanner from beside the box while holding the spouted pouch in the other hand.",
+                      "The person retrieves the handheld device from beside the box while holding the package in the other hand."
+                    ],
+                    "instruct": [
+                      "Reach beside the box, pick up the black scanner and bring it toward the spouted pouch.",
+                      "Reach beside the box, pick up the handheld device and bring it toward the package.",
+                      "Fetch the black scanner from the shelf and line it up with the spouted pouch.",
+                      "Fetch the handheld device from the shelf and line it up with the package.",
+                      "Pick up the black scanner from the shelf.",
+                      "Pick up the handheld device from the shelf.",
+                      "Fetch the black scanner from the shelf.",
+                      "Fetch the handheld device from the shelf."
+                    ],
+                    "sub_nodes": [
+                      {
+                        "node_id": "node_19",
+                        "is_leaf": true,
+                        "start_frame": 150,
+                        "end_frame": 210,
+                        "caption": "Both hands initially hold the spouted pouch above the white basket. The right hand releases the pouch, reaches to the shelf beside the open box, grasps the black scanner and lifts it. The left hand keeps the pouch upright.",
+                        "brief_caption": [
+                          "The spouted pouch stays in the left hand while the right reaches beside the box, grips the black scanner and lifts it clear of the shelf.",
+                          "The package stays in the left hand while the right reaches beside the box, grips the handheld device and lifts it clear of the shelf.",
+                          "The person reaches from the spouted pouch to the shelf and picks up the black scanner from beside the box.",
+                          "The person reaches from the package to the shelf and picks up the handheld device from beside the box.",
+                          "The right hand reaches for and lifts the black scanner from the shelf.",
+                          "The right hand reaches for and lifts the handheld device from the shelf.",
+                          "The spouted pouch stays in the left hand as the right reaches up and lifts the black scanner from the shelf.",
+                          "The package stays in the left hand as the right reaches up and lifts the handheld device from the shelf."
+                        ],
+                        "instruct": [
+                          "Release the pouch with the right hand, reach beside the open box, grasp the black scanner and lift it from the shelf.",
+                          "Release the package with the right hand, reach beside the box, grasp the handheld device and lift it from the shelf.",
+                          "Keep the pouch in your left hand and reach for the black scanner to pick it up.",
+                          "Keep the package in your left hand and reach for the handheld device to pick it up.",
+                          "Reach for and lift the black scanner from the shelf with your right hand.",
+                          "Reach for and lift the handheld device from the shelf with your right hand.",
+                          "Reach for the black scanner and lift it off the shelf.",
+                          "Reach for the handheld device and lift it off the shelf."
+                        ],
+                        "sub_nodes": [],
+                        "ward": 24.762418630594713,
+                        "clip_type": "manipulation"
+                      },
+                      {
+                        "node_id": "node_7",
+                        "is_leaf": true,
+                        "start_frame": 210,
+                        "end_frame": 240,
+                        "caption": "The right hand holds the black scanner away from the shelf and moves it down toward the pouch over the basket. Its head turns toward the broad face of the pouch while the left hand holds the pouch in place.",
+                        "brief_caption": [
+                          "The black scanner moves down from shelf level. Its head turns toward the broad face of the spouted pouch in the left hand.",
+                          "The handheld device moves down from shelf level. Its head turns toward the broad face of the package in the left hand.",
+                          "The person brings the black scanner down beside the spouted pouch and lines it up with the exposed side.",
+                          "The person brings the handheld device down beside the package and lines it up with the exposed side.",
+                          "The head of the black scanner points toward the spouted pouch held over the basket.",
+                          "The head of the handheld device points toward the package held over the basket.",
+                          "The spouted pouch stays still as the person lines up the black scanner with its exposed side.",
+                          "The package stays still as the person lines up the handheld device with its exposed side."
+                        ],
+                        "instruct": [
+                          "Draw the black scanner down from shelf level with the right hand and turn it toward the spouted pouch in the left hand.",
+                          "Draw the handheld device down from shelf level with the right hand and turn it toward the package in the left hand.",
+                          "Bring the black scanner level with the spouted pouch and aim it at the exposed side.",
+                          "Bring the handheld device level with the package and aim it at the exposed side.",
+                          "Aim the black scanner at the spouted pouch over the basket.",
+                          "Aim the handheld device at the package over the basket.",
+                          "Line up the black scanner with the spouted pouch above the basket.",
+                          "Line up the handheld device with the package above the basket."
+                        ],
+                        "sub_nodes": [],
+                        "ward": 0.0,
+                        "clip_type": "manipulation"
+                      }
+                    ],
+                    "ward": 27.872648620180286,
+                    "clip_type": "manipulation"
+                  },
+                  {
+                    "node_id": "node_8",
+                    "is_leaf": true,
+                    "start_frame": 240,
+                    "end_frame": 270,
+                    "caption": "The left hand holds the pale pouch upright above the basket. With the black scanner aimed at the pouch, the right hand presses the scanner button. The scanner stays close to the pouch briefly, then starts to move away.",
+                    "brief_caption": [
+                      "The right hand presses the button on the black scanner while the left holds the spouted pouch still. The black scanner then starts to move away.",
+                      "The right hand presses the button on the handheld device while the left holds the package still. The handheld device then starts to move away.",
+                      "With the spouted pouch held upright, the person presses the button on the black scanner before drawing it away.",
+                      "With the package held upright, the person presses the button on the handheld device before drawing it away.",
+                      "The right hand presses the button on the black scanner beside the spouted pouch.",
+                      "The right hand presses the button on the handheld device beside the package.",
+                      "The person presses the button with the black scanner already facing the spouted pouch.",
+                      "The person presses the button with the handheld device already facing the package."
+                    ],
+                    "instruct": [
+                      "Keep the black scanner pointed at the spouted pouch and press the button with your right hand.",
+                      "Keep the handheld device pointed at the package and press the button with your right hand.",
+                      "Press the button on the black scanner while it faces the spouted pouch.",
+                      "Press the button on the handheld device while it faces the package.",
+                      "Press the button on the black scanner.",
+                      "Press the button on the handheld device.",
+                      "Press the button on the black scanner.",
+                      "Press the button on the handheld device."
+                    ],
+                    "sub_nodes": [],
+                    "ward": 0.0,
+                    "clip_type": "manipulation"
+                  }
+                ],
+                "ward": 34.42854944482185,
+                "clip_type": "manipulation"
+              },
+              {
+                "node_id": "node_9",
+                "is_leaf": true,
+                "start_frame": 270,
+                "end_frame": 300,
+                "caption": "The right hand carries the black scanner away from the pouch and raises it back to the shelf, just to the right of the open box. At the end of the interval the hand is still at the scanner. The left hand supports the pouch below.",
+                "brief_caption": [
+                  "The black scanner moves away from the spouted pouch and up to the shelf beside the box. The left hand stays on the spouted pouch.",
+                  "The handheld device moves away from the package and up to the shelf beside the box. The left hand stays on the package.",
+                  "The person carries the black scanner back beside the box while the spouted pouch stays above the basket.",
+                  "The person carries the handheld device back beside the box while the package stays above the basket.",
+                  "The black scanner rises from basket level to the shelf in the right hand.",
+                  "The handheld device rises from basket level to the shelf in the right hand.",
+                  "The black scanner is back beside the box, still in the right hand.",
+                  "The handheld device is back beside the box, still in the right hand."
+                ],
+                "instruct": [
+                  "Lift the black scanner away from the spouted pouch and bring it back to the shelf beside the box.",
+                  "Lift the handheld device away from the package and bring it back to the shelf beside the box.",
+                  "Return the black scanner to its place beside the box while holding the spouted pouch.",
+                  "Return the handheld device to its place beside the box while holding the package.",
+                  "Carry the black scanner back to the shelf with the right hand.",
+                  "Carry the handheld device back to the shelf with the right hand.",
+                  "Return the black scanner to the shelf beside the box.",
+                  "Return the handheld device to the shelf beside the box."
+                ],
+                "sub_nodes": [],
+                "ward": 0.0,
+                "clip_type": "manipulation"
+              }
+            ],
+            "ward": 38.710510972233735,
+            "clip_type": "manipulation"
+          },
+          {
+            "node_id": "node_22",
+            "is_leaf": false,
+            "start_frame": 300,
+            "end_frame": 435,
+            "caption": "The right hand leaves the scanner on the shelf and comes back to the pouch. Both hands turn the pouch above the basket, adjust their grip and lift the pouch to the open cardboard box. They lower it among the other pouches, release it and withdraw toward the baskets.",
+            "brief_caption": [
+              "The right hand rejoins the left on the spouted pouch. Both hands turn it above the basket, lift it over the box rim and let go inside the box.",
+              "The right hand rejoins the left on the package. Both hands turn it above the basket, lift it over the box rim and let go inside the box.",
+              "The person turns the spouted pouch in both hands before packing it beside the others in the open box.",
+              "The person turns the package in both hands before packing it beside the others in the open box.",
+              "The spouted pouch turns between the hands above the basket and is lowered into the open box.",
+              "The package turns between the hands above the basket and is lowered into the open box.",
+              "The spouted pouch turns between the hands above the basket, then comes to rest in the box.",
+              "The package turns between the hands above the basket, then comes to rest in the box."
+            ],
+            "instruct": [
+              "Take the spouted pouch in both hands, turn it above the basket, then lift it into the box and release it.",
+              "Take the package in both hands, turn it above the basket, then lift it into the box and release it.",
+              "Turn the spouted pouch in both hands and pack it alongside the others.",
+              "Turn the package in both hands and pack it alongside the others.",
+              "Turn the spouted pouch in both hands and lower it into the open box.",
+              "Turn the package in both hands and lower it into the open box.",
+              "Pack the spouted pouch in the box on the shelf.",
+              "Pack the package in the box on the shelf."
+            ],
+            "sub_nodes": [
+              {
+                "node_id": "node_21",
+                "is_leaf": true,
+                "start_frame": 300,
+                "end_frame": 360,
+                "caption": "The right hand releases the scanner beside the shelf box and returns to the pouch in the left hand. Above the basket, the hands turn the pouch briefly edge-on, take hold of its sides again and bring its broad face back into view. It is still in both hands.",
+                "brief_caption": [
+                  "The right hand rejoins the left on the spouted pouch. As both hands turn it above the basket, its narrow edge briefly comes into view.",
+                  "The right hand rejoins the left on the package. As both hands turn it above the basket, its narrow edge briefly comes into view.",
+                  "The person turns the spouted pouch between both hands, bringing its broad side back into view before packing.",
+                  "The person turns the package between both hands, bringing its broad side back into view before packing.",
+                  "The spouted pouch turns briefly edge-on between the hands above the basket.",
+                  "The package turns briefly edge-on between the hands above the basket.",
+                  "The person turns the spouted pouch above the basket and finishes with it still in both hands.",
+                  "The person turns the package above the basket and finishes with it still in both hands."
+                ],
+                "instruct": [
+                  "Take the spouted pouch in both hands and turn it over the basket.",
+                  "Take the package in both hands and turn it over the basket.",
+                  "Turn the spouted pouch in your hands above the basket.",
+                  "Turn the package in your hands above the basket.",
+                  "Turn the spouted pouch with both hands.",
+                  "Turn the package with both hands.",
+                  "Turn the spouted pouch above the basket.",
+                  "Turn the package above the basket."
+                ],
+                "sub_nodes": [],
+                "ward": 24.949555340603954,
+                "clip_type": "manipulation"
+              },
+              {
+                "node_id": "node_17",
+                "is_leaf": true,
+                "start_frame": 360,
+                "end_frame": 435,
+                "caption": "Both hands lift the pale pouch from above the white basket to the open cardboard box on the shelf. They lower it beside the other upright pouches and release it. The pouch stays in the box as both empty hands move back toward the baskets.",
+                "brief_caption": [
+                  "Both hands lift the spouted pouch over the rim. It stays beside the others in the box as the hands withdraw.",
+                  "Both hands lift the package over the rim. It stays beside the others in the box as the hands withdraw.",
+                  "Once the person lowers the spouted pouch beside the others in the box, both hands come away empty.",
+                  "Once the person lowers the package beside the others in the box, both hands come away empty.",
+                  "The spouted pouch moves from above the basket into the open box on the shelf.",
+                  "The package moves from above the basket into the open box on the shelf.",
+                  "The spouted pouch settles beside the others in the box, and both hands withdraw.",
+                  "The package settles beside the others in the box, and both hands withdraw."
+                ],
+                "instruct": [
+                  "Lift the spouted pouch over the rim of the box, lower it beside the other pouches and withdraw both hands.",
+                  "Lift the package over the rim of the box, lower it beside the other pouches and withdraw both hands.",
+                  "Pack the spouted pouch beside the other pouches in the shelf box and pull both hands back.",
+                  "Pack the package beside the other pouches in the shelf box and pull both hands back.",
+                  "Place the spouted pouch in the open box on the shelf with both hands.",
+                  "Place the package in the open box on the shelf with both hands.",
+                  "Place the spouted pouch in the open box on the shelf.",
+                  "Place the package in the open box on the shelf."
+                ],
+                "sub_nodes": [],
+                "ward": 24.391379698614013,
+                "clip_type": "manipulation"
+              }
+            ],
+            "ward": 34.116901093636265,
+            "clip_type": "manipulation"
+          }
+        ],
+        "ward": 32.883294773279495,
+        "clip_type": "manipulation"
+      }
+    ],
+    "ward": 79.98959326546056,
+    "clip_type": "manipulation"
+  }
+}

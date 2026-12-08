@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kairos-Data · 标注流程</title><style>
+:root { font-family:"PingFang SC","Hiragino Sans GB",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; --font-size-base:15px; --background:#fff; --foreground:#182c3e; --muted-foreground:#536679; --border:#d2dedf; --viz-series-1:#21877f; font-size:var(--font-size-base); color:var(--foreground); line-height:1.45 }
+* { box-sizing:border-box }
+body { margin:0; background:var(--background) }
+#kairos-tree-film { margin:0 auto; padding:16px; max-width:1020px }
+button,input { font:inherit }
+.btn { padding:.42em .95em; border:1px solid var(--border); border-radius:6px; color:var(--foreground); background:var(--background); cursor:pointer }
+.btn:hover { background:#eff6f5 }
+.btn[aria-pressed=true],.btn-primary { background:#205d58; color:#fff; border-color:#205d58 }
+.btn-block { width:100% }
+.btn:focus-visible,input:focus-visible { outline:3px solid #497bb1; outline-offset:2px }
+.text-small { font-size:.85rem }
+.text-muted { color:var(--muted-foreground) }
+.tabular-nums { font-variant-numeric:tabular-nums }
+.form-range { accent-color:#205d58 }
+.sr-only { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden }
+h3 { font-size:1.22rem; font-weight:650 }
+@media (max-width:460px){#kairos-tree-film {padding:10px} .btn {padding:.4em .6em} }
+#kairos-tree-film { display:grid; gap:calc(var(--font-size-base) * .75); color:var(--foreground); min-width:0 }
+#kairos-tree-film [hidden] { display:none!important }
+#kairos-tree-film .scene-heading { display:grid; gap:.25em; margin-top:.35em }
+#kairos-tree-film .scene-heading h3 { margin:0 }
+#kairos-tree-film .scene-heading [data-el=detail] { color:var(--muted-foreground); min-height:2.7em }
+.threshold-strip { min-height:24px; padding-left:34px }
+.threshold-strip span { display:inline-block; padding:2px 8px; border-radius:4px; background:#e3f0ed; color:#205d58; font-size:.85rem; font-weight:600; font-variant-numeric:tabular-nums }
+#kairos-tree-film .tree-art { display:block; width:100%; height:238px; overflow:visible }
+#kairos-tree-film .tree-art text { font-family:inherit; font-weight:400; fill:var(--foreground) }
+#kairos-tree-film .transport { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:.8em; align-items:center }
+#kairos-tree-film .transport input { width:100%; min-width:0 }
+
+
+
+</style></head>
+<body>
+<div id="kairos-tree-film">
+  <div class="scene-heading">
+    <h3 data-el="title">合并相邻区间</h3>
+    <div data-el="detail"></div>
+  </div>
+  <div>
+    <div class="threshold-strip" data-el="threshold-strip" hidden><span data-el="threshold" hidden></span></div>
+    <svg class="tree-art" role="img" aria-label="14.5 秒包装袋视频的时序树，横向位置表示视频时间。"></svg>
+  </div>
+  <div class="transport">
+    <button class="btn btn-primary" data-el="play" type="button">播放</button>
+    <input class="form-range" data-el="seek" type="range" min="0" step="0.05" value="0" aria-label="动画进度">
+    <span class="text-small text-muted tabular-nums" data-el="clock"></span>
+  </div>
+  <div class="sr-only" data-el="announce" aria-live="polite"></div>
+</div>
+<script>
+(async () => {
+  const root = document.getElementById("kairos-tree-film");
+  async function loadTree(stage) {
+    const response = await fetch("../../examples/pouch/" + stage + ".json");
+    if (!response.ok) throw new Error("Could not load the " + stage + " tree.");
+    return response.json();
+  }
+  const shot = await loadTree("shot");
+  const nodes = [];
+  function collect(n) {
+    const id = Number(n.node_id.slice(5));
+    const children = n.sub_nodes.map(collect);
+    nodes[id] = {id, children, start:n.start_frame, end:n.end_frame, count:n.leaf_count, ward:n.ward};
+    return id;
+  }
+  const tree = nodes[collect(shot.caption_tree)];
+  const el = key => root.querySelector('[data-el="' + key + '"]');
+  const svg = root.querySelector(".tree-art");
+  const chapters = {shot:"Shot", prune:"Prune"};
+  const stage = chapters[new URLSearchParams(location.search).get("stage")] || "Shot";
+  document.title = (stage === "Shot" ? "分镜" : "剪枝") + " · Kairos-Data 标注流程";
+  const leaves = nodes.filter(n => !n.children.length);
+  const merges = nodes.filter(n => n.children.length);
+  const floor = 25;
+  const framesPerLeaf = Math.max(1, Math.round(shot.fps * 2 / shot.sample_fps));
+  const leafLimit = Math.max(2, Math.ceil(2 * shot.fps / framesPerLeaf));
+  const candidates = merges.filter(n => n.count <= leafLimit).sort((a,b) => a.start-b.start || a.end-b.end);
+  const maximum = candidates.reduce((best,n) => !best || n.ward > best.ward ? n : best, null);
+  const cut = Math.max(floor, maximum?.ward ?? floor);
+  const retained = new Set();
+  if (stage === "Prune") {
+    const pruned = await loadTree("pruned");
+    function readRetained(n) {
+      retained.add(Number(n.node_id.slice(5)));
+      n.sub_nodes.forEach(readRetained);
+    }
+    readRetained(pruned.caption_tree);
+  }
+  const f = x => Number(x.toFixed(2)).toString();
+  const interval = n => f(n.start / shot.fps) + "–" + f(n.end / shot.fps) + " 秒";
+  const nodeName = n => "node_" + n.id;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const frames = [];
+  let duration = 0;
+  function append(chapter, action, length, node) {
+    if (chapter !== stage) return;
+    frames.push({stage,action,start:duration,length,node});
+    duration += length;
+  }
+  append("Shot","start",1.6);
+  merges.forEach((n, i) => append("Shot","merge",i < 2 ? 1.8 : .55,n));
+  append("Shot","built",1.2);
+  append("Prune","candidate-intro",1.65);
+  candidates.forEach(n => append("Prune","candidate",1.35,n));
+  if (maximum) append("Prune","maximum",2.1,maximum);
+  const thresholdScene = frames.length;
+  append("Prune","threshold",2.3,maximum);
+  // Each removed descendant has one closest retained ancestor that ends the traversal.
+  const removedAt = new Map();
+  function discard(id, when, target) {
+    removedAt.set(id,{when,target});
+    nodes[id].children.forEach(child => discard(child,when,target));
+  }
+  function inspect(n) {
+    if (!n.children.length) return;
+    const stop = n.ward <= cut;
+    if (n.children.some(id => retained.has(id) === stop)) {
+      throw new Error("Pruning decision disagrees with the saved tree at " + nodeName(n));
+    }
+    const when = frames.length;
+    append("Prune",stop ? "stop" : "split",stop ? 1.6 : 1.15,n);
+    if (stop) n.children.forEach(id => discard(id,when,n));
+    else n.children.map(id => nodes[id]).sort((a,b) => a.start - b.start).forEach(inspect);
+  }
+  if (stage === "Prune") inspect(tree);
+  append("Prune","pruned",1.7);
+  const seek=el("seek");
+  seek.max=String(duration);
+  let time=0, running=false, raf=0, lastTick=0, priorScene=-1, width=0;
+  const parent = new Map();
+  nodes.forEach(n => {
+    n.height = n.children.length ? 1+Math.max(...n.children.map(id=>nodes[id].height)) : 0;
+    n.children.forEach(id=>parent.set(id,n.id));
+  });
+  const ns="http://www.w3.org/2000/svg";
+  function make(tag,attrs={},host=svg) {
+    const e=document.createElementNS(ns,tag);
+    for (const [k,v] of Object.entries(attrs)) e.setAttribute(k,String(v));
+    host.append(e); return e;
+  }
+  const grid=make("g"), links=make("g"), blocks=make("g"), axis=make("g");
+  const marks=nodes.map(n=>{
+    const rect=make("rect",{rx:4},blocks);
+    const text=make("text",{"text-anchor":"middle","dominant-baseline":"central",class:"text-small"},blocks);
+    const label = "#" + n.id;
+    text.textContent = label;
+    const labelWidth = text.getComputedTextLength();
+    const edge=parent.has(n.id)?make("line",{"stroke-width":1.2,stroke:"var(--muted-foreground)"},links):null;
+    return {rect,text,edge,label,labelWidth};
+  });
+  const y=n=>178-n.height*Math.min(26,160/tree.height);
+  const plotLeft=34;
+  const x=t=>plotLeft+(width-plotLeft-8)*t/tree.end;
+  function layout() {
+    width=svg.getBoundingClientRect().width;
+    if (width<10) return;
+    svg.setAttribute("viewBox","0 0 "+width+" 238");
+    grid.replaceChildren(); axis.replaceChildren();
+    make("rect",{x:plotLeft,y:202,width:x(tree.end)-plotLeft,height:4,rx:2,fill:"var(--muted-foreground)",opacity:.36},axis);
+    const ticks=width<440?[0,4,8,tree.end/shot.fps]:[0,2,4,6,8,10,12,tree.end/shot.fps];
+    ticks.forEach((value,i)=>{
+      const px=x(value*shot.fps);
+      make("line",{x1:px,x2:px,y1:13,y2:199,stroke:"var(--muted-foreground)",opacity:.13},grid);
+      const txt=make("text",{x:px,y:228,"text-anchor":i===0?"start":i===ticks.length-1?"end":"middle",class:"text-small"},axis);
+      txt.textContent=f(value)+" 秒";
+    });
+    draw();
+  }
+  const accent="color-mix(in srgb,var(--viz-series-1) 49%,var(--background))";
+  const neutral="color-mix(in srgb,var(--muted-foreground) 23%,var(--background))";
+  const soft="color-mix(in srgb,var(--viz-series-1) 21%,var(--background))";
+  const pos=n=>(x(n.start)+x(n.end))/2;
+  const clamp=n=>Math.max(0,Math.min(1,n));
+  const ease=t=>t*t*(3-2*t);
+  el("threshold-strip").hidden = stage !== "Prune";
+  const thresholdLabel = el("threshold");
+  thresholdLabel.textContent = "剪枝阈值 = " + f(cut);
+  function paint(s,idx,phase) {
+    const tween=reduce.matches?1:ease(clamp(phase/.76));
+    const built=s.stage==="Shot";
+    const focus=s.node;
+    for (const n of nodes) {
+      const mark=marks[n.id];
+      const pending=built && n.children.length && (s.action==="start" || (s.action==="merge" && n.id>focus.id));
+      const forming=s.action==="merge" && n===focus;
+      const removal=removedAt.get(n.id);
+      let gone=0;
+      if (removal && stage === "Prune" && idx >= removal.when) gone = idx === removal.when ? tween : 1;
+      const childOfFocus = s.action === "merge" && focus.children.includes(n.id);
+      const firstPair=s.action==="start" && merges[0].children.includes(n.id);
+      let fill=neutral;
+      if (childOfFocus) fill=soft;
+      if (n===focus || firstPair) fill=accent;
+      if (n===maximum && (s.action==="maximum" || s.action==="threshold")) fill="#f2d388";
+      const opacity=pending?.11:1-gone;
+      const half=Math.max(1,(x(n.end)-x(n.start))/2-1.6);
+      const extent=forming?Math.max(.09,tween):1;
+      const collapse=1-gone;
+      let mid=pos(n), top=y(n);
+      if(forming){
+        const join=x(nodes[n.children[0]].end);
+        mid=join+(mid-join)*tween;
+        top+=(1-tween)*18;
+      }
+      if(removal && gone) {
+        mid+=(pos(removal.target)-mid)*gone;
+        top+=(y(removal.target)-top)*gone;
+      }
+      const halfNow=half*extent*collapse;
+      const rect=mark.rect;
+      rect.setAttribute("x",mid-halfNow); rect.setAttribute("y",top);
+      rect.setAttribute("width",2*halfNow); rect.setAttribute("height",18);
+      rect.setAttribute("fill",fill); rect.setAttribute("opacity",opacity);
+      const text=mark.text;
+      const distance=f(n.ward);
+      const showDistance = (stage === "Prune" && n === focus) && halfNow*2 > distance.length*7+2;
+      text.textContent = showDistance ? distance : mark.label;
+      const fits = showDistance || 2*halfNow >= mark.labelWidth + 2;
+      text.setAttribute("x",mid); text.setAttribute("y",top+9);
+      text.setAttribute("opacity",!pending && fits && (!forming||tween>.58)?opacity:0);
+      const e=mark.edge;
+      if (!e) continue;
+      const p=nodes[parent.get(n.id)], buildingParent=s.action==="merge" && p===focus;
+      const parentPending=built && (s.action==="start" || (s.action==="merge" && p.id>focus.id));
+      const span=buildingParent?tween:1;
+      e.setAttribute("x1",mid);e.setAttribute("x2",mid);
+      e.setAttribute("y1",top);e.setAttribute("y2",top+(y(p)+18-top)*span);
+      e.setAttribute("opacity",pending||parentPending?0:opacity*.57);
+    }
+  }
+  function describe(s) {
+    const n=s.node;
+    if(s.action==="start") return ["合并相邻区间",leaves.length+" 个基础区间。首先合并 "+merges[0].children.map(id=>"node_"+id).join(" 和 ")+"。"];
+    if(s.action==="merge") return [n.children.map(id=>"node_"+id).join(" + ")+" → "+nodeName(n),"Ward 距离 "+f(n.ward)+" · "+interval(n)+"。将相邻区间合并到同一父节点。"];
+    if(s.action==="built") return ["构建覆盖整段视频的树",leaves.length+" 个基础区间经过 "+merges.length+" 次合并，覆盖 "+interval(tree)+"。"];
+    if(s.action==="candidate-intro") return ["查找较短的合并区间","以两秒为参考，对应 "+leafLimit+" 个基础区间。从左到右检查满足条件的候选合并。"];
+    if(s.action==="candidate") return ["候选 "+(candidates.indexOf(n)+1)+" / "+candidates.length+" · "+nodeName(n),interval(n)+" · "+n.count+" 个基础区间 · Ward 距离 "+f(n.ward)+"。"];
+    if(s.action==="maximum") return ["候选中的最大距离 · "+nodeName(n),candidates.length+" 个候选合并中的最大 Ward 距离为 "+f(n.ward)+"。"];
+    if(s.action==="threshold") return ["确定剪枝阈值",maximum ? "max("+f(maximum.ward)+", "+floor+") = "+f(cut)+"。从根节点开始，将访问到的每个合并的距离与该阈值比较。" : "没有满足条件的候选合并，采用最小阈值 "+floor+"。"];
+    if(s.action==="split") return [nodeName(n)+" · 检查两个子节点",f(n.ward)+" > "+f(cut)+"。保留父区间，继续检查 "+n.children.map(i=>"node_"+i).join(" 和 ")+"。"];
+    if(s.action==="stop") return [nodeName(n)+" · 在此停止",f(n.ward)+" ≤ "+f(cut)+"。将 "+interval(n)+" 保留为一个叶节点，折叠其后代。"];
+    if(s.action==="pruned") return ["完整保留视频时间范围",nodes.length+" 个节点 → "+retained.size+" 个保留节点，其中 "+(retained.size+1)/2+" 个为叶节点。为每个保留区间生成语言标注。"];
+  }
+  function activeScene(t) {
+    let i=frames.findIndex((s,j)=>j+1===frames.length || t<frames[j+1].start);
+    return i<0?frames.length-1:i;
+  }
+  function draw(force=false) {
+    if(!width)return;
+    const idx=activeScene(time),s=frames[idx];
+    if(idx!==priorScene || force){
+      priorScene=idx;
+      thresholdLabel.hidden = stage !== "Prune" || idx < thresholdScene;
+      const [title,detail]=describe(s);
+      el("title").textContent=title;el("detail").textContent=detail;
+    }
+    paint(s,idx,clamp((time-s.start)/s.length));
+    seek.value=String(time);
+    el("clock").textContent=Math.round(time)+" / "+Math.round(duration)+" 秒";
+    el("play").textContent=running?"暂停":time>=duration?"重播":"播放";
+  }
+  function pause(){running=false;cancelAnimationFrame(raf);lastTick=0;}
+  function loop(stamp){
+    if(!running)return;
+    if(lastTick)time=Math.min(duration,time+(stamp-lastTick)/1000);
+    lastTick=stamp;
+    if(time>=duration)pause();
+    draw();
+    if(running)raf=requestAnimationFrame(loop);
+  }
+  function play(){pause();running=true;draw();raf=requestAnimationFrame(loop);}
+  function announce(){el("announce").textContent=el("title").textContent+". "+el("detail").textContent;}
+  el("play").addEventListener("click",()=>{
+    if(running)pause();
+    else {if(time>=duration)time=0;play();}
+    draw();announce();
+  });
+  seek.addEventListener("input",()=>{pause();time=Number(seek.value);draw();});
+  seek.addEventListener("change",()=>{announce();});
+  new ResizeObserver(layout).observe(svg);
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden && running){pause();draw();}
+  });
+  layout();
+  if (window.frameElement) {
+    new ResizeObserver(() => { window.frameElement.style.height = Math.ceil(root.getBoundingClientRect().height) + 2 + "px"; }).observe(root);
+  }
+})().catch(error => {
+  document.querySelector('[data-el="detail"]').textContent = error.message;
+  document.querySelector('[data-el="play"]').disabled = true;
+});
+</script></body></html>

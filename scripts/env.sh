@@ -1,4 +1,4 @@
-# Shared paths of the kairos-model scripts (sourced, not executed).
+# Shared paths of the benchmark scripts (sourced, not executed).
 REPO=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 BENCH=$REPO/tools/closed_loop_benchmarks          # pinned evaluator (do not edit: checksummed)
 ENV=$BENCH/env                                      # simulators, model environment, caches and results

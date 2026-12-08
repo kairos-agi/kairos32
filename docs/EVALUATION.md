@@ -1,3 +1,5 @@
+English | [简体中文](EVALUATION_zh.md)
+
 # Benchmark evaluation
 
 The closed-loop evaluator is in

@@ -1,3 +1,5 @@
+English | [简体中文](MODEL_DOWNLOADS_zh.md)
+
 # Model downloads
 
 Use `scripts/download_models.py` for model resources. The three groups are necessary model components,
