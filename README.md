@@ -10,7 +10,6 @@ English | [简体中文](README_zh.md)
     💜 <a href="https://kairos-agi.github.io/kairos32_website/">Project Page</a> &nbsp;&nbsp;|&nbsp;&nbsp;
     <picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/github-mark-white.svg"><img src="assets/icons/github-mark.svg" height="16" alt="GitHub"/></picture> <a href="https://github.com/kairos-agi/kairos32">GitHub</a> &nbsp;&nbsp;|&nbsp;&nbsp;
     <img src="assets/icons/huggingface.svg" height="16" alt="Hugging Face"/> <a href="https://huggingface.co/collections/ACERobotics/kairos32">Hugging Face</a> &nbsp;&nbsp;|&nbsp;&nbsp;
-    <img src="assets/icons/modelscope.png" height="16" alt="ModelScope"/> <a href="https://modelscope.cn/collections/kairos-team/Kairos32">ModelScope</a> &nbsp;&nbsp;|&nbsp;&nbsp;
     📑 <a href="https://arxiv.org/abs/2612.00978">Technical Report</a>
 </p>
 
