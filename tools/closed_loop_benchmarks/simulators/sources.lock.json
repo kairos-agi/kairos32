@@ -1010,7 +1010,13 @@
         "scripts/libero_100_collect_demonstrations.py": "3ba998301c95d29c2d4002c7d5da45b3e3ab4cc93853145d4e9027ace28c7549",
         "setup.py": "848de286575e813c0c77cba86aad48de85945d7fce1b163cc13eaa45737c476e",
         "templates/problem_class_template.py": "3af836092825ece6a8da68aca71b5e834c9518411362a66325e6cf10e006ba5c",
-        "templates/scene_template.xml": "de36720962961282429dbc234eb022bd1061028f3af89cfdeffbf4717ad61343"
+        "templates/scene_template.xml": "de36720962961282429dbc234eb022bd1061028f3af89cfdeffbf4717ad61343",
+        "libero/libero/assets/scenes/kitchen_background_stove/visual/kitchen_background_stove_vis.msh": "0efe7517df5bb76730dd0b951dcf40644e7c494005a89421229b422217998702",
+        "libero/libero/assets/scenes/living_room/visual/living_room_vis.msh": "326c50b18dfce7d338473ab8d99edce64c752cfef0203495faa2471dcafd4f8b",
+        "libero/libero/assets/stable_hope_objects/tomato_sauce/visual/textured_vis.msh": "eeb9ee401b204db5ca5b98cf8d52274695b5562ee31f0affaca58a25a07cc2e4",
+        "libero/libero/assets/stable_scanned_objects/akita_black_bowl/visual/akita_black_bowl_vis.msh": "6474d536a740e995c3a2eaeb74c61e14da94131b0b222c250b61b30b13d11229",
+        "libero/libero/assets/stable_scanned_objects/basket/visual/basket_vis.msh": "51ca04e71fbca8a4fdd5fa86362867d414e401923e1cb9b0daed488513b46734",
+        "libero/libero/assets/turbosquid_objects/desk_caddy/visual/desk_caddy_vis.msh": "c2a31df6411aa382d91553a594faa2cb9577908c3881b9022616f9d6604333a4"
       },
       "patch": null,
       "ref": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
