@@ -881,7 +881,6 @@
       "failed_or_retried_events_excluded": 4,
       "id": "385k",
       "nodes": 4,
-      "result_root": "/KAIROS_vepfs-2/KAIROS_vepfs/lipu2/env/kairos_benchmark_goaldiv_385k_best4n/env/results/auto/step-385000-ema0999-33c341f4ea99",
       "result_tag_prefix": "uas-g32-v4-short-d5-goaldiv385k-exec16-16-24-36-40-4node-goaldiv375k-exec16-16-24-36-40-robotwin-sim-chunk64-shard*of4",
       "successful_events": 100,
       "task_config_coverage": 100
@@ -892,7 +891,6 @@
       "failed_or_retried_events_excluded": 0,
       "id": "370k",
       "nodes": 6,
-      "result_root": "/KAIROS_vepfs-2/KAIROS_vepfs/lipu2/env/kairos_benchmark_goaldiv_370k_best8n/env/results/auto/step-370000-ema0999-acc1d75b0d18",
       "result_tag_prefix": "uas-g32-v4-short-d5-goaldiv370k-exec16-16-24-32-40-6node-goaldiv370k-exec16-16-24-32-40-robotwin-sim-chunk64-shard*of6",
       "successful_events": 100,
       "task_config_coverage": 100
@@ -903,7 +901,6 @@
       "evaluation": "uas-g32-v4-short-d5; goaldiv440k; exec 40",
       "id": "440k",
       "nodes": 6,
-      "result_root": "/KAIROS_vepfs-2/KAIROS_vepfs/lipu2/env/kairos_benchmark_jvjgf_440k_6n/env/results/auto/step-440000-ema0999-bc8cde8d3e67",
       "result_tag_prefix": "uas-g32-v4-short-d5-goaldiv440k-exec16-16-24-36-40-6node-goaldiv375k-exec16-16-24-36-40-robotwin-sim-chunk64-shard*of6",
       "successful_events": 50,
       "task_config_coverage": 50

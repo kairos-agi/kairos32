@@ -64,24 +64,11 @@ avoid unintentionally mixing Base and Generalist. Custom roots use `<root>/<prof
 
 ## Generalist installation and release identity
 
-The Generalist profile follows the current main branch's evaluator release, not the historical 449k
-weight. Its Hub source is [`ACERobotics/Kairos3.2-WAM-14B-Generalist`](https://huggingface.co/ACERobotics/Kairos3.2-WAM-14B-Generalist). The Base profile retains its separately pinned Base revision. Generalist accepts only the
-Hub/native/portable identities recorded in `tools/closed_loop_benchmarks/checkpoints/Generalist/reference.json`.
+Set `KAIROS_CHECKPOINT` to the original `model.safetensors` from the official Hugging Face or ModelScope release. The evaluator verifies the size, header and full SHA-256, then uses the bundled inference settings and normalization statistics.
 
-After source SHA verification, `scripts/install_eval_weight.py` installs a **regular file** at
-`tools/closed_loop_benchmarks/checkpoints/Generalist/model.safetensors`, restoring pinned inference metadata
-for Hub exports. The semantic binding is validated before writing `Generalist/.complete`. Environment files
-point to the installed file; the original source is unchanged. This requires space for both the download
-and installed copy. `--eval-weights-dir` / `KAIROS_EVAL_WEIGHTS_DIR` changes the install directory.
-Without an explicit `--generalist-file`, an existing regular file at the install location is preferred as the source:
-it is checked against the native/portable SHA256 and reused offline, so repeated `get_models.sh` / example runs
-do not read the Hub copy or need Hub access for Generalist. The completion marker is written only if that file
-still has the identity it had when hashed. Qwen and the VAE need Hub access only if a required file, or an
-optional metadata file in a downloader-managed (non-linked) directory, is missing.
+`bash scripts/get_models.sh` verifies and links the original file. Keep the source available. To select a different installation directory, set `KAIROS_EVAL_WEIGHTS_DIR`; existing files are never overwritten.
 
-`--generalist-file` / `KAIROS_GENERALIST` (with `KAIROS_CHECKPOINT` as fallback) accepts a native, portable,
-or Hub release. All are validated against the evaluator's full SHA256 values; obsolete releases are rejected.
-`--generalist-hub-file` / `KAIROS_GENERALIST_FILE` selects a path within the Hub repository without bypassing SHA checks.
+For a local file: `bash scripts/get_models.sh generalist --generalist-file /path/to/model.safetensors`
 
 ## Version and integrity policy
 

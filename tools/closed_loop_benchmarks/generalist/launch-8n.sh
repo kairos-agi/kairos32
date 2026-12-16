@@ -4,7 +4,7 @@ unset PYTHONOPTIMIZE
 EXP=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 BENCH=$(cd "$EXP/.." && pwd)
 TRAIN=$(cd "$BENCH/../.." && pwd)
-export KAIROS_NATIVE_PROFILE=Generalist KAIROS_NUM_INFERENCE_STEPS=5
+export KAIROS_NUM_INFERENCE_STEPS=5
 ONLY=${KAIROS_FINAL_ONLY:-}; PLAN=0; QUICK=0; GPUS=0,1,2,3,4,5,6,7; WORKERS=4
 while (($#)); do
   case "$1" in
@@ -30,13 +30,13 @@ if [[ -n $KAIROS_TEXT_ENCODER ]]; then KAIROS_TEXT_ENCODER=$(realpath "$KAIROS_T
 if [[ -n $KAIROS_VAE ]]; then KAIROS_VAE=$(realpath "$KAIROS_VAE"); fi
 MODEL=Generalist
 CHECKPOINT=$(realpath "${ck:-${KAIROS_CHECKPOINT:-$BENCH/checkpoints/Generalist/model.safetensors}}")
-[[ -s $CHECKPOINT && ${CHECKPOINT##*/} == model.safetensors ]] || { echo 'Require completed model.safetensors' >&2; exit 2; }
+[[ -s $CHECKPOINT && ${CHECKPOINT##*/} =~ ^[A-Za-z0-9._-]+$ ]] || { echo 'Require the original Hub checkpoint with a glob-safe filename'  >&2; exit 2; }
 WORK=$(dirname "$CHECKPOINT"); TAG="Generalist-pruned-input-output${ONLY:+-$ONLY}${KAIROS_RUN_TAG:+-$KAIROS_RUN_TAG}"
 RANK=${MLP_ROLE_INDEX:-0}
 export KAIROS_TRAINING_ROOT="$TRAIN" KAIROS_CHECKPOINT="$CHECKPOINT" KAIROS_BENCHMARK_ROOT="$BENCH"
 export KAIROS_TRAIN_WORKDIR="$WORK" KAIROS_EVAL_PROFILE=all_data KAIROS_HEADS_BINDING="$BENCH/checkpoints/Generalist/binding.json"
-export QWORLD_CO_DENOISE=mutual QWORLD_ACTION_FFN_MODE=dual KAIROS_EVAL_DISABLE_LATENT_ACTION_CODENOISE=0
-export KAIROS_INACTIVE_SLOT_MODE=uas_input_mask_v1 QWORLD_FILE_CLIENT_NAME=local QW_NUM_INFERENCE_STEPS=5
+export KAIROS_EVAL_DISABLE_LATENT_ACTION_CODENOISE=0
+export KAIROS_INACTIVE_SLOT_MODE=uas_input_mask_v1
 export PYTHONPATH="$TRAIN:$BENCH" PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 export KAIROS_ROBOTWIN_COST_PROFILE="$EXP/robotwin_tail_costs.json"
 export KAIROS_ROBOTWIN_COST_PROVENANCE="$EXP/robotwin_tail_costs_provenance.json"
@@ -96,6 +96,6 @@ if ((PLAN)); then extra+=(--plan); else
 GRAPHICS_ENV=$("$PY" -m evaluation.graphics_bootstrap "$LOCAL_TMP/graphics-cache")
 eval "$GRAPHICS_ENV"
 fi
-exec "$PY" -u "$EXP/suite-8n.py" --workdir "$WORK" --training-root "$TRAIN" --checkpoint-pattern "model.safetensors" \
+exec "$PY" -u "$EXP/suite-8n.py" --workdir "$WORK" --training-root "$TRAIN" --checkpoint-pattern "${CHECKPOINT##*/}" \
     --benchmarks "${benchmarks[@]}" --gpus "$GPUS" --workers-per-gpu "$WORKERS" "${extra[@]}" \
     --port 26650 --ready-timeout 1800 --once --result-tag "$TAG" --robocasa-aligned --short-window-protocol --retry-incomplete

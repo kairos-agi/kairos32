@@ -40,14 +40,20 @@ def format_prompt(instruction):
 def _checkpoint_contract(path):
     with safe_open(path, framework="pt", device="cpu") as checkpoint:
         metadata = checkpoint.metadata() or {}
-    switches = json.loads(metadata["qworld_wam_switches"])
+    def read_field(field):
+        matches = [value for key, value in metadata.items() if key.endswith('_' + field)]
+        if len(set(matches)) != 1:
+            raise ValueError('Missing or conflicting Thor checkpoint field: ' + field)
+        return json.loads(matches[0])
+
+    switches = read_field('wam_switches')
     if not switches["uas_input_mask_cfg"]["enabled"]:
         raise ValueError("RoboCasa50 requires the trained UAS input mask")
     co_denoise = switches["co_denoise_cfg"]
     visibility = co_denoise["visibility"] if co_denoise["enabled"] else "real"
     frames = 4 if switches["simple_wam_cfg"]["enabled"] else 1
     head = "robocasa50" if switches.get("benchmark_input_encoders", {}).get("enabled") else None
-    normalization = json.loads(metadata["qworld_uas_normalization"])
+    normalization = read_field('uas_normalization')
     expected = (
         next(item["sha256"] for item in normalization["files"] if item["benchmark"] == "robocasa50")
         if head else normalization["rc50"]["sha256"]

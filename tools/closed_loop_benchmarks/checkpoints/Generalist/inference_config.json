@@ -2,7 +2,7 @@
   "pipeline": {
     "type": "DiffSynth_WanVideoPipeline",
     "exec_mode": "train",
-    "model_paths": "[\"/KAIROS_vepfs-2/KAIROS_vepfs/share_models/git_models/Wan-AI/Wan2.2-TI2V-5B/Wan2.2_VAE.pth\"]",
+    "model_paths": "[\"Wan2.2_VAE.pth\"]",
     "model_id_with_origin_paths": null,
     "tokenizer_path": null,
     "trainable_models": "dit",
@@ -14,7 +14,7 @@
       "load_dit_fn": "strict_load",
       "text_encoder_config": {
         "type": "Qwen3_5_TextEncoder",
-        "model_path": "/KAIROS_vepfs-2/KAIROS_vepfs/share_models/git_models/Qwen/Qwen3.5-9B",
+        "model_path": "Qwen3.5-9B",
         "prompt_template_encode_start_idx": 97,
         "enable_thinking": false
       },
@@ -39,7 +39,7 @@
         "dit_type": "Simple_Multi_DIT_Wrapper",
         "video_dit": {
           "dit_type": "ACEWorldDiT_3_1_Pre",
-          "pretrained_path": "/KAIROS_vepfs-2/KAIROS_vepfs/lipu2/kairos_32/runs/v45_rw4_tw9xz_split_lr_prismv2_430k_32n_t-20261127003246-jvjgf/step-445000-ema0999.safetensors",
+          "pretrained_path": "",
           "has_image_input": false,
           "patch_size": [
             1,
@@ -106,7 +106,7 @@
         },
         "action_dit": {
           "dit_type": "ACEWorldDiT_3_1_Pre",
-          "pretrained_path": "/KAIROS_vepfs-2/KAIROS_vepfs/lipu2/kairos_32/runs/v45_rw4_tw9xz_split_lr_prismv2_430k_32n_t-20261127003246-jvjgf/step-445000-ema0999.safetensors",
+          "pretrained_path": "",
           "has_image_input": false,
           "patch_size": [
             1,
@@ -212,10 +212,10 @@
         "latent_loss_weight": 1.0,
         "paired_stage": {
           "type": "LoadPairedLatentAction",
-          "pair_table": "/KAIROS_vepfs-2/KAIROS_vepfs/liwenhao/runs/20261028_rel1028_codenoise/data/pairs_rel1108.sqlite",
+          "pair_table": "pairs_rel1108.sqlite",
           "video_path_key": "video_path",
           "latent_path_key": "paired_latent_path",
-          "stats_path": "/kairos_vepfs_volc/action/zhangruixuan/data/wmp/Hand/Ego/Stat/d260822_cdlam_stage1_filtered_5000/egodex/latent_action_qstats.json",
+          "stats_path": "latent_action_qstats.json",
           "expected_dim": 32
         }
       }
@@ -393,13 +393,13 @@
           },
           {
             "type": "LoadVerifiedSupplementPairedLatentAction",
-            "pair_table": "/KAIROS_vepfs-2/KAIROS_vepfs/liwenhao/runs/20261028_rel1028_codenoise/data/pairs_rel1108.sqlite",
+            "pair_table": "pairs_rel1108.sqlite",
             "video_path_key": "_frame31_pair_video",
             "latent_path_key": "paired_latent_path",
-            "stats_path": "/kairos_vepfs_volc/action/zhangruixuan/data/wmp/Hand/Ego/Stat/d260822_cdlam_stage1_filtered_5000/egodex/latent_action_qstats.json",
-            "video_aliases": "/KAIROS_vepfs-2/KAIROS_vepfs/lipu2/kairos_32/experiments/frame31/verified_video_aliases.json",
+            "stats_path": "latent_action_qstats.json",
+            "video_aliases": "verified_video_aliases.json",
             "expected_dim": 32,
-            "supplement_manifest": "/KAIROS_vepfs-2/KAIROS_vepfs/lipu2/kairos_32/experiments/benchmark_action_heads/pair_supplement/manifest.json",
+            "supplement_manifest": "manifest.json",
             "manifest_sha256": "a68acb3f5ac1d8f3180be72a4917082744f0cf7999ef4b855324e0940a8a78a0"
           },
           {
@@ -423,7 +423,7 @@
         ],
         "embodiment_prompt_cfg": {
           "enable": true,
-          "mapping_file": "/KAIROS_vepfs-2/KAIROS_vepfs/lipu2/kairos_32/experiments/uas_aligned_robodojo/embodiment_prompt_mapping.py",
+          "mapping_file": "embodiment_prompt_mapping.py",
           "single_view_mapping_name": "single_view_prompt_mapping",
           "multi_view_mapping_name": "multi_view_prompt_mapping",
           "single_view_template": "The video shows {robot_subject} operating with {arm_configuration}. The robot is observed from {camera_view}.",
@@ -491,13 +491,13 @@
           },
           {
             "type": "LoadVerifiedSupplementPairedLatentAction",
-            "pair_table": "/KAIROS_vepfs-2/KAIROS_vepfs/liwenhao/runs/20261028_rel1028_codenoise/data/pairs_rel1108.sqlite",
+            "pair_table": "pairs_rel1108.sqlite",
             "video_path_key": "_frame31_pair_video",
             "latent_path_key": "paired_latent_path",
-            "stats_path": "/kairos_vepfs_volc/action/zhangruixuan/data/wmp/Hand/Ego/Stat/d260822_cdlam_stage1_filtered_5000/egodex/latent_action_qstats.json",
-            "video_aliases": "/KAIROS_vepfs-2/KAIROS_vepfs/lipu2/kairos_32/experiments/frame31/verified_video_aliases.json",
+            "stats_path": "latent_action_qstats.json",
+            "video_aliases": "verified_video_aliases.json",
             "expected_dim": 32,
-            "supplement_manifest": "/KAIROS_vepfs-2/KAIROS_vepfs/lipu2/kairos_32/experiments/benchmark_action_heads/pair_supplement/manifest.json",
+            "supplement_manifest": "manifest.json",
             "manifest_sha256": "a68acb3f5ac1d8f3180be72a4917082744f0cf7999ef4b855324e0940a8a78a0"
           },
           {
@@ -531,7 +531,7 @@
         ],
         "embodiment_prompt_cfg": {
           "enable": true,
-          "mapping_file": "/KAIROS_vepfs-2/KAIROS_vepfs/lipu2/kairos_32/experiments/uas_aligned_robodojo/embodiment_prompt_mapping.py",
+          "mapping_file": "embodiment_prompt_mapping.py",
           "single_view_mapping_name": "single_view_prompt_mapping",
           "multi_view_mapping_name": "multi_view_prompt_mapping",
           "single_view_template": "The video shows {robot_subject} operating with {arm_configuration}. The robot is observed from {camera_view}.",
@@ -602,11 +602,11 @@
           },
           {
             "type": "LoadFrame31PairedLatentAction",
-            "pair_table": "/KAIROS_vepfs-2/KAIROS_vepfs/liwenhao/runs/20261028_rel1028_codenoise/data/pairs_rel1108.sqlite",
+            "pair_table": "pairs_rel1108.sqlite",
             "video_path_key": "_frame31_pair_video",
             "latent_path_key": "paired_latent_path",
-            "stats_path": "/kairos_vepfs_volc/action/zhangruixuan/data/wmp/Hand/Ego/Stat/d260822_cdlam_stage1_filtered_5000/egodex/latent_action_qstats.json",
-            "video_aliases": "/KAIROS_vepfs-2/KAIROS_vepfs/lipu2/kairos_32/experiments/frame31/verified_video_aliases.json",
+            "stats_path": "latent_action_qstats.json",
+            "video_aliases": "verified_video_aliases.json",
             "expected_dim": 32
           },
           {
@@ -630,7 +630,7 @@
         ],
         "embodiment_prompt_cfg": {
           "enable": true,
-          "mapping_file": "/KAIROS_vepfs-2/KAIROS_vepfs/lipu2/kairos_32/experiments/uas_aligned_robodojo/embodiment_prompt_mapping.py",
+          "mapping_file": "embodiment_prompt_mapping.py",
           "single_view_mapping_name": "single_view_prompt_mapping",
           "multi_view_mapping_name": "multi_view_prompt_mapping",
           "single_view_template": "The video shows {robot_subject} operating with {arm_configuration}. The robot is observed from {camera_view}.",
@@ -693,11 +693,11 @@
           },
           {
             "type": "LoadFrame31PairedLatentAction",
-            "pair_table": "/KAIROS_vepfs-2/KAIROS_vepfs/liwenhao/runs/20261028_rel1028_codenoise/data/pairs_rel1108.sqlite",
+            "pair_table": "pairs_rel1108.sqlite",
             "video_path_key": "_frame31_pair_video",
             "latent_path_key": "paired_latent_path",
-            "stats_path": "/kairos_vepfs_volc/action/zhangruixuan/data/wmp/Hand/Ego/Stat/d260822_cdlam_stage1_filtered_5000/egodex/latent_action_qstats.json",
-            "video_aliases": "/KAIROS_vepfs-2/KAIROS_vepfs/lipu2/kairos_32/experiments/frame31/verified_video_aliases.json",
+            "stats_path": "latent_action_qstats.json",
+            "video_aliases": "verified_video_aliases.json",
             "expected_dim": 32
           },
           {
@@ -708,7 +708,7 @@
             "gamma": 0.1,
             "temperature": 0.045,
             "implementation_sha256": "287a7e0be8dd5546b07c678a902eb140edc00b62c0007644d06dc8b164ae15da",
-            "random_manifest": "/KAIROS_vepfs-2/KAIROS_vepfs/lipu2/kairos_32/experiments/allinone_445k_three_replays_real2e5_next/integrated_data/robotwin_random_exclusions_571f3b359ba9316e8258d07f219630d58ea620f8d33913f07b2a259e7e30f08b.json",
+            "random_manifest": "robotwin_random_exclusions_571f3b359ba9316e8258d07f219630d58ea620f8d33913f07b2a259e7e30f08b.json",
             "manifest_sha256": "571f3b359ba9316e8258d07f219630d58ea620f8d33913f07b2a259e7e30f08b"
           },
           {
@@ -718,7 +718,7 @@
             "contrast": 0.12,
             "saturation": 0.12,
             "hue": 0.03,
-            "random_manifest": "/KAIROS_vepfs-2/KAIROS_vepfs/lipu2/kairos_32/experiments/allinone_445k_three_replays_real2e5_next/integrated_data/robotwin_random_exclusions_571f3b359ba9316e8258d07f219630d58ea620f8d33913f07b2a259e7e30f08b.json",
+            "random_manifest": "robotwin_random_exclusions_571f3b359ba9316e8258d07f219630d58ea620f8d33913f07b2a259e7e30f08b.json",
             "manifest_sha256": "571f3b359ba9316e8258d07f219630d58ea620f8d33913f07b2a259e7e30f08b"
           },
           {
@@ -753,7 +753,7 @@
         },
         "embodiment_prompt_cfg": {
           "enable": true,
-          "mapping_file": "/KAIROS_vepfs-2/KAIROS_vepfs/lipu2/kairos_32/experiments/uas_aligned_robodojo/embodiment_prompt_mapping.py",
+          "mapping_file": "embodiment_prompt_mapping.py",
           "single_view_mapping_name": "single_view_prompt_mapping",
           "multi_view_mapping_name": "multi_view_prompt_mapping",
           "single_view_template": "The video shows {robot_subject} operating with {arm_configuration}. The robot is observed from {camera_view}.",

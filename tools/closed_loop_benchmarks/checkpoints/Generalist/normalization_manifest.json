@@ -2,11 +2,11 @@
   "files": [
     {
       "benchmark": "libero",
-      "sha256": "701b8071de9986dac980999aa246d7ff0ee0f8691dee443c327cfce81c1383b6"
+      "sha256": "b1ab98fea94e1f9591216b1f27aad21bb75de4fd84abc4f07d8b7e129c734301"
     },
     {
       "benchmark": "libero_plus",
-      "sha256": "bd00f406ce887f08c185d567a26a3f90a45977d57fe911b722afe00266c741b2"
+      "sha256": "f1bb26f05bbc5990a12485c6a6282f3b873d208993d24da55c1a292eaefdc245"
     },
     {
       "benchmark": "robocasa50",
@@ -14,7 +14,7 @@
     },
     {
       "benchmark": "robotwin",
-      "sha256": "24df1ba994b3d182c8102aa4b7f6aadd91d08528135f8a1b344c8a39dbafecbd"
+      "sha256": "ac4875b86df90598b6bb4f663d81af7f0f2e297e5a5e8aa53b4bd86c556892eb"
     }
   ]
 }

@@ -22,23 +22,28 @@ def effective_config():
 
 def normalization_binding(checkpoint):
     bound_run(checkpoint)
-    import struct
-    with open(checkpoint, "rb") as f:
-        header = json.loads(f.read(struct.unpack("<Q", f.read(8))[0]))
-    meta = header["__metadata__"]
-    entries = {x["benchmark"]: x for x in json.loads(meta["qworld_uas_normalization" if FINAL else "kairos_uas_normalization"])["files"]}
+    if FINAL:
+        reference = json.loads((RUN / 'reference.json').read_text())
+        target = reference['rc50_action_target']
+    else:
+        import struct
+        with open(checkpoint, 'rb') as stream:
+            header = json.loads(stream.read(struct.unpack('<Q', stream.read(8))[0]))
+        meta = header['__metadata__']
+        entries = {item['benchmark']: item for item in json.loads(meta['kairos_uas_normalization'])['files']}
+        target = json.loads(meta['kairos_rc50_action_target_contract'])
     manifest = json.loads((RUN / "normalization_manifest.json").read_text())
     frozen = {x["benchmark"]: x for x in manifest["files"]}
     items = {}
     for benchmark in SOURCES:
         key = benchmark
-        x, y = entries[key], frozen[key]
+        expected = frozen[key]["sha256"]
         path = RUN / "normalization" / (key + ".json")
         sha = hashlib.sha256(path.read_bytes()).hexdigest()
-        if sha != y["sha256"] or x["sha256"] != y["sha256"]:
+        if sha != expected or (not FINAL and entries[key]["sha256"] != expected):
             raise ValueError("Checkpoint normalization differs from bundled statistics: " + benchmark)
         items[benchmark] = dict(path=str(path), sha256=sha)
-    if json.loads(meta["qworld_rc50_action_target_contract" if FINAL else "kairos_rc50_action_target_contract"])["normalization_sha256"] != frozen["robocasa50"]["sha256"]:
+    if target["normalization_sha256"] != frozen["robocasa50"]["sha256"]:
         raise ValueError("RoboCasa50 action-target normalization mismatch")
     return dict(version="run_normalization_v1", benchmarks=items,
                 identity=hashlib.sha256(json.dumps(items, sort_keys=True).encode()).hexdigest())

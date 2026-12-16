@@ -147,13 +147,8 @@ offline full SHA recheck; `--plan` shows the selection without downloads.
 
 `scripts/get_models.sh` is a compatibility wrapper for the existing simulator scripts; without arguments
 it selects Generalist. It uses the same downloader and writes the evaluator's `env/models.env`.
-The Generalist download is verified against the current evaluator's release SHA256, then installed as
-`tools/closed_loop_benchmarks/checkpoints/Generalist/model.safetensors`. Installation restores the
-pinned inference metadata and writes the completion marker required by the evaluator.
-The original downloaded or local source remains unchanged. `KAIROS_EVAL_WEIGHTS_DIR` changes the installation directory.
-Later runs reuse an installed checkpoint offline after a full SHA256 check, so repeated example runs do not need Hub
-access for Generalist (Qwen/VAE only if files are missing).
-If the locked Generalist export is not available to your Hub account, install from the exact local release file with `--generalist-file`.
+Set `KAIROS_CHECKPOINT` to the original `model.safetensors` from the official Hugging Face or ModelScope release. The evaluator verifies the size, header and full SHA-256, then uses the bundled inference settings and normalization statistics.
+`bash scripts/get_models.sh` verifies and links the original file. Keep the source available. To select a different installation directory, set `KAIROS_EVAL_WEIGHTS_DIR`; existing files are never overwritten.
 See [model downloads](docs/MODEL_DOWNLOADS.md) for local-file reuse, version pins and access requirements.
 
 Already have the weights and simulator environments on a shared disk? Use the [external environment template](scripts/eval-Generalist.env.example) and [RC50 instructions](examples/robocasa50/README.md). This mode skips downloads and installations.

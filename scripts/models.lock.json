@@ -135,7 +135,7 @@
       "repo_id": "ACERobotics/Kairos3.2-WAM-14B-Generalist",
       "revision": null,
       "revision_policy": "Resolve main to an immutable commit and require its file SHA256 to match before download; local files use the same content lock.",
-      "provenance": "Published Generalist Hub export identity from the current evaluator checkpoints/Generalist/reference.json; install_eval_weight.py restores the pinned inference metadata.",
+      "provenance": "Published Generalist Hub export identity from the current evaluator checkpoints/Generalist/reference.json; the evaluator reads the original Hub bytes and bundled settings.",
       "directory": "Kairos3.2-WAM-14B-Generalist",
       "files": [
         {

@@ -28,7 +28,7 @@ class ModelDownloads(unittest.TestCase):
         lock=json.loads((ROOT/'scripts/models.lock.json').read_text())
         ref=json.loads((ROOT/'tools/closed_loop_benchmarks/checkpoints/Generalist/reference.json').read_text())
         item=lock['resources']['generalist']['files'][0]
-        self.assertEqual((item['size'],item['sha256']),(ref['hub']['checkpoint_bytes'],ref['hub']['sha256']))
+        self.assertEqual((item['size'],item['sha256']),(ref['checkpoint_bytes'],ref['sha256']))
     def source_file(self,data=b'verified source'):
         p=self.root/'source';p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data);return p,dm.identity(p)
     def test_failed_generalist_install_does_not_publish_completion(self):
@@ -66,12 +66,14 @@ class ModelDownloads(unittest.TestCase):
         with patch.object(dm.subprocess,'run',side_effect=run):
             with self.assertRaisesRegex(ValueError,'before the completion marker'):dm.install_generalist(source,dest,ident)
         self.assertFalse((dest.parent/'Generalist/.complete').exists())
-    def test_symlink_destination_replaced_by_installed_copy_is_not_reuse(self):
+    def test_replacing_verified_symlink_with_copy_is_rejected(self):
         source,ident=self.source_file();dest=self.root/'eval/model.safetensors';dest.parent.mkdir();dest.symlink_to(source)
         def run(args,**kw):
             if 'install_eval_weight.py' in str(args[1]):tmp=dest.with_name('.install');tmp.write_bytes(source.read_bytes());os.replace(tmp,dest)
-        with patch.object(dm.subprocess,'run',side_effect=run):dm.install_generalist(dest,dest,ident)
-        self.assertFalse(dest.is_symlink());self.assertEqual((dest.parent/'Generalist/.complete').read_text(),'Generalist\n')
+        with patch.object(dm.subprocess, 'run', side_effect=run):
+            with self.assertRaisesRegex(ValueError, 'changed after its SHA256 verification'):
+                dm.install_generalist(dest, dest, ident)
+        self.assertFalse((dest.parent/'Generalist/.complete').exists())
     def test_missing_file_not_downloaded_through_resource_directory_ancestor_link(self):
         self.lock['resources']['generalist']['directory']='group/Generalist';dm.validate_lock(self.lock)
         self.root.mkdir();shared=Path(self.tmp.name)/'shared';shared.mkdir();(self.root/'group').symlink_to(shared,target_is_directory=True)
@@ -106,8 +108,8 @@ class ModelDownloads(unittest.TestCase):
         paths,r=self.prepare('generalist',{'generalist':p});self.assertTrue(paths['generalist'].is_symlink());self.assertEqual(paths['generalist'].resolve(),p.resolve());self.assertEqual(before,dm.identity(p));self.assertIsNone(r['resources']['generalist']['resolved_revision'])
     def test_local_runtime_install_does_not_replace_hub_cache(self):
         self.prepare('generalist')
-        source=self.root/'installed/model.safetensors';source.parent.mkdir();source.write_bytes(b'local native')
-        lock=copy.deepcopy(self.lock);lock['resources']['generalist']['files']=[entry('model.safetensors',b'local native')]
+        source=self.root/'installed/model.safetensors';source.parent.mkdir();source.write_bytes(b'local hub')
+        lock=copy.deepcopy(self.lock);lock['resources']['generalist']['files']=[entry('model.safetensors',b'local hub')]
         paths,_=dm.prepare_resources(lock,'generalist',self.root,{'generalist':source},self.hub,link_generalist=False)
         self.assertEqual(paths['generalist'],source)
         self.assertEqual((self.root/'Generalist/model.safetensors').read_bytes(),self.content['generalist']['model.safetensors'])
@@ -176,11 +178,10 @@ class ModelDownloads(unittest.TestCase):
         self.assertEqual(installs,[(installed,installed,True)]);self.assertFalse((self.root/'Generalist').exists())
         receipt=json.loads((self.root/'generalist.receipt.json').read_text());self.assertTrue(receipt['reused_installed_checkpoint'])
         self.assertIn(dm.shlex.quote(str(installed)),(repo/'tools/closed_loop_benchmarks/env/models.env').read_text())
-    def test_installer_trusts_caller_verified_installed_file_without_rehash(self):
+    def test_installer_rejects_unverified_existing_file(self):
         spec=importlib.util.spec_from_file_location('iew',ROOT/'scripts/install_eval_weight.py');iew=importlib.util.module_from_spec(spec);spec.loader.exec_module(iew)
         ref=json.loads((ROOT/'tools/closed_loop_benchmarks/checkpoints/Generalist/reference.json').read_text())
         d=Path(self.tmp.name)/'eval';d.mkdir();p=d/'model.safetensors';p.write_bytes(b'not hashed again')
-        with patch.object(iew,'transfer',side_effect=AssertionError('re-hashed')):iew.install(p,p,ref,source_verified=True)
         with self.assertRaises(ValueError):iew.install(p,p,ref)
     def test_revision_receipt_retained_on_reuse(self):
         _,r=self.prepare('generalist');(self.root/'generalist.receipt.json').write_text(json.dumps(r));_,r=self.prepare('generalist')

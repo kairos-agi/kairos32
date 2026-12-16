@@ -237,41 +237,28 @@ def environment_text(profile, paths):
 
 
 def generalist_local_identity(lock, source):
-    """Accept only the native, portable or Hub identities pinned by the evaluator."""
     reference = json.loads((REPO / 'tools/closed_loop_benchmarks/checkpoints/Generalist/reference.json').read_text())
-    size = source.stat().st_size
-    for artifact in (reference, reference['portable'], reference['hub']):
-        if size == artifact['checkpoint_bytes']:
-            lock['resources']['generalist']['files'][0].update(size=size, sha256=artifact['sha256'])
-            lock['resources']['generalist']['revision'] = None
-            return
-    raise ValueError('Unrecognized Generalist checkpoint size')
+    if source.stat().st_size != reference['checkpoint_bytes']:
+        raise ValueError('Expected the unmodified Generalist Hub checkpoint')
+    lock['resources']['generalist']['files'][0].update(size=reference['checkpoint_bytes'], sha256=reference['sha256'])
+    lock['resources']['generalist']['revision'] = None
 
 
 def install_generalist(source, destination, source_identity):
-    # Preserve main's regular-file installation, metadata reconstruction, semantic
-    # validation and completion marker. A raw Hub export is not runtime-ready.
-    # The caller has already checked the source's full SHA256 against reference.json,
-    # so the installer does not hash it a second time. That check is only trusted while
-    # the file keeps the identity it had when hashed (device/inode/size/mtime/ctime).
     def unchanged(path, when):
         if identity(path) != source_identity:
             raise ValueError(f'{path} changed after its SHA256 verification ({when}); nothing was marked complete, rerun to verify again')
     destination.parent.mkdir(parents=True, exist_ok=True)
     unchanged(source, 'before installation')
-    # Decide before installing: only this mode makes the installer return without hashing the target.
-    # A symlink destination is replaced by a freshly verified copy and is not a reuse.
-    reused = destination.is_file() and not destination.is_symlink() and source.samefile(destination)
-    subprocess.run([sys.executable, str(REPO / 'scripts/install_eval_weight.py'), '--source-verified',
+    subprocess.run([sys.executable, str(REPO / 'scripts/install_eval_weight.py'),
                     str(source), str(destination)], check=True)
     env = dict(os.environ, PYTHONPATH=str(REPO / 'tools/closed_loop_benchmarks'),
-               KAIROS_NATIVE_PROFILE='Generalist', PYTHONDONTWRITEBYTECODE='1')
+               PYTHONDONTWRITEBYTECODE='1')
     subprocess.run([sys.executable, '-c',
                     'from evaluation.semantics import bound_run; import sys; bound_run(sys.argv[1])',
                     str(destination)], env=env, check=True)
-    if reused:
-        # The installer skipped hashing, so the runtime file must still be the hashed one (same inode and stat).
-        unchanged(destination, 'before the completion marker')
+    unchanged(source, 'before the completion marker')
+    unchanged(destination, 'before the completion marker')
     atomic_write(destination.parent / 'Generalist/.complete', 'Generalist\n')
     return destination
 
@@ -308,9 +295,7 @@ def main(argv=None):
     eval_checkpoint = args.eval_weights_dir.expanduser().absolute() / 'model.safetensors'
     reused_installation = False
     if (args.model == 'generalist' and 'generalist' not in overrides
-            and eval_checkpoint.is_file() and not eval_checkpoint.is_symlink()):
-        # An installed runtime checkpoint is itself an accepted release identity; reuse it
-        # offline instead of requiring the Hub export again (as the former get_models.sh did).
+            and eval_checkpoint.is_file()):
         overrides['generalist'] = eval_checkpoint
         reused_installation = True
         print(f'Reusing installed Generalist checkpoint: {eval_checkpoint}', file=sys.stderr, flush=True)

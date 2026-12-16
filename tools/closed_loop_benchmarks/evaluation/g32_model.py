@@ -19,7 +19,7 @@ import struct
 
 
 from evaluation.tos_run_contract import SOURCES as BENCHMARK_LEAVES
-from evaluation.semantics import HEAD_ROUTES, HEADS
+from evaluation.semantics import FINAL, HEAD_ROUTES, HEADS, generalist_config
 
 
 def validate_method(config):
@@ -113,8 +113,10 @@ def checkpoint_schema(checkpoint):
             for head in ('robocasa50','libero','libero_plus','robotwin','robodojo','simple'):
                 bk = k.replace(field+'.',field+'.benchmark_encoders.'+head+'.',1)
                 if normalized.get(bk,{}).get('shape') != v['shape']: raise ValueError('Missing encoder bank '+bk)
-    metadata = header.get('__metadata__', {})
-    switches = json.loads(metadata.get('kairos_wam_switches') or metadata.get('qworld_wam_switches', '{}'))
+    if FINAL:
+        switches = generalist_config(path)['switches']
+    else:
+        switches = json.loads(header.get('__metadata__', {}).get('kairos_wam_switches', '{}'))
     if switches.get('co_denoise_cfg',{}).get('visibility') != 'mutual':
         raise ValueError('Expected mutual checkpoint metadata')
     if switches.get('uas_input_mask_cfg') != {'enabled': True}:
@@ -230,8 +232,9 @@ def load_model(training_root, checkpoint, scratch, config_loader=None):
         raise RuntimeError("Benchmark serving requires a CUDA GPU")
     torch.cuda.set_device(0)
     from kairos.pipelines.diffsynth._impl.wam_checkpoint_meta import read_checkpoint_switches
-    switches = read_checkpoint_switches(
-        str(checkpoint), handled_keys=('simple_wam_cfg', 'co_denoise_cfg', 'uas_input_mask_cfg', 'benchmark_input_encoders'))
+    from kairos.inference.policy import SWITCH_KEYS
+    switches = (generalist_config(checkpoint)['switches'] if FINAL else
+                read_checkpoint_switches(str(checkpoint), handled_keys=SWITCH_KEYS))
     if switches is None or switches.get('uas_input_mask_cfg') != {'enabled': True}:
         raise ValueError('Checkpoint must record the trained input mask')
     if args.get('uas_input_mask_cfg') != switches['uas_input_mask_cfg']:
@@ -246,7 +249,7 @@ def load_model(training_root, checkpoint, scratch, config_loader=None):
     for key in ('simple_wam_cfg', 'co_denoise_cfg', 'uas_input_mask_cfg'):
         if key not in switches or method(key, switches[key]) != method(key, args[key]):
             raise ValueError('Checkpoint/training method mismatch: ' + key)
-    model = build_model(dict(pipeline=config), str(checkpoint))
+    model = build_model(dict(pipeline=config), str(checkpoint), switches=switches)
     if model.pipe.co_denoise_cfg.get('visibility') != 'mutual':
         raise ValueError('Loaded pipeline is not mutual')
     if getattr(model.pipe, 'uas_input_mask_cfg', None) != switches['uas_input_mask_cfg']:

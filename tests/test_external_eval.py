@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 ROOT=Path(__file__).resolve().parents[1]; sys.path.insert(0,str(ROOT/'scripts'))
-from install_eval_weight import install, transfer
+from install_eval_weight import install, verify
 from use_eval_runtime import attach
 
 
@@ -21,13 +21,21 @@ def identity(data): return dict(sha256=hashlib.sha256(data).hexdigest(),checkpoi
 
 
 class ExternalEvaluation(unittest.TestCase):
-    def test_export_rebuilds_exact_bytes_or_rejects_without_installing(self):
-        header={'__metadata__':{'format':'pt'},'x':dict(shape=[4],dtype='U8',data_offsets=[0,4])}; hub=artifact(header,b'data');meta={'switch':'one test setting','format':'pt'}; portable=artifact(dict(header,__metadata__=meta),b'data');ref=dict(checkpoint='weight',portable=identity(portable),hub=identity(hub),metadata=meta,**identity(b'native'))
-        with tempfile.TemporaryDirectory() as d:
-            source=Path(d)/'release';output=Path(d)/'weight';source.write_bytes(hub); install(source,output,ref);self.assertEqual(output.read_bytes(),portable); self.assertEqual(source.read_bytes(),hub);transfer(output,None,ref)
+    def test_hub_is_linked_unchanged_and_corruption_rejected(self):
+        header = {'__metadata__': {'format': 'pt'}, 'x': dict(shape=[4], dtype='U8', data_offsets=[0, 4])}
+        hub = artifact(header, b'data')
+        ref = dict(checkpoint='weight', **identity(hub))
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / 'release'
+            output = Path(directory) / 'weight'
+            source.write_bytes(hub)
+            install(source, output, ref)
+            self.assertTrue(output.samefile(source))
+            self.assertEqual(source.read_bytes(), hub)
+            verify(output, ref)
             output.unlink();source.write_bytes(hub[:-1]+b'!');
             with self.assertRaisesRegex(ValueError,'SHA-256'):install(source,output,ref)
-            self.assertFalse(output.exists()); self.assertEqual(list(Path(d).iterdir()),[source])
+            self.assertFalse(output.exists()); self.assertEqual(list(Path(directory).iterdir()),[source])
 
     def test_external_mount_keeps_old_results_and_cache_out(self):
         with tempfile.TemporaryDirectory() as d:

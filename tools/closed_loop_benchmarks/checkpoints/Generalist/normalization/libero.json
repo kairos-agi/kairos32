@@ -2075,7 +2075,7 @@
     "method": "masked empirical q1/q99 from deterministic task/bucket stratified training windows; 20% held-out windows; sampled estimates, not full-population statistics",
     "benchmark": "libero",
     "parent_files": {
-      "/KAIROS_vepfs-2/KAIROS_vepfs/lipu2/kairos_32/runs/v45_inputbanks_mutual_from190k_32n_t-20261116102445-g6vvk/normalization/libero_published_uas_aligned.json": "9ed4b350dd3112db40a4d553a10db42b70ebe6103999d6e7fa1a7ba894b9c732"
+      "libero.json": "9ed4b350dd3112db40a4d553a10db42b70ebe6103999d6e7fa1a7ba894b9c732"
     },
     "population": [
       "libero_published",

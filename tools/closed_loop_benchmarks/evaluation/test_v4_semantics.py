@@ -24,7 +24,7 @@ def test_bundled_contract_and_tampering(tmp_path, monkeypatch):
 
 
 def test_health_requires_native_heads_masks_and_code(monkeypatch):
-    monkeypatch.setattr(semantics, 'native_model_identity', lambda: 'native-code')
+    monkeypatch.setattr(semantics, 'model_identity', lambda: 'model-code')
     health = dict(
         semantic_contract=json.loads(Path(semantics.__file__).with_name('semantic_contract.json').read_text()),
         semantic_contract_sha256=semantics.BINDING['semantic_sha256'],
@@ -32,9 +32,9 @@ def test_health_requires_native_heads_masks_and_code(monkeypatch):
         model_contract=dict(benchmark_heads=list(semantics.HEADS),
                             benchmark_head_routes=semantics.HEAD_ROUTES,
                             uas_input_mask=True, strict_load=True,
-                            model_snapshot_sha256='native-code'))
+                            model_snapshot_sha256='model-code'))
     semantics.health_semantics(health)
-    assert semantics.result_semantics(health)['model_snapshot_sha256'] == 'native-code'
+    assert semantics.result_semantics(health)['model_snapshot_sha256'] == 'model-code'
     for field, value in [('model_snapshot_sha256', 'historical-code'),
                           ('strict_load', False), ('uas_input_mask', False),
                           ('benchmark_heads', ['libero'])]:

@@ -1,4 +1,4 @@
-"""Verify the frozen evaluator and refresh its portable deployment receipt.
+"""Verify the frozen evaluator and refresh its deployment receipt.
 
 Run after placing the checkout at its final execution path. This does not install
 simulators, copy model files, or weaken any model/normalization checks.
@@ -19,7 +19,7 @@ def main():
         if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
             raise ValueError('Evaluator checksum mismatch: ' + relative)
     if receipt['target_root'] != '.':
-        raise ValueError('Expected a portable deployment receipt')
+        raise ValueError('Expected a deployment receipt')
     for line in (root/'SHA256SUMS').read_text().splitlines():
         expected, name = line.split('  ', 1)
         path = (root/name).resolve(strict=True)

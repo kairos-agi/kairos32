@@ -8,7 +8,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
-from evaluation.semantics import BINDING, RUN
+from evaluation.semantics import BINDING, FINAL, RUN
 import re
 import sys
 import tempfile
@@ -45,17 +45,15 @@ def checkpoint_receipt(checkpoint):
 
     path = Path(checkpoint).resolve(strict=True)
     match = re.fullmatch(r'step-(\d+)-ema0999\.safetensors', path.name)
-    if path.name == 'model.safetensors':
+    if FINAL:
         step = None
-        marker = path.parent / 'Generalist' / '.complete'
-        expected_marker = 'Generalist'
     elif match:
         step = int(match.group(1))
         marker = path.parent / f'step-{step}' / '.complete'
         expected_marker = str(step)
     else:
         raise ValueError('Evaluator requires Generalist or a completed EMA checkpoint')
-    if not marker.is_file() or marker.read_text().strip() != expected_marker:
+    if not FINAL and (not marker.is_file() or marker.read_text().strip() != expected_marker):
         raise ValueError('Checkpoint completion marker is absent or invalid: ' + str(marker))
     signature = complete_signature(path)
     if not signature:raise ValueError('EMA file is incomplete: ' + str(path))
@@ -71,7 +69,8 @@ def choose_checkpoint(workdir, selection=None):
     workdir = Path(workdir).resolve(strict=True)
     if selection is not None and Path(selection).is_file():
         chosen = json.loads(Path(selection).read_text())
-        if Path(chosen['checkpoint']).parent != workdir or checkpoint_receipt(chosen['checkpoint']) != chosen:
+        expected = (workdir / 'model.safetensors').resolve() if FINAL else workdir / Path(chosen['checkpoint']).name
+        if Path(chosen['checkpoint']) != expected or checkpoint_receipt(expected) != chosen:
             raise ValueError('Pinned checkpoint selection changed: ' + str(selection))
         return chosen
     candidates = []

@@ -15,8 +15,11 @@ def test_current_profiles_have_identical_queues(monkeypatch):
         monkeypatch.setenv('KAIROS_EVAL_PROFILE',profile)
         queues.append([short_window_job(j) for j in inventory()])
     assert queues[0]==queues[1]
-    assert len(queues[0])==17030
-    assert sum(j['episodes'] for j in queues[0])==26930
+    from collections import Counter
+    assert Counter(job['benchmark'] for job in queues[0]) == {
+        'libero': 2000, 'libero_plus': 10030, 'robotwin': 100, 'robocasa50': 1200,
+    }
+    assert sum(job['episodes'] for job in queues[0]) == 23230
 
     robotwin=next(j for j in queues[0] if j['benchmark']=='robotwin')
     opts=dict(zip(robotwin['args'][::2],robotwin['args'][1::2]))

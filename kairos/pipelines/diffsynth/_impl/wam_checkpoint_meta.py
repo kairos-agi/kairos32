@@ -122,10 +122,6 @@ def read_checkpoint_switches(path, handled_keys=None) -> dict | None:
     with safe_open(str(path), framework='pt') as handle:
         metadata = handle.metadata() or {}
         raw = metadata.get(META_KEY)
-        legacy = metadata.get("qworld_wam_switches")
-        if raw and legacy and json.loads(raw) != json.loads(legacy):
-            raise ValueError("Conflicting switch metadata")
-        raw = raw or legacy
     record = json.loads(raw) if raw else None
     validate_switch_record(record, handled_keys=handled_keys, source=str(path))
     return record

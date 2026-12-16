@@ -1,7 +1,7 @@
 """Check released DiT keys/shapes on the meta device, without loading GPU weights.
 
 Run from the repository root with its model environment:
-PYTHONPATH=.:tools/closed_loop_benchmarks python tools/closed_loop_benchmarks/verify_native_checkpoint.py --checkpoint PATH
+PYTHONPATH=.:tools/closed_loop_benchmarks python tools/closed_loop_benchmarks/verify_checkpoint.py --checkpoint PATH
 This is a structural check, not a forward-pass or rollout equivalence test.
 """
 import argparse
@@ -16,14 +16,14 @@ def main():
     import torch
     from evaluation.g32_model import verify_model_snapshot
     from evaluation.tos_run_contract import load_training_config
-    from kairos.inference.policy import _ensure_single_process_group, SWITCH_KEYS
-    from kairos.pipelines.diffsynth._impl.wam_checkpoint_meta import read_checkpoint_switches
+    from kairos.inference.policy import _ensure_single_process_group
+    from evaluation.semantics import generalist_config
     from kairos.pipelines.diffsynth._impl.models.multi_dit_wrapper import Simple_Multi_DIT_Wrapper
     from megatron.core import parallel_state
     verify_model_snapshot()
     config = load_training_config(None, args.checkpoint)['pipeline']['pipeline_args']['dit_config']
     config.pop('dit_type')
-    switches = read_checkpoint_switches(args.checkpoint, handled_keys=SWITCH_KEYS)
+    switches = generalist_config(args.checkpoint)['switches']
     if switches['benchmark_input_encoders']['enabled'] is not True:
         raise ValueError('Released checkpoint requires benchmark banks')
     for value in config.values():
@@ -39,14 +39,14 @@ def main():
     expected = {key.removeprefix('pipe.dit.'): tuple(value['shape'])
                 for key, value in header.items() if key != '__metadata__'}
     actual = {key: tuple(value.shape) for key, value in model.state_dict().items()}
-    report = dict(expected_tensors=len(expected), native_tensors=len(actual),
+    report = dict(expected_tensors=len(expected), checkpoint_tensors=len(actual),
                   missing=sorted(expected.keys() - actual.keys()),
                   extra=sorted(actual.keys() - expected.keys()),
                   shape_mismatch=[key for key in actual.keys() & expected.keys()
                                   if actual[key] != expected[key]])
     print(json.dumps(report, indent=2))
     if report['missing'] or report['extra'] or report['shape_mismatch']:
-        raise ValueError('Native DiT does not match checkpoint')
+        raise ValueError('DiT does not match checkpoint')
 
 
 if __name__ == '__main__':

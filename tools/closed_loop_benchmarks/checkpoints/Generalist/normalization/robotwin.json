@@ -2075,7 +2075,7 @@
     "method": "masked empirical q1/q99 from deterministic task/bucket stratified training windows; 20% held-out windows; sampled estimates, not full-population statistics",
     "benchmark": "robotwin",
     "parent_files": {
-      "/KAIROS_vepfs-2/KAIROS_vepfs/lipu2/kairos_32/runs/v45_inputbanks_mutual_from190k_32n_t-20261116102445-g6vvk/normalization/f2fe49ef9367fc3f1b8554f1f2100c03b320cd660d93605904db46c36914daaa.json": "f2fe49ef9367fc3f1b8554f1f2100c03b320cd660d93605904db46c36914daaa"
+      "robotwin.json": "f2fe49ef9367fc3f1b8554f1f2100c03b320cd660d93605904db46c36914daaa"
     },
     "population": [
       "robotwin_fastwam_unified",

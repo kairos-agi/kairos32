@@ -4,13 +4,12 @@ unset PYTHONOPTIMIZE
 export RC_EXP=$(cd -- "$(dirname -- "$0")" && pwd)
 BENCH=$(cd "$RC_EXP/../.." && pwd)
 export KAIROS_TRAINING_ROOT=$(cd "$BENCH/../.." && pwd)
-export KAIROS_NATIVE_PROFILE=Generalist
 export KAIROS_HEADS_BINDING="$BENCH/checkpoints/Generalist/binding.json"
 export KAIROS_CHECKPOINT="${KAIROS_CHECKPOINT:-$BENCH/checkpoints/Generalist/model.safetensors}"
 export KAIROS_TRAIN_WORKDIR=$(dirname "$KAIROS_CHECKPOINT")
 [[ -s "$KAIROS_CHECKPOINT" ]]
-export KAIROS_EVAL_PROFILE=all_data QWORLD_CO_DENOISE=mutual QWORLD_ACTION_FFN_MODE=dual KAIROS_EVAL_DISABLE_LATENT_ACTION_CODENOISE=0
-export KAIROS_INACTIVE_SLOT_MODE=uas_input_mask_v1 QWORLD_FILE_CLIENT_NAME=local QW_NUM_INFERENCE_STEPS=5 PYTHONHASHSEED=0
+export KAIROS_EVAL_PROFILE=all_data KAIROS_EVAL_DISABLE_LATENT_ACTION_CODENOISE=0
+export KAIROS_INACTIVE_SLOT_MODE=uas_input_mask_v1 PYTHONHASHSEED=0
 : "${RLDX_ROOT:?Set RLDX_ROOT to the pinned RLDX kitchen checkout (docs/EVALUATION.md)}"
 RLDX_ROOT=$(cd "$RLDX_ROOT" && pwd); export RLDX_ROOT
 export GR00T_ROOT="$RLDX_ROOT" SIM="${RLDX_SIM_PYTHON:-$(dirname "$RLDX_ROOT")/envs/kitchen/bin/python}"

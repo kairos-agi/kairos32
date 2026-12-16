@@ -46,11 +46,11 @@ Generalist 还会为现有的评测启动器写出 `tools/closed_loop_benchmarks
 
 ## Generalist 安装与发布标识
 
-Generalist profile 跟随当前 main 分支的评测器发布版本，而不是历史上的 449k 权重。它的 Hub 来源是 [`ACERobotics/Kairos3.2-WAM-14B-Generalist`](https://huggingface.co/ACERobotics/Kairos3.2-WAM-14B-Generalist)。Base profile 保留其单独固定的 Base 版本。Generalist 只接受 `tools/closed_loop_benchmarks/checkpoints/Generalist/reference.json` 中记录的 Hub/native/portable 标识。
+直接将 `KAIROS_CHECKPOINT` 指向官方 HF 或 ModelScope 的原始 `model.safetensors`。评测器会校验文件大小、文件头和完整 SHA-256，并使用仓库中固定的推理配置与归一化统计。
 
-源文件 SHA 校验通过后，`scripts/install_eval_weight.py` 会在 `tools/closed_loop_benchmarks/checkpoints/Generalist/model.safetensors` 安装一个**普通文件**，并为 Hub 导出版本恢复固定的推理元数据。在写入 `Generalist/.complete` 之前会先校验语义绑定。环境文件指向安装后的文件；原始源文件保持不变。因此需要同时容纳下载文件和安装副本的空间。`--eval-weights-dir` / `KAIROS_EVAL_WEIGHTS_DIR` 可以更改安装目录。如果没有显式指定 `--generalist-file`，会优先把安装位置上已有的普通文件作为来源：先用 native/portable SHA256 对其校验，再离线复用，因此重复运行 `get_models.sh` / 示例时，Generalist 不会读取 Hub 副本，也不需要 Hub 访问权限。只有当该文件仍保持哈希时的标识，才会写入完成标记。Qwen 和 VAE 只有在缺少必需文件，或者由下载器管理（非链接）的目录中缺少可选元数据文件时，才需要访问 Hub。
+`bash scripts/get_models.sh` 会校验并链接原文件，请保留下载源。如需更换安装目录，请设置 `KAIROS_EVAL_WEIGHTS_DIR` 指向新目录，安装器不会覆盖现有文件。
 
-`--generalist-file` / `KAIROS_GENERALIST`（以 `KAIROS_CHECKPOINT` 作为后备）接受 native、portable 或 Hub 发布版本。所有版本都会用评测器的完整 SHA256 值校验；过时的发布版本会被拒绝。`--generalist-hub-file` / `KAIROS_GENERALIST_FILE` 用于在 Hub 仓库内选择文件路径，但不会绕过 SHA 校验。
+已有本地权重：`bash scripts/get_models.sh generalist --generalist-file /path/to/model.safetensors`
 
 ## 版本与完整性策略
 

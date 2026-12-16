@@ -102,7 +102,7 @@ source checkpoints/generalist.env
 
 两个配置共用 `checkpoints/Qwen3.5-9B` 和 `checkpoints/Wan2.2-TI2V-5B`。可通过 `--root /path/to/models`（或 `KAIROS_MODELS_DIR`）指定共享存放位置，并相应地 source `<root>/base.env` 或 `<root>/generalist.env`。下载器会依据 [`scripts/models.lock.json`](scripts/models.lock.json) 校验完整文件的 SHA256 值，记录解析得到的发布版本（revision），并在每次运行时对已有文件做完整校验。`--verify-only` 会离线重新执行完整的 SHA 校验；`--plan` 只显示所选内容，不进行下载。
 
-`scripts/get_models.sh` 是为兼容现有仿真器脚本而保留的封装脚本；不带参数时默认选择 Generalist。它使用同一个下载器，并写入评测器所需的 `env/models.env`。下载的 Generalist 权重会先按当前评测器的发布 SHA256 进行校验，再安装为 `tools/closed_loop_benchmarks/checkpoints/Generalist/model.safetensors`。安装过程会恢复固定版本的推理元数据，并写入评测器要求的完成标记。原始的下载文件或本地源文件保持不变。`KAIROS_EVAL_WEIGHTS_DIR` 可修改安装目录。之后的运行会在完整 SHA256 校验通过后离线复用已安装的 checkpoint，因此重复运行示例时，Generalist 无需访问 Hub（仅在文件缺失时才需要下载 Qwen/VAE）。如果你的 Hub 账号无法获取锁定版本的 Generalist 导出文件，可以通过 `--generalist-file` 从完全一致的本地发布文件安装。关于复用本地文件、版本锁定和访问要求，请参阅[模型下载](docs/MODEL_DOWNLOADS_zh.md)。
+`scripts/get_models.sh` 是为兼容现有仿真器脚本而保留的封装脚本；不带参数时默认选择 Generalist。它使用同一个下载器，并写入评测器所需的 `env/models.env`。直接将 `KAIROS_CHECKPOINT` 指向官方 HF 或 ModelScope 的原始 `model.safetensors`。评测器会校验文件大小、文件头和完整 SHA-256，并使用仓库中固定的推理配置与归一化统计。`bash scripts/get_models.sh` 会校验并链接原文件，请保留下载源。如需更换安装目录，请设置 `KAIROS_EVAL_WEIGHTS_DIR` 指向新目录，安装器不会覆盖现有文件。
 
 权重和仿真器环境已经放在共享盘上？请使用[外部环境模板](scripts/eval-Generalist.env.example)和 [RC50 说明](examples/robocasa50/README_zh.md)。该模式会跳过下载和安装。
 

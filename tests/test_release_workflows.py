@@ -92,7 +92,7 @@ class ReleaseWorkflows(unittest.TestCase):
         source=ROOT/'tools/closed_loop_benchmarks'
         for name in ('semantics.py','semantic_contract.json'): shutil.copy(source/'evaluation'/name,module/name)
         for name in ('inference_config.json','normalization_manifest.json','binding.json'): shutil.copy(source/'checkpoints/Generalist'/name,bundle/name)
-        ref=bundle/'reference.json'; ref.write_text(json.dumps(dict(checkpoint='model.safetensors',checkpoint_bytes=10,sha256=record(weight.read_bytes())['sha256'],portable={'checkpoint_bytes':12},hub={'checkpoint_bytes':11},header_sha256=hashlib.sha256(b'{}').hexdigest())))
+        ref=bundle/'reference.json'; ref.write_text(json.dumps(dict(checkpoint='model.safetensors',checkpoint_bytes=10,sha256=record(weight.read_bytes())['sha256'],header_sha256=hashlib.sha256(b'{}').hexdigest())))
         binding=json.loads((bundle/'binding.json').read_text()); binding['run_files']['reference.json']=record(ref.read_bytes())['sha256']; (bundle/'binding.json').write_text(json.dumps(binding))
         vae = models / 'vae.pth'; vae.write_bytes(b'fixture vae')
         encoder = models / 'encoder'; encoder.mkdir(); (encoder / 'config.json').write_text('{}')
@@ -109,11 +109,11 @@ class ReleaseWorkflows(unittest.TestCase):
         self.assertEqual(loaded.stdout.splitlines(), [str(repo/'checkpoints/Qwen'), str(repo/'checkpoints/VAE/vae.pth')])
         placed = repo / 'tools/closed_loop_benchmarks/checkpoints/Generalist/model.safetensors'
         self.assertEqual(placed.read_bytes(), weight.read_bytes())
-        # A rerun without the original source reuses the installed checkpoint offline and restores the marker.
-        (bundle/'Generalist/.complete').unlink(); hidden = models/'moved away'; weight.rename(hidden)
+        self.assertTrue(placed.samefile(weight))
+        (bundle/'Generalist/.complete').unlink()
         rerun = cli('bash', repo / 'scripts/get_models.sh', env={'KAIROS_VAE': str(vae), 'KAIROS_TEXT_ENCODER': str(encoder)})
         self.assertEqual(rerun.returncode, 0, rerun.stderr); self.assertIn('Reusing installed Generalist', rerun.stderr)
-        self.assertEqual((bundle/'Generalist/.complete').read_text(), 'Generalist\n'); hidden.rename(weight)
+        self.assertEqual((bundle/'Generalist/.complete').read_text(), 'Generalist\n')
         placed.unlink(); (bundle/'Generalist/.complete').unlink(); weight.write_bytes(b'wrong')
         refused=cli('bash',repo/'scripts/get_models.sh',env={'KAIROS_GENERALIST':str(weight)})
         self.assertNotEqual(refused.returncode,0); self.assertFalse(placed.exists()); self.assertFalse((bundle/'Generalist/.complete').exists())

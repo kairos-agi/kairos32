@@ -33,12 +33,12 @@ from kairos.datasets.uas_wholebody.stats import denormalize_q1_q99, normalize_q1
 SWITCH_KEYS = ('simple_wam_cfg', 'co_denoise_cfg', 'uas_input_mask_cfg', 'benchmark_input_encoders')
 
 
-def apply_checkpoint_switches(model, checkpoint: str) -> dict:
+def apply_checkpoint_switches(model, checkpoint: str, *, switches=None) -> dict:
     """Configure the pipeline with the switches recorded in the checkpoint (absent == off)."""
     from kairos.pipelines.diffsynth._impl.wam_checkpoint_meta import read_checkpoint_switches
     from kairos.pipelines.diffsynth._impl.pipelines.aceworld_video_3_1_pre_wam import (
         normalize_co_denoise_cfg, normalize_simple_wam_cfg, normalize_uas_input_mask_cfg)
-    rec = read_checkpoint_switches(checkpoint, handled_keys=SWITCH_KEYS) or {}
+    rec = switches if switches is not None else read_checkpoint_switches(checkpoint, handled_keys=SWITCH_KEYS) or {}
     pipe = model.pipe
     if (rec.get('benchmark_input_encoders') or {}).get('enabled'):
         from kairos.inference.benchmark_heads import BenchmarkHead, BenchmarkEncoder
@@ -63,13 +63,17 @@ def _ensure_single_process_group():
         dist.init_process_group('gloo', init_method='file://' + tempfile.mktemp(prefix='kairos_pg_'), rank=0, world_size=1)
 
 
-def build_model(config: dict, checkpoint: str, device: str = 'cuda'):
+def build_model(config: dict, checkpoint: str, device: str = 'cuda', *, switches=None):
     from mmengine.config import Config
     from kairos.pipelines import build_model_pipeline
     _ensure_single_process_group()
     import copy
     from kairos.pipelines.diffsynth._impl.wam_checkpoint_meta import read_checkpoint_switches
-    switches = read_checkpoint_switches(checkpoint, handled_keys=SWITCH_KEYS) or {}
+    if switches is None:
+        switches = read_checkpoint_switches(checkpoint, handled_keys=SWITCH_KEYS) or {}
+    else:
+        from kairos.pipelines.diffsynth._impl.wam_checkpoint_meta import validate_switch_record
+        validate_switch_record(switches, handled_keys=SWITCH_KEYS, source=str(checkpoint))
     pipeline = copy.deepcopy(config['pipeline'])
     import os
     if os.environ.get('KAIROS_VAE'):
@@ -95,7 +99,7 @@ def build_model(config: dict, checkpoint: str, device: str = 'cuda'):
         if not parallel_state.is_initialized():
             parallel_state.initialize_model_parallel(context_parallel_size=1)
     model = build_model_pipeline(model_cfg)
-    model.checkpoint_switches = apply_checkpoint_switches(model, checkpoint)
+    model.checkpoint_switches = apply_checkpoint_switches(model, checkpoint, switches=switches)
     model.to(device=device)
     model.eval()
     return model

@@ -12,7 +12,7 @@ bash examples/robocasa50/run.sh --plan
 bash examples/robocasa50/run.sh
 ```
 
-`KAIROS_EVAL_RUNTIME` 用于选择一个已有的 Linux 部署；本示例会跳过安装程序和模型下载。代码检出目录及其 cache/results 目录必须可写。权重、运行时和厨房资源可以位于不同的挂载点。checkpoint 目录中需要有 `Generalist/.complete`，且其内容为 `Generalist`。若使用 Hub 上的 `model.safetensors`，**请先对其进行准备**，方法见[评测文档](../../docs/EVALUATION_zh.md#外部权重与环境)中“外部权重与环境”一节。仅仅重命名文件会丢失训练时的推理开关。
+`KAIROS_EVAL_RUNTIME` 用于选择一个已有的 Linux 部署；本示例会跳过安装程序和模型下载。代码检出目录及其 cache/results 目录必须可写。权重、运行时和厨房资源可以位于不同的挂载点。直接将 `KAIROS_CHECKPOINT` 指向官方 HF 或 ModelScope 的原始 `model.safetensors`。评测器会校验文件大小、文件头和完整 SHA-256，并使用仓库中固定的推理配置与归一化统计。
 
 若要自行构建厨房环境而不是使用现成的环境，请在一台具备 Git、uv、可正常工作的 NVIDIA EGL 以及资源下载权限的 Linux 机器上运行 `bash scripts/setup_rc50_kitchen.sh /new/path/RLDX-1`。目标路径必须事先不存在。该脚本使用上游安装程序安装固定版本的仿真器和厨房资源，应用参考的 rollout 修改，然后对照参考检查八个文件。成功后，请设置脚本打印出的两个路径。网络步骤失败时会自动重试；除非已设置 `UV_DEFAULT_INDEX`，否则脚本会把 `pip` 配置的软件包索引（例如集群镜像）传给 uv；由于厨房客户端从不加载 flash-attn，脚本会跳过它的源码编译（设置 `INSTALL_FLASH_ATTN=1` 可恢复）。如果已安装评测器运行时，脚本会在上游渲染检查之前应用其 EGL 设置（`evaluation.graphics_bootstrap`），与 RC50 启动脚本的做法一致。若要复用已有的厨房代码检出，请将 `RLDX_ROOT` 指向它并运行上面的检查；未设置 `RLDX_SIM_PYTHON` 时，评测器使用 `$(dirname "$RLDX_ROOT")/envs/kitchen/bin/python`。
 

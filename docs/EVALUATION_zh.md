@@ -19,9 +19,9 @@
 
 该方案使用 **8 节点 × 8 GPU**，每块 GPU 运行四个仿真 worker，去噪步数为 5。RoboTwin 的 clean 和 randomized 两个划分分别报告。打包的清单在这四个基准上共包含 23,230 个 episode（回合）。在本协议中，RoboCasa50 使用 24 个共享的原生任务。
 
-## 原生推理
+## Generalist 推理
 
-评测器使用本仓库的 `kairos.inference.policy.build_model` 和原生 DiT 实现。基准的输出头和输入编码器在严格加载 checkpoint 之前显式构建。条件输入、图像变换、UAS 几何和归一化均为本仓库模块；不需要任何外部训练代码、导入路由或运行时 monkeypatch。旧版 checkpoint 文件中的遗留元数据键仍可读取，以保持文件兼容性。
+评测器使用本仓库的 `kairos.inference.policy.build_model` 和DiT 实现。基准的输出头和输入编码器在严格加载 checkpoint 之前显式构建。条件输入、图像变换、UAS 几何和归一化均为本仓库模块；不需要任何外部训练代码、导入路由或运行时 monkeypatch。Generalist 从固定的发布配置中读取推理开关，不依赖权重头的训练元数据。
 
 权重、VAE/文本编码器资源、GPU 依赖、仿真器和场景资源需另行准备，详见下文。
 
@@ -74,18 +74,15 @@ env/
 
 使用 [`scripts/eval-Generalist.env.example`](../scripts/eval-Generalist.env.example) 让一个干净的 checkout 指向外部资源。`KAIROS_EVAL_RUNTIME` 指的是上文准备好的 `env/` 目录，而不是 shell 脚本或 Conda 环境。该示例会把它的运行时、prefix、工具以及可用的仿真器输入挂接到当前 checkout 上，但绝不会导入其中的缓存和以往结果。对于不可变的模型挂载，运行一次 `python3 scripts/check_eval_assets.py --full` 即可。每次启动都会检查 Qwen 和 VAE 的文件大小，以及较小的配置文件和 tokenizer 的摘要；`--full` 还会校验全部权重字节。运行时必须在其当前位置与本主机兼容。若要切换到其他运行时，请使用另一个干净的 checkout。
 
-有两个 Generalist 文件的张量布局和张量数据完全相同（SHA-256 `51436498a69d0ed8bd107d0ed73f18198c9a23c8e838d2ba4ae46fdfc44fc9cc`）。原始 EMA 文件包含推理元数据；Hub 导出版本只有 `format=pt`，评测器无法直接运行。使用原始文件时，将 `KAIROS_CHECKPOINT` 设为完整的文件即可。使用 Hub 导出版本时，请执行一次以下命令，目标位置需可写，且剩余空间足以容纳一个 21.6 GB 的文件：
+直接将 `KAIROS_CHECKPOINT` 指向官方 HF 或 ModelScope 的原始 `model.safetensors`。评测器会校验文件大小、文件头和完整 SHA-256，并使用仓库中固定的推理配置与归一化统计。
 
 ```bash
-export KAIROS_GENERALIST=/shared/downloads/model.safetensors
-export KAIROS_EVAL_WEIGHTS_DIR=/shared/prepared/Generalist
+export KAIROS_CHECKPOINT=/shared/downloads/model.safetensors
 export KAIROS_TEXT_ENCODER=/shared/models/Qwen3.5-9B
 export KAIROS_VAE=/shared/models/Wan2.2_VAE.pth
-bash scripts/get_models.sh
-export KAIROS_CHECKPOINT="$KAIROS_EVAL_WEIGHTS_DIR/model.safetensors"
 ```
 
-安装器会检查输入文件的完整摘要；对于发布的导出版本，它会写出相同的张量字节，并附上固定的推理元数据。安装前还会校验输出文件的完整摘要。[reference.json](../tools/closed_loop_benchmarks/checkpoints/Generalist/reference.json) 记录了全部三种标识。本地副本可离线使用；从 Hub 下载导出版本则需要该仓库的访问权限。kitchen 配置和 CPU 计划命令见 [RC50 示例](../examples/robocasa50/README_zh.md)。
+`bash scripts/get_models.sh` 会校验并链接原文件，请保留下载源。如需更换安装目录，请设置 `KAIROS_EVAL_WEIGHTS_DIR` 指向新目录，安装器不会覆盖现有文件。
 
 ## 启动
 
@@ -113,13 +110,13 @@ bash tools/closed_loop_benchmarks/launch.sh
 
 资源由调度器分配；该脚本不会提交云端任务。启动器会选择固定的 checkpoint，校验模型/归一化约定，启动 HTTP 策略服务并分发仿真作业（job）。它只接受 `--plan` 或不带参数，不会转发任意 CLI 参数。更换 checkpoint 或协议需要另行验证的配置。
 
-## 验证原生模型结构
+## 验证 Generalist 权重
 
 激活模型的 Python 环境后，在仓库根目录下运行：
 
 ```bash
-KAIROS_NATIVE_PROFILE=Generalist PYTHONPATH=.:tools/closed_loop_benchmarks python \
-  tools/closed_loop_benchmarks/verify_native_checkpoint.py \
+PYTHONPATH=.:tools/closed_loop_benchmarks python \
+  tools/closed_loop_benchmarks/verify_checkpoint.py \
   --checkpoint "$KAIROS_CHECKPOINT"
 ```
 

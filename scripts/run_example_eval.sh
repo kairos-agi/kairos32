@@ -26,7 +26,7 @@ if [[ $benchmark == robotwin && -z ${KAIROS_EVAL_KERNEL_PROFILE+x} ]]; then
   fi
 fi
 if [[ -n ${KAIROS_EVAL_RUNTIME:-} ]]; then
-  : "${KAIROS_CHECKPOINT:?set the completed native or prepared portable Generalist checkpoint}"
+  : "${KAIROS_CHECKPOINT:?set the original Generalist Hub checkpoint}"
   : "${KAIROS_TEXT_ENCODER:?set the Qwen3.5-9B directory}" "${KAIROS_VAE:?set the Wan2.2 VAE file}"
   [[ -s $KAIROS_TEXT_ENCODER/config.json && -s $KAIROS_VAE ]] || die 'Missing text encoder config or VAE'
 else

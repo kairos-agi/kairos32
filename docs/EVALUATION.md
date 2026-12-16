@@ -29,14 +29,14 @@ denoising steps. RoboTwin reports clean and randomized splits separately.
 The packaged inventory contains 23,230 episodes across these four
 benchmarks. RoboCasa50 uses 24 shared native tasks in this protocol.
 
-## Native inference
+## Generalist inference
 
 The evaluator uses this repository's `kairos.inference.policy.build_model` and
-native DiT implementation. Benchmark output heads and input encoders are constructed
+DiT implementation. Benchmark output heads and input encoders are constructed
 explicitly before strict checkpoint loading. Conditioning, image transforms, UAS
 geometry and normalization are repository modules; no external training code, import
 router or runtime monkeypatch is required.
-Legacy metadata keys in older checkpoint files remain readable for file compatibility.
+The Generalist profile reads inference switches from the pinned release configuration, not the weight header.
 
 Weights, VAE/text-encoder assets, GPU dependencies, simulators and scene assets
 are provided separately, as described below.
@@ -115,18 +115,15 @@ package versions pinned by the simulator installer.
 
 Use [`scripts/eval-Generalist.env.example`](../scripts/eval-Generalist.env.example) to point a clean checkout at external resources. `KAIROS_EVAL_RUNTIME` names the prepared `env/` directory described above, not a shell script or a Conda environment. The example attaches its runtime, prefixes, tools and available simulator inputs to this checkout. Its caches and prior results are never imported. Run `python3 scripts/check_eval_assets.py --full` once for an immutable model mount. Each launch checks Qwen and VAE file sizes and the small config and tokenizer digests; `--full` also verifies all weight bytes. The runtime must be compatible with this host at its current location. To switch to a different runtime use another clean checkout.
 
-Two Generalist files have identical tensor layouts and identical tensor data (SHA-256 `51436498a69d0ed8bd107d0ed73f18198c9a23c8e838d2ba4ae46fdfc44fc9cc`). The original EMA includes the inference metadata. The Hub export has only `format=pt` and is not directly runnable by the evaluator. For the original, set `KAIROS_CHECKPOINT` to the completed file. For the Hub export, use the following once, with a writable destination and enough free space for a 21.6 GB file:
+Set `KAIROS_CHECKPOINT` to the original `model.safetensors` from the official Hugging Face or ModelScope release. The evaluator verifies the size, header and full SHA-256, then uses the bundled inference settings and normalization statistics.
 
 ```bash
-export KAIROS_GENERALIST=/shared/downloads/model.safetensors
-export KAIROS_EVAL_WEIGHTS_DIR=/shared/prepared/Generalist
+export KAIROS_CHECKPOINT=/shared/downloads/model.safetensors
 export KAIROS_TEXT_ENCODER=/shared/models/Qwen3.5-9B
 export KAIROS_VAE=/shared/models/Wan2.2_VAE.pth
-bash scripts/get_models.sh
-export KAIROS_CHECKPOINT="$KAIROS_EVAL_WEIGHTS_DIR/model.safetensors"
 ```
 
-The installer checks the input's full digest and, for the release export, writes the same tensor bytes with the pinned inference metadata. It verifies the full output digest before installing. [reference.json](../tools/closed_loop_benchmarks/checkpoints/Generalist/reference.json) records all three identities. A local copy works offline; downloading the export from the Hub requires access to that repository. For kitchen setup and the CPU plan command see the [RC50 example](../examples/robocasa50/README.md).
+`bash scripts/get_models.sh` verifies and links the original file. Keep the source available. To select a different installation directory, set `KAIROS_EVAL_WEIGHTS_DIR`; existing files are never overwritten.
 
 ## Launch
 
@@ -139,7 +136,7 @@ python3 tools/closed_loop_benchmarks/prepare_deployment.py
 (cd tools/closed_loop_benchmarks && shasum -a 256 -c SHA256SUMS)
 ```
 
-This verifies frozen code and checks the portable deployment receipt; it does not
+This verifies frozen code and checks the deployment receipt; it does not
 install dependencies. Then inspect one shard:
 
 ```bash
@@ -164,13 +161,13 @@ contracts, starts HTTP policy services and distributes simulation jobs. It
 accepts only `--plan` or no arguments; it does not forward arbitrary CLI flags.
 A different checkpoint or protocol requires a separately validated configuration.
 
-## Verify native model structure
+## Verify the Generalist checkpoint
 
 With the model Python environment active, run from the repository root:
 
 ```bash
-KAIROS_NATIVE_PROFILE=Generalist PYTHONPATH=.:tools/closed_loop_benchmarks python \
-  tools/closed_loop_benchmarks/verify_native_checkpoint.py \
+PYTHONPATH=.:tools/closed_loop_benchmarks python \
+  tools/closed_loop_benchmarks/verify_checkpoint.py \
   --checkpoint "$KAIROS_CHECKPOINT"
 ```
 

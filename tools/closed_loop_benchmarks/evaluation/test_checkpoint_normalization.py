@@ -1,5 +1,4 @@
-"""Bundled stats must match both checkpoint metadata and the frozen manifest."""
-import json
+"""Hub evaluation verifies the bundled statistics without training metadata."""
 from pathlib import Path
 import shutil
 import numpy as np
@@ -12,14 +11,12 @@ from evaluation.normalization import TrainingNormalizer
 @pytest.fixture
 def normalization_checkpoint(tmp_path, monkeypatch):
     run = tmp_path / 'bundle'
-    shutil.copytree(contract.RUN, run)
-    manifest = json.loads((run / 'normalization_manifest.json').read_text())
-    rc50 = next(x for x in manifest['files'] if x['benchmark'] == 'robocasa50')
-    public_files = manifest['files']
-    metadata = dict(kairos_uas_normalization=json.dumps({'files': public_files}),
-                    kairos_rc50_action_target_contract=json.dumps({'normalization_sha256': rc50['sha256']}))
+    run.mkdir()
+    for name in ('reference.json', 'normalization_manifest.json'):
+        shutil.copyfile(contract.RUN / name, run / name)
+    shutil.copytree(contract.RUN / 'normalization', run / 'normalization')
     checkpoint = tmp_path / 'model.safetensors'
-    save_file({'w': np.ones(1, np.float32)}, str(checkpoint), metadata=metadata)
+    save_file({'w': np.ones(1, np.float32)}, str(checkpoint), metadata={'format': 'pt'})
     monkeypatch.setattr(contract, 'RUN', run)
     monkeypatch.setattr(contract, 'bound_run', lambda checkpoint: run)
     return checkpoint, run

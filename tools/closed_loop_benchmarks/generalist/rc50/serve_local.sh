@@ -2,7 +2,7 @@
 set -euo pipefail
 ROOT=$(cd "$RC_EXP/../.." && pwd)
 : "${KAIROS_TRAINING_ROOT:?Set training root}"
-: "${KAIROS_CHECKPOINT:?Set completed G32 EMA checkpoint}"
+: "${KAIROS_CHECKPOINT:?Set the Generalist Hub checkpoint}"
 [[ ${KAIROS_EVAL_PROFILE:-} == all_data ]] || { echo 'Require all_data profile' >&2; exit 2; }
 source "$ROOT/env/activate.sh"
 export KAIROS_ENV="$ROOT/env/prefixes/kairos"
@@ -10,12 +10,7 @@ export CUDA_HOME="$ROOT/env/tools/cuda_126"
 export PATH="$KAIROS_ENV/bin:$CUDA_HOME/bin:$PATH"
 export LD_LIBRARY_PATH="$KAIROS_ENV/lib/python3.10/site-packages/torch/lib:$CUDA_HOME/lib64:$CUDA_HOME/extras/CUPTI/lib64${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 export PYTHONPATH="$KAIROS_TRAINING_ROOT:$ROOT${PYTHONPATH:+:$PYTHONPATH}"
-export QWORLD_FILE_CLIENT_NAME=local
-export QW_NUM_INFERENCE_STEPS=5
-export QW_RM_SYS_PROMPT_IN_VLM=0
-export QW_DROP_IMG_IN_VLM=0
-export QWORLD_FLEX_COMPILE_MODE=${QWORLD_FLEX_COMPILE_MODE:-default}
-export QWORLD_FLEX_SAFE_DEFAULT=${QWORLD_FLEX_SAFE_DEFAULT:-1}
+export
 export KAIROS_FLEX_COMPILE_MODE=default KAIROS_FLEX_SAFE_DEFAULT=1 KAIROS_RM_SYS_PROMPT_IN_VLM=0 KAIROS_DROP_IMG_IN_VLM=0 KAIROS_WAM_ACTION_SHIFT=5
 export TOKENIZERS_PARALLELISM=false
 export OMP_NUM_THREADS=${OMP_NUM_THREADS:-4}
