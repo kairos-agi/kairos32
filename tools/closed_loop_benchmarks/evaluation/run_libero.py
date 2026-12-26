@@ -43,6 +43,12 @@ def main():
     p.add_argument('--task', type=int, default=0)
     p.add_argument('--episodes', type=int, default=1)
     p.add_argument('--episode-offset', type=int, default=0)
+    # NOTE: the defaults below differ from the published evaluation protocol,
+    # which uses per-suite step budgets (spatial 220, object 280, goal 300,
+    # libero_10 520) and predict 36 / execute 16 before replanning. The
+    # one-click launcher applies them automatically:
+    #   bash examples/libero/run.sh
+    # (budget table: evaluation/full_suite.py; protocol: docs/EVALUATION.md)
     p.add_argument('--max-steps', type=int, default=220)
     p.add_argument('--execute-steps', type=int, default=24)
     p.add_argument('--horizon', type=int, default=36)
